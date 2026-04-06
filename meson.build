@@ -50,22 +50,6 @@ common_deps = [
     xrandr_dep,
 ]
 
-sources = files(
-  'xrandr-capplet.c',
-  'scrollarea.c',
-)
-
-gnome = import('gnome')
-sources +=  gnome.compile_resources(
-  'mate-display-properties-resources',
-  'org.mate.mcc.display.gresource.xml',
-  c_name: 'display',
-  export: true
-)
-
-sources +=  gnome.genmarshal('foo-marshal',
-                           prefix: 'foo_marshal',
-                           sources: 'foo-marshal.list')
 cflags = [
   '-DDATADIR="@0@"'.format(datadir),
   '-DMATECC_DATA_DIR="@0@"'.format(pkgdatadir),
@@ -73,47 +57,10 @@ cflags = [
   '-DMATELOCALEDIR="@0@"'.format(localedir),
 ]
 
-executable(
-  'mate-display-properties',
-  sources: sources,
-  dependencies: common_deps,
-  c_args : cflags,
-  install: true,
-  install_dir: bindir
-)
-
-executable(
-  'mate-display-properties-install-systemwide',
-  sources: 'mate-display-properties-install-systemwide.c',
-  dependencies: common_deps,
-  c_args : cflags,
-  install: true,
-  install_dir: sbindir
-)
-
 i18n = import('i18n')
+gnome = import('gnome')
 
-desktop = 'mate-display-properties.desktop'
 po_dir = join_paths(meson.project_source_root(), 'po')
-
-i18n.merge_file(
-  type: 'desktop',
-  input: desktop + '.in',
-  output: desktop,
-  po_dir: po_dir,
-  install: true,
-  install_dir: desktopdir
-)
-
-policy = 'org.mate.randr.policy'
-
-i18n.merge_file(
-  input: policy + '.in',
-  output: policy,
-  po_dir: po_dir,
-  install: true,
-  install_dir: policydir,
-)
 
 install_subdir('icons/hicolor',
                install_dir: icondir,
@@ -123,6 +70,11 @@ meson.add_install_script(
   'meson_post_install.py',
   datadir
 )
+
+subdir('data')
+subdir('src')
+subdir('po')
+subdir('man')
 
 summary = [
   'configuration summary:',
