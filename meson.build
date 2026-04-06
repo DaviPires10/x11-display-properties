@@ -51,7 +51,6 @@ common_deps = [
 ]
 
 sources = files(
-  'capplet-util.c',
   'xrandr-capplet.c',
   'scrollarea.c',
 )

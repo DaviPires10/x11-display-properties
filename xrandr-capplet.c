@@ -38,8 +38,6 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 
-#include "capplet-util.h"
-
 #define MATE_INTERFACE_SCHEMA                 "org.mate.interface"
 #define WINDOW_SCALE_KEY                      "window-scaling-factor"
 
@@ -2612,7 +2610,13 @@ main (int argc, char **argv)
 {
     App *app;
 
-    capplet_init (NULL, &argc, &argv);
+#ifdef ENABLE_NLS
+    bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
+    textdomain (GETTEXT_PACKAGE);
+#endif /* ENABLE_NLS */
+
+    gtk_init (&argc, &argv);
 
     app = g_new0 (App, 1);
 
