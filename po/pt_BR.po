@@ -1,0 +1,5154 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR MATE Desktop Environment team
+# This file is distributed under the same license as the mate-control-center package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# 
+# Translators:
+# Victor Gonçalves <hotcyv@gmail.com>, 2018
+# Cleber Teixeira, 2018
+# 642cf48d39bca7f9ad9d185d4bcea8c8, 2018
+# Rodrigo Piñero <rodrigo.pinero@yahoo.com.br>, 2018
+# Alberto Federman Neto <mrtabac@gmail.com>, 2018
+# Felipe Rozelio <feliperozelio@gmail.com>, 2018
+# 3f37d448649cd548fa5a733e33387c2a_dee4ccf, 2018
+# Jonatas da Silva Teixeira <jonatasteixeira@id.uff.br>, 2018
+# Aldo Oliveira <america103@gmail.com>, 2018
+# 65f2af3cfa184c075942a0418b98d2de_d688669, 2018
+# Gilberto José Souza Coutinho <gilberto.jsc@gmail.com>, 2018
+# Roger Araújo <roger.rf@gmail.com>, 2018
+# 18ab4449a00621534598e84a949423ea, 2018
+# Martin Wimpress <code@flexion.org>, 2018
+# 710a500dd1d5560bb05c8b24814b8c26, 2018
+# Lucas Santos <catdark@etlgr.com>, 2018
+# Danylo Sa <kaiserblast@gmail.com>, 2018
+# Rangel <carlosrangelsantos@gmail.com>, 2018
+# Xerxes Lins <xerxeslins@gmail.com>, 2019
+# Robert Antoni Buj i Gelonch <rbuj@fedoraproject.org>, 2019
+# Samuel Henrique <samueloph@debian.org>, 2019
+# Herick Vinicius <herick.gustavo@gmail.com>, 2020
+# Delberto M. <delberto@gmail.com>, 2020
+# Matheus Macabu <mkbu95@gmail.com>, 2021
+# 808007d4a0e569ece8fbccc32b57c592_b53d1a5, 2021
+# Luciano Luck, 2022
+# Vitor Henrique, 2023
+# Willian Nunes de Oliveira <williangd@yahoo.com.br>, 2023
+# Marcelo Ghelman <marcelo.ghelman@gmail.com>, 2023
+# Stefano Karapetsas <stefano@karapetsas.com>, 2023
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: mate-control-center 1.27.0\n"
+"Report-Msgid-Bugs-To: http://www.mate-desktop.org/\n"
+"POT-Creation-Date: 2023-09-02 16:51+0200\n"
+"PO-Revision-Date: 2018-03-11 10:35+0000\n"
+"Last-Translator: Stefano Karapetsas <stefano@karapetsas.com>, 2023\n"
+"Language-Team: Portuguese (Brazil) (https://app.transifex.com/mate/teams/13566/pt_BR/)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
+
+#: org.mate.control-center.gschema.xml.in:5
+msgid ""
+"[ 'Change Theme;mate-appearance-properties.desktop', 'Set Preferred "
+"Applications;mate-default-applications-properties.desktop' ]"
+msgstr ""
+"[ 'Mudar Tema;mate-appearance-properties.desktop', 'Definir aplicativos "
+"preferenciais;mate-default-applications-properties.desktop' ]"
+
+#: org.mate.control-center.gschema.xml.in:6
+msgid "Task names and associated .desktop files"
+msgstr "Nomes de tarefa e arquivos .desktop associados"
+
+#: org.mate.control-center.gschema.xml.in:7
+msgid ""
+"The task name to be displayed in the control-center followed by a \";\" "
+"separator then the filename of an associated .desktop file to launch for "
+"that task."
+msgstr ""
+"O nome da tarefa a exibir no Centro de Controle seguido de um separador "
+"\";\", e então o nome do arquivo .desktop associado a executar para a "
+"tarefa."
+
+#: org.mate.control-center.gschema.xml.in:11
+msgid "Close the control-center when a task is activated"
+msgstr "Fechar o Centro de Controle quando uma tarefa for ativada"
+
+#: org.mate.control-center.gschema.xml.in:12
+msgid ""
+"if true, the control-center will close when a \"Common Task\" is activated."
+msgstr ""
+"Se verdadeiro, o Centro de Controle será fechado quando uma \"Tarefa Comum\""
+" for ativada."
+
+#: org.mate.control-center.gschema.xml.in:16
+msgid "Exit shell on start action performed"
+msgstr "Sair do shell ao executar ação de início"
+
+#: org.mate.control-center.gschema.xml.in:17
+msgid "Indicates whether to close the shell when a start action is performed."
+msgstr ""
+"Indica se o shell será fechado quando uma ação de início for executada."
+
+#: org.mate.control-center.gschema.xml.in:21
+msgid "Exit shell on help action performed"
+msgstr "Sair do shell ao executar ação de ajuda"
+
+#: org.mate.control-center.gschema.xml.in:22
+msgid "Indicates whether to close the shell when a help action is performed."
+msgstr ""
+"Indica se o shell será fechado quando uma ação de ajuda for executada."
+
+#: org.mate.control-center.gschema.xml.in:26
+msgid "Exit shell on add or remove action performed"
+msgstr "Sair do shell ao executar ação de adicionar ou remover"
+
+#: org.mate.control-center.gschema.xml.in:27
+msgid ""
+"Indicates whether to close the shell when an add or remove action is "
+"performed."
+msgstr ""
+"Indica se o shell será fechado quando uma ação de adicionar ou remover for "
+"executada."
+
+#: org.mate.control-center.gschema.xml.in:31
+msgid "Exit shell on upgrade or uninstall action performed"
+msgstr "Sair do shell ao executar ação de atualização ou desinstalação"
+
+#: org.mate.control-center.gschema.xml.in:32
+msgid ""
+"Indicates whether to close the shell when an upgrade or uninstall action is "
+"performed."
+msgstr ""
+"Indica se o shell será fechado quando uma ação de atualização ou "
+"desinstalação for executada."
+
+#: org.mate.control-center.gschema.xml.in:38
+msgid "More backgrounds URL"
+msgstr "URL para mais planos de fundo"
+
+#: org.mate.control-center.gschema.xml.in:39
+msgid ""
+"URL for where to get more desktop backgrounds. If set to an empty string the"
+" link will not appear."
+msgstr ""
+"URL para onde obter mais planos de fundo para a área de trabalho. Se deixado"
+" em branco, o link não irá aparecer."
+
+#: org.mate.control-center.gschema.xml.in:43
+msgid "More themes URL"
+msgstr "URL para mais temas"
+
+#: org.mate.control-center.gschema.xml.in:44
+msgid ""
+"URL for where to get more desktop themes. If set to an empty string the link"
+" will not appear."
+msgstr ""
+"URL para onde obter mais temas para a área de trabalho. Se deixado em "
+"branco, o link não irá aparecer."
+
+#: org.mate.control-center.keybinding.gschema.xml.in:5
+msgid "Keybinding"
+msgstr "Combinação de teclas"
+
+#: org.mate.control-center.keybinding.gschema.xml.in:6
+msgid "Keybinding associated with a custom shortcut."
+msgstr "Combinação de teclas associada a um atalho personalizado."
+
+#: org.mate.control-center.keybinding.gschema.xml.in:10
+msgid "Command"
+msgstr "Comando"
+
+#: org.mate.control-center.keybinding.gschema.xml.in:11
+msgid "Command associated with a custom keybinding."
+msgstr "Comando associado a um combinação de teclas personalizada."
+
+#: org.mate.control-center.keybinding.gschema.xml.in:15
+#: font-viewer/font-view.c:202
+msgid "Name"
+msgstr "Nome"
+
+#: org.mate.control-center.keybinding.gschema.xml.in:16
+msgid "Description associated with a custom keybinding."
+msgstr "Descrição associada a uma combinação de teclas personalizada."
+
+#: capplets/about-me/mate-about-me.c:293
+msgid "Select Image"
+msgstr "Selecionar Imagem"
+
+#: capplets/about-me/mate-about-me.c:296
+msgid "No Image"
+msgstr "Nenhuma imagem"
+
+#: capplets/about-me/mate-about-me.c:324
+#: capplets/appearance/appearance-desktop.c:647
+msgid "Images"
+msgstr "Imagens"
+
+#: capplets/about-me/mate-about-me.c:328
+#: capplets/appearance/theme-installer.c:830
+msgid "All Files"
+msgstr "Todos os arquivos"
+
+#: capplets/about-me/mate-about-me.c:501
+#, c-format
+msgid "About %s"
+msgstr "Sobre %s"
+
+#: capplets/about-me/mate-about-me-dialog.ui:39
+#: capplets/about-me/mate-about-me.desktop.in:3
+msgid "About Me"
+msgstr "Sobre mim"
+
+#: capplets/about-me/mate-about-me-dialog.ui:54
+#: capplets/about-me/mate-about-me-password.ui:54
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:119
+#: capplets/appearance/data/appearance.ui:101
+#: capplets/appearance/data/appearance.ui:1255
+#: capplets/appearance/data/appearance.ui:2109
+#: capplets/default-applications/mate-default-applications-properties.ui:55
+#: capplets/display/display-capplet.ui:106
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:140
+#: capplets/mouse/mate-mouse-properties.ui:140
+#: capplets/windows/window-properties.ui:83
+#: capplets/time-admin/src/time-admin.ui:386
+#: capplets/time-admin/src/time-zone.c:481
+msgid "_Close"
+msgstr "_Fechar"
+
+#: capplets/about-me/mate-about-me-dialog.ui:100
+msgid "Select your photo"
+msgstr "Selecione sua foto"
+
+#: capplets/about-me/mate-about-me-dialog.ui:116
+msgid "Full Name"
+msgstr "Nome completo"
+
+#: capplets/about-me/mate-about-me-dialog.ui:147
+msgid "User name:"
+msgstr "Nome do usuário:"
+
+#: capplets/about-me/mate-about-me-dialog.ui:176
+msgid "Change Passwo_rd..."
+msgstr "Alte_rar senha..."
+
+#: capplets/about-me/mate-about-me-dialog.ui:190
+msgid "Enable _Fingerprint Login..."
+msgstr "Habilitar logi_n via impressão digital..."
+
+#: capplets/about-me/mate-about-me-dialog.ui:203
+msgid "Disable _Fingerprint Login..."
+msgstr "Desabilitar logi_n via impressão digital..."
+
+#: capplets/about-me/mate-about-me.desktop.in:4
+msgid "Set your personal information"
+msgstr "Definir suas informações pessoais"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/about-me/mate-about-me.desktop.in:13
+msgid "mate-control-center;MATE;personal;information;"
+msgstr "mate-control-center;MATE;pessoal;informações;"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:123
+msgid ""
+"You are not allowed to access the device. Contact your system administrator."
+msgstr ""
+"Você não tem permissão para acesso ao dispositivo. Contate seu administrador"
+" de sistemas."
+
+#: capplets/about-me/mate-about-me-fingerprint.c:125
+msgid "The device is already in use."
+msgstr "O dispositivo já está em uso."
+
+#: capplets/about-me/mate-about-me-fingerprint.c:127
+msgid "An internal error occurred"
+msgstr "Ocorreu um erro interno"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:270
+msgid "Delete registered fingerprints?"
+msgstr "Excluir impressões digitais registradas?"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:273
+msgid "_Delete Fingerprints"
+msgstr "E_xcluir impressões digitais"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:280
+msgid ""
+"Do you want to delete your registered fingerprints so fingerprint login is "
+"disabled?"
+msgstr ""
+"Você quer excluir suas impressões digitais registradas, desabilitando assim "
+"o login via impressão digital?"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:445
+#: capplets/about-me/mate-about-me-fingerprint.ui:344
+msgid "Done!"
+msgstr "Concluído!"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:520
+#: capplets/about-me/mate-about-me-fingerprint.c:565
+#, c-format
+msgid "Could not access '%s' device"
+msgstr "Não foi possível acessar o dispositivo '%s'"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:626
+#, c-format
+msgid "Could not start finger capture on '%s' device"
+msgstr ""
+"Não foi possível iniciar a captura de impressões digitais no dispositivo "
+"'%s'"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:696
+msgid "Could not access any fingerprint readers"
+msgstr "Não foi possível acessar nenhum leitor de impressões digitais"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:697
+msgid "Please contact your system administrator for help."
+msgstr "Por favor peça ajuda ao seu administrador de sistemas."
+
+#: capplets/about-me/mate-about-me-fingerprint.c:761
+#: capplets/about-me/mate-about-me-fingerprint.ui:66
+msgid "Enable Fingerprint Login"
+msgstr "Habilitar o login via impressão digital"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:798
+#, c-format
+msgid ""
+"To enable fingerprint login, you need to save one of your fingerprints, "
+"using the '%s' device."
+msgstr ""
+"Para habilitar o login via impressão digital, você precisa salvar uma de "
+"suas impressões digitais através do dispositivo '%s'."
+
+#: capplets/about-me/mate-about-me-fingerprint.c:807
+msgid "Swipe finger on reader"
+msgstr "Deslize o dedo no leitor"
+
+#: capplets/about-me/mate-about-me-fingerprint.c:809
+msgid "Place finger on reader"
+msgstr "Coloque o dedo no leitor"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:38
+msgid "Left thumb"
+msgstr "Polegar esquerdo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:41
+msgid "Left middle finger"
+msgstr "Dedo médio esquerdo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:44
+msgid "Left ring finger"
+msgstr "Dedo anular esquerdo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:47
+msgid "Left little finger"
+msgstr "Dedo mínimo esquerdo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:50
+msgid "Right thumb"
+msgstr "Polegar direito"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:53
+msgid "Right middle finger"
+msgstr "Dedo médio direito"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:56
+msgid "Right ring finger"
+msgstr "Dedo anular direito"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:59
+msgid "Right little finger"
+msgstr "Dedo mínimo direito"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:125
+msgid "Right index finger"
+msgstr "Dedo indicador direito"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:142
+msgid "Left index finger"
+msgstr "Dedo indicador esquerdo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:163
+msgid "Other finger: "
+msgstr "Outro dedo: "
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:214
+msgid "Select finger"
+msgstr "Selecionar dedo"
+
+#: capplets/about-me/mate-about-me-fingerprint.ui:339
+msgid ""
+"Your fingerprint was successfully saved. You should now be able to log in "
+"using your fingerprint reader."
+msgstr ""
+"Sua impressão digital foi salva com sucesso. Agora você poderá fazer login "
+"usando seu leitor de impressões digitais."
+
+#: capplets/about-me/mate-about-me-password.c:166
+msgid "Child exited unexpectedly"
+msgstr "Processo filho terminou inesperadamente"
+
+#: capplets/about-me/mate-about-me-password.c:296
+#, c-format
+msgid "Could not shutdown backend_stdin IO channel: %s"
+msgstr "Não foi possível encerrar o canal de E/S backend_stdin: %s"
+
+#: capplets/about-me/mate-about-me-password.c:309
+#, c-format
+msgid "Could not shutdown backend_stdout IO channel: %s"
+msgstr "Não foi possível encerrar o canal de E/S backend_stdout: %s"
+
+#: capplets/about-me/mate-about-me-password.c:322
+#, c-format
+msgid "Could not shutdown backend_stderr IO channel: %s"
+msgstr ""
+
+#: capplets/about-me/mate-about-me-password.c:428
+msgid "Authenticated!"
+msgstr "Autenticado!"
+
+#: capplets/about-me/mate-about-me-password.c:491
+#: capplets/about-me/mate-about-me-password.c:579
+msgid ""
+"Your password has been changed since you initially authenticated! Please re-"
+"authenticate."
+msgstr ""
+"Sua senha foi alterada desde sua autenticação inicial! Por favor autentique-"
+"se novamente."
+
+#: capplets/about-me/mate-about-me-password.c:493
+msgid "That password was incorrect."
+msgstr "Senha incorreta."
+
+#: capplets/about-me/mate-about-me-password.c:547
+msgid "Your password has been changed."
+msgstr "Sua senha foi alterada."
+
+#: capplets/about-me/mate-about-me-password.c:557
+#, c-format
+msgid "System error: %s."
+msgstr "Erro de sistema: %s."
+
+#: capplets/about-me/mate-about-me-password.c:560
+msgid "The password is too short."
+msgstr "A senha é curta demais."
+
+#: capplets/about-me/mate-about-me-password.c:564
+msgid "The password is too simple."
+msgstr "A senha é simples demais."
+
+#: capplets/about-me/mate-about-me-password.c:569
+msgid "The old and new passwords are too similar."
+msgstr "As senhas antiga e nova são semelhantes demais."
+
+#: capplets/about-me/mate-about-me-password.c:571
+msgid "The new password must contain numeric or special character(s)."
+msgstr ""
+"A nova senha deve conter um ou mais caracteres numéricos ou especiais."
+
+#: capplets/about-me/mate-about-me-password.c:574
+msgid "The old and new passwords are the same."
+msgstr "As senhas antiga e nova são iguais."
+
+#: capplets/about-me/mate-about-me-password.c:576
+msgid "The new password has already been used recently."
+msgstr "A nova senha já foi utilizada recentemente."
+
+#: capplets/about-me/mate-about-me-password.c:862
+#, c-format
+msgid "Unable to launch %s: %s"
+msgstr "Não foi possível executar %s: %s"
+
+#: capplets/about-me/mate-about-me-password.c:866
+msgid "Unable to launch backend"
+msgstr "Não foi possível executar o backend"
+
+#: capplets/about-me/mate-about-me-password.c:867
+msgid "A system error has occurred"
+msgstr "Ocorreu um erro de sistema"
+
+#: capplets/about-me/mate-about-me-password.c:887
+msgid "Checking password..."
+msgstr "Verificando senha..."
+
+#: capplets/about-me/mate-about-me-password.c:971
+msgid "Click <b>Change password</b> to change your password."
+msgstr "Clique em <b>Alterar senha</b> para mudar a sua senha."
+
+#: capplets/about-me/mate-about-me-password.c:974
+msgid "Please type your password in the <b>New password</b> field."
+msgstr "Por favor digite sua senha no campo <b>Nova senha</b>."
+
+#: capplets/about-me/mate-about-me-password.c:977
+#: capplets/about-me/mate-about-me-password.ui:348
+msgid ""
+"Please type your password again in the <b>Retype new password</b> field."
+msgstr ""
+"Por favor digite sua senha novamente no campo <b>Redigite a nova senha</b>."
+
+#: capplets/about-me/mate-about-me-password.c:980
+msgid "The two passwords are not equal."
+msgstr "As duas senhas não são iguais."
+
+#: capplets/about-me/mate-about-me-password.ui:38
+msgid "Change password"
+msgstr "Alterar senha"
+
+#: capplets/about-me/mate-about-me-password.ui:70
+msgid "Change pa_ssword"
+msgstr "_Alterar senha"
+
+#: capplets/about-me/mate-about-me-password.ui:124
+msgid "Change your password"
+msgstr "Altere a sua senha"
+
+#: capplets/about-me/mate-about-me-password.ui:142
+msgid ""
+"To change your password, enter your current password in the field below and click <b>Authenticate</b>.\n"
+"After you have authenticated, enter your new password, retype it for verification and click <b>Change password</b>."
+msgstr ""
+"Para alterar sua senha, digite sua senha atual no campo abaixo e clique em <b>Autenticar</b>.\n"
+"Após ter se autenticado, digite sua nova senha, redigite-a para verificação e clique em <b>Alterar senha</b>."
+
+#: capplets/about-me/mate-about-me-password.ui:171
+msgid "Current _password:"
+msgstr "_Senha atual:"
+
+#: capplets/about-me/mate-about-me-password.ui:187
+msgid "_New password:"
+msgstr "_Nova senha:"
+
+#: capplets/about-me/mate-about-me-password.ui:203
+msgid "_Retype new password:"
+msgstr "Re_digite a nova senha:"
+
+#: capplets/about-me/mate-about-me-password.ui:276
+msgid "_Authenticate"
+msgstr "_Autenticar"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:70
+msgid "Assistive Technologies Preferences"
+msgstr "Preferências de Tecnologias Assistivas"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:86
+#: capplets/appearance/data/appearance.ui:1238
+#: capplets/appearance/data/appearance.ui:2091
+#: capplets/default-applications/mate-default-applications-properties.ui:38
+#: capplets/display/display-capplet.ui:58
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:123
+#: capplets/mouse/mate-mouse-properties.ui:124
+#: capplets/windows/window-properties.ui:67
+msgid "_Help"
+msgstr "_Ajuda"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:102
+msgid "Close and _Log Out"
+msgstr "Fechar e _encerrar sessão"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:165
+#: capplets/accessibility/at-properties/mate-at-properties.desktop.in:3
+msgid "Assistive Technologies"
+msgstr "Tecnologias Assistivas"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:202
+msgid "_Preferred Applications"
+msgstr "Aplicativos _Preferenciais"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:210
+msgid "Jump to Preferred Applications dialog"
+msgstr "Ir para a caixa de diálogo de Aplicativos Preferenciais"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:222
+msgid "_Enable assistive technologies"
+msgstr "H_abilitar tecnologias assistivas"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:230
+msgid ""
+"Changes to enable assistive technologies will not take effect until your "
+"next log in."
+msgstr ""
+"Alterações na habilitação de tecnologias assistivas entrarão em vigor apenas"
+" na próxima sessão."
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:284
+#: capplets/time-admin/src/time-admin.ui:185
+msgid "Preferences"
+msgstr "Preferências"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:325
+msgid "_Keyboard Accessibility"
+msgstr "Acessibilidade do _teclado"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:333
+msgid "Jump to the Keyboard Accessibility dialog"
+msgstr "Ir para a caixa de diálogo de Acessibilidade do teclado"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:346
+msgid "_Mouse Accessibility"
+msgstr "Acessibilidade do _mouse"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:354
+msgid "Jump to the Mouse Accessibility dialog"
+msgstr "Ir para a caixa de diálogo de Acessibilidade do mouse"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:367
+msgid "Accessible Lo_gin"
+msgstr "Logi_n acessível"
+
+#: capplets/accessibility/at-properties/at-enable-dialog.ui:375
+msgid "Jump to the Accessible Login dialog"
+msgstr "Ir para a caixa de diálogo de Login acessível"
+
+#: capplets/accessibility/at-properties/mate-at-properties.desktop.in:4
+msgid "Choose which accessibility features to enable when you log in"
+msgstr "Escolha quais recursos de acessibilidade habilitar ao fazer login"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/accessibility/at-properties/mate-at-properties.desktop.in:13
+msgid "mate-control-center;MATE;accessibility;features;"
+msgstr "mate-control-center;MATE;acessibilidade;recursos;"
+
+#: capplets/appearance/appearance-desktop.c:616
+msgid "Add Wallpaper"
+msgstr "Adicionar plano de fundo"
+
+#: capplets/appearance/appearance-desktop.c:651
+msgid "All files"
+msgstr "Todos os arquivos"
+
+#: capplets/appearance/appearance-font.c:614
+msgid "Select Font"
+msgstr "Selecionar Fonte"
+
+#: capplets/appearance/appearance-font.c:617
+#: capplets/appearance/data/appearance.ui:991
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: capplets/appearance/appearance-font.c:619
+#: capplets/appearance/data/appearance.ui:3539
+#: capplets/common/theme-thumbnail.c:220 capplets/common/theme-thumbnail.c:302
+msgid "_Open"
+msgstr "_Abrir"
+
+#: capplets/appearance/appearance-font.c:624
+#: capplets/appearance/data/appearance.ui:3115
+msgid "Fonts"
+msgstr "Fontes"
+
+#: capplets/appearance/appearance-main.c:146
+msgid "Specify the filename of a theme to install"
+msgstr "Informe o nome de um arquivo de tema para instalar"
+
+#: capplets/appearance/appearance-main.c:147
+msgid "filename"
+msgstr "nome de arquivo"
+
+#: capplets/appearance/appearance-main.c:154
+msgid ""
+"Specify the name of the page to show (theme|background|fonts|interface)"
+msgstr "Informe o nome da página a exibir (theme|background|fonts|interface)"
+
+#: capplets/appearance/appearance-main.c:155
+#: capplets/default-applications/mate-da-capplet.c:782
+#: capplets/mouse/mate-mouse-properties.c:414
+msgid "page"
+msgstr "página"
+
+#: capplets/appearance/appearance-main.c:162
+msgid "[WALLPAPER...]"
+msgstr "[PLANO DE FUNDO...]"
+
+#: capplets/appearance/appearance-style.c:173
+#: capplets/common/mate-theme-info.c:506
+msgid "Default Pointer"
+msgstr "Cursor padrão"
+
+#: capplets/appearance/appearance-style.c:235
+#: capplets/appearance/appearance-themes.c:659
+#: capplets/appearance/theme-installer.c:391 font-viewer/font-view.c:298
+#: font-viewer/font-view.c:568
+msgid "Install"
+msgstr "Instalar"
+
+#: capplets/appearance/appearance-themes.c:647
+msgid "Apply Background"
+msgstr "Aplicar plano de fundo"
+
+#: capplets/appearance/appearance-themes.c:651
+msgid "Apply Font"
+msgstr "Aplicar fonte"
+
+#: capplets/appearance/appearance-themes.c:655
+msgid "Revert Font"
+msgstr "Reverter fonte"
+
+#: capplets/appearance/appearance-themes.c:688
+msgid ""
+"The current theme suggests a background and a font. Also, the last applied "
+"font suggestion can be reverted."
+msgstr ""
+"O tema atual sugere um plano de fundo e uma fonte. Além disso, a última "
+"sugestão de fonte aplicada pode ser revertida."
+
+#: capplets/appearance/appearance-themes.c:690
+msgid ""
+"The current theme suggests a background. Also, the last applied font "
+"suggestion can be reverted."
+msgstr ""
+"O tema atual sugere um plano de fundo. Além disso, a última sugestão de "
+"fonte aplicada pode ser revertida."
+
+#: capplets/appearance/appearance-themes.c:692
+msgid "The current theme suggests a background and a font."
+msgstr "O tema atual sugere um plano de fundo e uma fonte."
+
+#: capplets/appearance/appearance-themes.c:694
+msgid ""
+"The current theme suggests a font. Also, the last applied font suggestion "
+"can be reverted."
+msgstr ""
+"O tema atual sugere uma fonte. Além disso, a última sugestão de fonte "
+"aplicada pode ser revertida."
+
+#: capplets/appearance/appearance-themes.c:696
+msgid "The current theme suggests a background."
+msgstr "O tema atual sugere um plano de fundo."
+
+#: capplets/appearance/appearance-themes.c:698
+msgid "The last applied font suggestion can be reverted."
+msgstr "A última sugestão de fonte aplicada pode ser revertida."
+
+#: capplets/appearance/appearance-themes.c:700
+msgid "The current theme suggests a font."
+msgstr "O tema atual sugere uma fonte."
+
+#: capplets/appearance/appearance-themes.c:1012
+#: capplets/windows/mate-window-properties.c:248
+msgid "Custom"
+msgstr "Personalizado"
+
+#: capplets/appearance/data/appearance.ui:85
+msgid "Font Rendering Details"
+msgstr "Detalhes de renderização de fontes"
+
+#: capplets/appearance/data/appearance.ui:142
+msgid "R_esolution"
+msgstr "R_esolução:"
+
+#: capplets/appearance/data/appearance.ui:165
+msgid "Dots per inch (DPI):"
+msgstr "pontos por polegada"
+
+#: capplets/appearance/data/appearance.ui:201
+msgid "This resets the font DPI to the auto-detected value from Xserver."
+msgstr ""
+"Isso redefine a DPI da fonte para o valor detectado automaticamente no "
+"Xserver."
+
+#: capplets/appearance/data/appearance.ui:202
+msgid "Automatic detection:"
+msgstr "Detecção automática:"
+
+#: capplets/appearance/data/appearance.ui:246
+msgid "Smoothing"
+msgstr "Suavização"
+
+#: capplets/appearance/data/appearance.ui:280
+msgid "Gra_yscale"
+msgstr "Esc_ala de cinza"
+
+#: capplets/appearance/data/appearance.ui:326
+msgid "Sub_pixel (LCDs)"
+msgstr "_Subpixel (LCDs)"
+
+#: capplets/appearance/data/appearance.ui:372
+msgid "_None"
+msgstr "_Nenhuma"
+
+#. font hinting
+#: capplets/appearance/data/appearance.ui:452
+msgid "Hinting"
+msgstr "Otimização"
+
+#: capplets/appearance/data/appearance.ui:485
+msgid "N_one"
+msgstr "N_enhuma"
+
+#: capplets/appearance/data/appearance.ui:530
+msgid "_Slight"
+msgstr "_Discreta"
+
+#: capplets/appearance/data/appearance.ui:576
+msgid "_Full"
+msgstr "_Completa"
+
+#: capplets/appearance/data/appearance.ui:622
+msgid "_Medium"
+msgstr "_Média"
+
+#: capplets/appearance/data/appearance.ui:701
+msgid "Subpixel Order"
+msgstr "Ordem de subpixels"
+
+#. pixel order red, green, blue
+#: capplets/appearance/data/appearance.ui:732
+msgid "_RGB"
+msgstr "_RGB"
+
+#. pixel order blue, green, red
+#: capplets/appearance/data/appearance.ui:771
+msgid "_BGR"
+msgstr "_BGR"
+
+#. vertical hinting, pixel order blue, green, red
+#: capplets/appearance/data/appearance.ui:811
+msgid "VB_GR"
+msgstr "VB_GR"
+
+#. vertical hinting, pixel order red, green, blue
+#: capplets/appearance/data/appearance.ui:851
+msgid "_VRGB"
+msgstr "_VRGB"
+
+#: capplets/appearance/data/appearance.ui:975
+msgid "Save Theme As..."
+msgstr "Salvar tema como..."
+
+#: capplets/appearance/data/appearance.ui:1008
+#: capplets/appearance/data/appearance.ui:3548
+#: capplets/time-admin/src/time-admin.ui:370
+msgid "_Save"
+msgstr "_Salvar"
+
+#: capplets/appearance/data/appearance.ui:1073
+msgid "Save _background image"
+msgstr "Salvar imagem do _plano de fundo"
+
+#: capplets/appearance/data/appearance.ui:1087
+msgid "Save _notification theme"
+msgstr "Salvar tema de _notificação"
+
+#: capplets/appearance/data/appearance.ui:1104
+#: capplets/keybindings/mate-keybinding-properties.ui:80
+msgid "_Name:"
+msgstr "_Nome:"
+
+#: capplets/appearance/data/appearance.ui:1119
+msgid "_Description:"
+msgstr "_Descrição:"
+
+#: capplets/appearance/data/appearance.ui:1197
+msgid "Text below items"
+msgstr "Texto abaixo dos itens"
+
+#: capplets/appearance/data/appearance.ui:1200
+msgid "Text beside items"
+msgstr "Texto ao lado dos itens"
+
+#: capplets/appearance/data/appearance.ui:1203
+msgid "Icons only"
+msgstr "Apenas ícones"
+
+#: capplets/appearance/data/appearance.ui:1206
+msgid "Text only"
+msgstr "Somente texto"
+
+#: capplets/appearance/data/appearance.ui:1219
+msgid "Customize Theme"
+msgstr "Personalizar tema"
+
+#: capplets/appearance/data/appearance.ui:1341
+#: capplets/appearance/data/appearance.ui:1711
+#: capplets/appearance/data/appearance.ui:1794
+#: capplets/appearance/data/appearance.ui:1953
+#: capplets/appearance/data/appearance.ui:2197
+msgid "_Delete"
+msgstr "E_xcluir"
+
+#: capplets/appearance/data/appearance.ui:1371
+msgid "Controls"
+msgstr "Controles"
+
+#: capplets/appearance/data/appearance.ui:1408
+msgid "The current controls theme does not support color schemes."
+msgstr "O tema atual de controles não tem suporte a esquemas de cor."
+
+#: capplets/appearance/data/appearance.ui:1464
+msgid "_Tooltips:"
+msgstr "_Dicas de contexto:"
+
+#: capplets/appearance/data/appearance.ui:1550
+msgid "Text"
+msgstr "Texto"
+
+#: capplets/appearance/data/appearance.ui:1562
+#: capplets/appearance/data/appearance.ui:2613
+msgid "Background"
+msgstr "Plano de fundo"
+
+#: capplets/appearance/data/appearance.ui:1574
+msgid "_Selected items:"
+msgstr "Itens _selecionados:"
+
+#: capplets/appearance/data/appearance.ui:1588
+msgid "_Input boxes:"
+msgstr "Caixas de _entrada:"
+
+#: capplets/appearance/data/appearance.ui:1602
+msgid "_Windows:"
+msgstr "_Janelas:"
+
+#: capplets/appearance/data/appearance.ui:1629
+msgid "_Reset to Defaults"
+msgstr "_Restaurar padrões"
+
+#: capplets/appearance/data/appearance.ui:1661
+msgid "Colors"
+msgstr "Cores"
+
+#: capplets/appearance/data/appearance.ui:1744
+msgid "Window Border"
+msgstr "Borda da janela"
+
+#: capplets/appearance/data/appearance.ui:1827
+msgid "Icons"
+msgstr "Ícones"
+
+#: capplets/appearance/data/appearance.ui:1877
+msgid "_Size:"
+msgstr "_Tamanho:"
+
+#. small threshold
+#: capplets/appearance/data/appearance.ui:1898
+#: capplets/mouse/mate-mouse-properties.ui:680
+msgid "Small"
+msgstr "Pequenos"
+
+#. large threshold
+#: capplets/appearance/data/appearance.ui:1928
+#: capplets/mouse/mate-mouse-properties.ui:717
+msgid "Large"
+msgstr "Grandes"
+
+#: capplets/appearance/data/appearance.ui:1994
+msgid "Pointer"
+msgstr "Cursor"
+
+#: capplets/appearance/data/appearance.ui:2027
+msgid "Solid color"
+msgstr "Cor sólida"
+
+#: capplets/appearance/data/appearance.ui:2030
+msgid "Horizontal gradient"
+msgstr "Gradiente horizontal"
+
+#: capplets/appearance/data/appearance.ui:2033
+msgid "Vertical gradient"
+msgstr "Gradiente vertical"
+
+#: capplets/appearance/data/appearance.ui:2049
+msgid "Tile"
+msgstr "Lado a lado"
+
+#: capplets/appearance/data/appearance.ui:2052
+msgid "Zoom"
+msgstr "Ampliar"
+
+#: capplets/appearance/data/appearance.ui:2055
+msgid "Center"
+msgstr "Centralizar"
+
+#: capplets/appearance/data/appearance.ui:2058
+msgid "Scale"
+msgstr "Escalonar"
+
+#: capplets/appearance/data/appearance.ui:2061
+msgid "Stretch"
+msgstr "Redimensionar"
+
+#: capplets/appearance/data/appearance.ui:2064
+msgid "Span"
+msgstr "Distribuir"
+
+#: capplets/appearance/data/appearance.ui:2072
+msgid "Appearance Preferences"
+msgstr "Preferências de aparência"
+
+#: capplets/appearance/data/appearance.ui:2215
+msgid "Save _As..."
+msgstr "Salvar _como..."
+
+#: capplets/appearance/data/appearance.ui:2233
+msgid "C_ustomize..."
+msgstr "_Personalizar..."
+
+#: capplets/appearance/data/appearance.ui:2250
+msgid "_Install..."
+msgstr "_Instalar..."
+
+#: capplets/appearance/data/appearance.ui:2278
+msgid "Get more themes online"
+msgstr "Obter mais temas online"
+
+#: capplets/appearance/data/appearance.ui:2308
+msgid "Theme"
+msgstr "Tema"
+
+#: capplets/appearance/data/appearance.ui:2378
+msgid "_Style:"
+msgstr "_Estilo:"
+
+#: capplets/appearance/data/appearance.ui:2422
+msgid "C_olors:"
+msgstr "C_ores:"
+
+#: capplets/appearance/data/appearance.ui:2462
+#: capplets/appearance/data/appearance.ui:2478
+msgid "Open a dialog to specify the color"
+msgstr "Abrir uma caixa de diálogo para informar a cor"
+
+#: capplets/appearance/data/appearance.ui:2533
+msgid "Get more backgrounds online"
+msgstr "Obter mais planos de fundo online"
+
+#: capplets/appearance/data/appearance.ui:2573
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:703
+msgid "_Add..."
+msgstr "_Adicionar"
+
+#: capplets/appearance/data/appearance.ui:2709
+msgid "_Application font:"
+msgstr "Fonte para os _aplicativos:"
+
+#: capplets/appearance/data/appearance.ui:2724
+msgid "_Document font:"
+msgstr "Fonte para _documentos:"
+
+#: capplets/appearance/data/appearance.ui:2738
+msgid "Des_ktop font:"
+msgstr "Fonte para a área de _trabalho:"
+
+#: capplets/appearance/data/appearance.ui:2753
+msgid "_Window title font:"
+msgstr "Fonte para o título das _janelas:"
+
+#: capplets/appearance/data/appearance.ui:2768
+msgid "_Fixed width font:"
+msgstr "Fonte de _largura fixa:"
+
+#: capplets/appearance/data/appearance.ui:2808
+msgid "Add new f_ont..."
+msgstr "Adicionar nova f_onte..."
+
+#: capplets/appearance/data/appearance.ui:2839
+msgid "Rendering"
+msgstr "Renderização"
+
+#: capplets/appearance/data/appearance.ui:2871
+msgid "Sub_pixel smoothing (LCDs)"
+msgstr "_Suavização de subpixel (LCDs)"
+
+#: capplets/appearance/data/appearance.ui:2917
+msgid "Best _shapes"
+msgstr "Mel_hores formas"
+
+#: capplets/appearance/data/appearance.ui:2963
+msgid "_Monochrome"
+msgstr "_Monocromático"
+
+#: capplets/appearance/data/appearance.ui:3008
+msgid "Best co_ntrast"
+msgstr "Melhor _contraste"
+
+#: capplets/appearance/data/appearance.ui:3085
+msgid "D_etails..."
+msgstr "D_etalhes..."
+
+#: capplets/appearance/data/appearance.ui:3140
+msgid "Menus and Toolbars"
+msgstr "Menus e Barras de Ferramentas"
+
+#: capplets/appearance/data/appearance.ui:3175
+msgid "Show _icons in menus"
+msgstr "Mostrar ícones nos menus"
+
+#: capplets/appearance/data/appearance.ui:3192
+msgid "_Editable menu shortcut keys"
+msgstr "Teclas de atalho de menu editáveis"
+
+#: capplets/appearance/data/appearance.ui:3215
+msgid "Toolbar _button labels:"
+msgstr "Rótulos nos botões das Barras de Ferramentas:"
+
+#: capplets/appearance/data/appearance.ui:3283
+msgid "Buttons"
+msgstr "Botões"
+
+#: capplets/appearance/data/appearance.ui:3312
+msgid "Show icons on buttons"
+msgstr "Mostrar ícones nos botões"
+
+#: capplets/appearance/data/appearance.ui:3316
+msgid "Whether buttons may display an icon in addition to the button text"
+msgstr "Se botões devem exibir um ícone a cada texto do botão"
+
+#: capplets/appearance/data/appearance.ui:3353
+msgid "File Chooser"
+msgstr "Escolher Arquivo"
+
+#: capplets/appearance/data/appearance.ui:3388
+msgid "Show hidden items"
+msgstr "Mostrar itens ocultos"
+
+#: capplets/appearance/data/appearance.ui:3405
+msgid "Show size column"
+msgstr "Mostrar coluna de tamanho"
+
+#: capplets/appearance/data/appearance.ui:3421
+msgid "Show type column"
+msgstr "Mostrar tipo de coluna"
+
+#: capplets/appearance/data/appearance.ui:3437
+msgid "Sort directories first"
+msgstr "Classifique os diretórios primeiro"
+
+#: capplets/appearance/data/appearance.ui:3483
+msgid "Preview"
+msgstr "Visualização"
+
+#: capplets/appearance/data/appearance.ui:3523
+msgid "_File"
+msgstr "_Arquivo"
+
+#: capplets/appearance/data/appearance.ui:3530
+msgid "_New"
+msgstr "_Novo"
+
+#: capplets/appearance/data/appearance.ui:3563
+msgid "_Print"
+msgstr "_Imprimir"
+
+#: capplets/appearance/data/appearance.ui:3578
+msgid "_Quit"
+msgstr "_Sair"
+
+#: capplets/appearance/data/appearance.ui:3593
+msgid "Edit"
+msgstr "Editar"
+
+#: capplets/appearance/data/appearance.ui:3600
+msgid "cu_T"
+msgstr ""
+
+#: capplets/appearance/data/appearance.ui:3609
+msgid "_Copy"
+msgstr "_Copiar"
+
+#: capplets/appearance/data/appearance.ui:3618
+msgid "_Paste"
+msgstr "C_olar"
+
+#: capplets/appearance/data/appearance.ui:3650
+msgid "New"
+msgstr "Novo"
+
+#: capplets/appearance/data/appearance.ui:3723
+msgid "Interface"
+msgstr "Interface"
+
+#: capplets/appearance/data/mate-appearance-properties.desktop.in:3
+msgid "Appearance"
+msgstr "Aparência"
+
+#: capplets/appearance/data/mate-appearance-properties.desktop.in:4
+msgid "Customize the look of the desktop"
+msgstr "Personalizar a aparência da área de trabalho"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/appearance/data/mate-appearance-properties.desktop.in:13
+msgid "mate-control-center;MATE;appearance;properties;desktop;customize;look;"
+msgstr ""
+"mate-control-center;MATE;aparência;propriedades;área de "
+"trabalho;personalizar;olhar;"
+
+#: capplets/appearance/data/mate-theme-installer.desktop.in:3
+msgid "Theme Installer"
+msgstr "Instalador de temas"
+
+#: capplets/appearance/data/mate-theme-installer.desktop.in:4
+msgid "Installs themes packages for various parts of the desktop"
+msgstr "Instala pacotes de temas para várias partes da área de trabalho"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/appearance/data/mate-theme-installer.desktop.in:14
+msgid "mate-control-center;MATE;install;desktop;themes;"
+msgstr "mate-controle-center;MATE;instalar;desktop;temas;"
+
+#: capplets/appearance/data/mate-theme-package.xml.in:5
+msgid "Mate Theme Package"
+msgstr "Pacote de Tema do Mate"
+
+#: capplets/appearance/mate-wp-info.c:51
+msgid "No Desktop Background"
+msgstr "Nenhum plano de fundo"
+
+#: capplets/appearance/mate-wp-item.c:288
+msgid "unknown"
+msgstr "desconhecido"
+
+#: capplets/appearance/mate-wp-item.c:295
+msgid "Slide Show"
+msgstr "Apresentação de slides"
+
+#: capplets/appearance/mate-wp-item.c:297
+msgid "Image"
+msgstr "Imagem"
+
+#: capplets/appearance/mate-wp-item.c:303
+msgid "multiple sizes"
+msgstr "tamanhos múltiplos"
+
+#: capplets/appearance/mate-wp-item.c:306
+#, c-format
+msgid "%d %s by %d %s"
+msgstr "%d %s por %d %s"
+
+#: capplets/appearance/mate-wp-item.c:308
+#: capplets/appearance/mate-wp-item.c:310
+msgid "pixel"
+msgid_plural "pixels"
+msgstr[0] "pixels"
+msgstr[1] "pixels"
+msgstr[2] "pixels"
+
+#: capplets/appearance/mate-wp-item.c:319
+#, c-format
+msgid ""
+"<b>%s</b>\n"
+"%s, %s\n"
+"Folder: %s\n"
+"Artist: %s"
+msgstr ""
+"<b>%s</b>\n"
+"%s, %s\n"
+"Pasta: %s\n"
+"Artista: %s"
+
+#: capplets/appearance/mate-wp-item.c:334
+#, c-format
+msgid ""
+"<b>%s</b>\n"
+"%s\n"
+"Folder: %s\n"
+"Artist: %s"
+msgstr ""
+"<b>%s</b>\n"
+"%s\n"
+"Pasta: %s\n"
+"Artista: %s"
+
+#: capplets/appearance/mate-wp-item.c:339
+msgid "Image missing"
+msgstr "Imagem ausente"
+
+#: capplets/appearance/theme-installer.c:186
+#: capplets/appearance/theme-installer.c:242
+msgid "Cannot install theme"
+msgstr "Não foi possível instalar o tema"
+
+#: capplets/appearance/theme-installer.c:188
+#, c-format
+msgid "The %s utility is not installed."
+msgstr "O utilitário %s não está instalado."
+
+#: capplets/appearance/theme-installer.c:244
+msgid "There was a problem while extracting the theme."
+msgstr "Houve um problema ao extrair o tema."
+
+#: capplets/appearance/theme-installer.c:274
+msgid "There was an error installing the selected file"
+msgstr "Houve um erro ao instalar o arquivo selecionado"
+
+#: capplets/appearance/theme-installer.c:275
+#, c-format
+msgid "\"%s\" does not appear to be a valid theme."
+msgstr "\"%s\" não parece ser um tema válido."
+
+#: capplets/appearance/theme-installer.c:276
+#, c-format
+msgid ""
+"\"%s\" does not appear to be a valid theme. It may be a theme engine which "
+"you need to compile."
+msgstr ""
+"\"%s\" não parece ser um tema válido. Talvez seja um motor de tema que você "
+"precisa compilar."
+
+#: capplets/appearance/theme-installer.c:375
+#, c-format
+msgid "The theme \"%s\" already exists."
+msgstr "O tema \"%s\" já existe."
+
+#: capplets/appearance/theme-installer.c:385
+msgid "Do you want to install it again?"
+msgstr "Você gostaria de reinstalá-lo?"
+
+#: capplets/appearance/theme-installer.c:388
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: capplets/appearance/theme-installer.c:409
+#: capplets/appearance/theme-util.c:122
+msgid "Theme cannot be deleted"
+msgstr "O tema não pôde ser excluído"
+
+#: capplets/appearance/theme-installer.c:427
+#, c-format
+msgid "Installation for theme \"%s\" failed."
+msgstr "Falha na instalação do tema \"%s\"."
+
+#: capplets/appearance/theme-installer.c:466
+#, c-format
+msgid "The theme \"%s\" has been installed."
+msgstr "O tema \"%s\" foi instalado."
+
+#: capplets/appearance/theme-installer.c:476
+msgid "Would you like to apply it now, or keep your current theme?"
+msgstr "Você gostaria de aplicá-lo agora ou prefere manter o tema atual?"
+
+#: capplets/appearance/theme-installer.c:479
+msgid "Keep Current Theme"
+msgstr "Manter tema atual"
+
+#: capplets/appearance/theme-installer.c:482
+msgid "Apply New Theme"
+msgstr "Aplicar novo tema"
+
+#: capplets/appearance/theme-installer.c:534
+#, c-format
+msgid "MATE Theme %s correctly installed"
+msgstr "Tema %s do MATE instalado corretamente"
+
+#: capplets/appearance/theme-installer.c:600
+msgid "Failed to create temporary directory"
+msgstr "Falha ao criar diretório temporário"
+
+#: capplets/appearance/theme-installer.c:662
+msgid "New themes have been successfully installed."
+msgstr "Novos temas instalados com sucesso."
+
+#: capplets/appearance/theme-installer.c:709
+msgid "No theme file location specified to install"
+msgstr "Não foi informada nenhuma localização de temas para instalação"
+
+#: capplets/appearance/theme-installer.c:733
+#, c-format
+msgid ""
+"Insufficient permissions to install the theme in:\n"
+"%s"
+msgstr ""
+"Permissões insuficientes para instalar o tema em:\n"
+"%s"
+
+#: capplets/appearance/theme-installer.c:811
+msgid "Select Theme"
+msgstr "Selecionar tema"
+
+#: capplets/appearance/theme-installer.c:822
+msgid "Theme Packages"
+msgstr "Pacotes de tema"
+
+#: capplets/appearance/theme-save.c:94
+msgid "Theme name must be present"
+msgstr "O nome do tema tem de estar presente"
+
+#: capplets/appearance/theme-save.c:157
+msgid "The theme already exists. Would you like to replace it?"
+msgstr "O tema já existe. Você gostaria de substituí-lo?"
+
+#: capplets/appearance/theme-save.c:158
+#: capplets/common/file-transfer-dialog.c:436
+msgid "_Overwrite"
+msgstr "S_obrescrever"
+
+#: capplets/appearance/theme-util.c:71
+msgid "Would you like to delete this theme?"
+msgstr "Você gostaria de remover este tema?"
+
+#: capplets/appearance/theme-util.c:282
+msgid "Could not install theme engine"
+msgstr "Não foi possível instalar o motor de tema"
+
+#: capplets/common/activate-settings-daemon.c:15
+msgid ""
+"Unable to start the settings manager 'mate-settings-daemon'.\n"
+"Without the MATE settings manager running, some preferences may not take effect. This could indicate a problem with DBus, or a non-MATE (e.g. KDE) settings manager may already be active and conflicting with the MATE settings manager."
+msgstr ""
+"Não foi possível iniciar o gerenciador de configurações 'mate-settings-daemon'.\n"
+"Se o gerenciador de configurações do MATE não estiver em execução, algumas preferências podem não entrar em vigor. Isso pode indicar um problema com o DBus, ou pode haver um gerenciador de configurações que não seja do MATE (por exemplo, do KDE) que esteja ativo e em conflito com o gerenciador de configurações do MATE."
+
+#: capplets/common/capplet-util.c:82
+#, c-format
+msgid "There was an error displaying help: %s"
+msgstr "Houve um erro ao exibir a ajuda: %s"
+
+#: capplets/common/file-transfer-dialog.c:96
+#, c-format
+msgid "Copying file: %u of %u"
+msgstr "Copiando arquivo: %u de %u"
+
+#: capplets/common/file-transfer-dialog.c:143
+#, c-format
+msgid "Copying '%s'"
+msgstr "Copiando '%s'"
+
+#: capplets/common/file-transfer-dialog.c:183
+#: capplets/common/file-transfer-dialog.c:308
+msgid "Copying files"
+msgstr "Copiando arquivos"
+
+#: capplets/common/file-transfer-dialog.c:222
+msgid "Parent Window"
+msgstr "Janela mãe"
+
+#: capplets/common/file-transfer-dialog.c:223
+msgid "Parent window of the dialog"
+msgstr "Janela mãe da caixa de diálogo"
+
+#: capplets/common/file-transfer-dialog.c:229
+msgid "From URI"
+msgstr "URI Fonte"
+
+#: capplets/common/file-transfer-dialog.c:230
+msgid "URI currently transferring from"
+msgstr "URI a partir do qual se está transferindo"
+
+#: capplets/common/file-transfer-dialog.c:237
+msgid "To URI"
+msgstr "URI Destino"
+
+#: capplets/common/file-transfer-dialog.c:238
+msgid "URI currently transferring to"
+msgstr "URI para o qual se está transferindo"
+
+#: capplets/common/file-transfer-dialog.c:245
+msgid "Fraction completed"
+msgstr "Fração concluída"
+
+#: capplets/common/file-transfer-dialog.c:246
+msgid "Fraction of transfer currently completed"
+msgstr "Fração da transferência concluída atualmente"
+
+#: capplets/common/file-transfer-dialog.c:253
+msgid "Current URI index"
+msgstr "Índice do URI atual"
+
+#: capplets/common/file-transfer-dialog.c:254
+msgid "Current URI index - starts from 1"
+msgstr "Índice do URI atual - começa em 1"
+
+#: capplets/common/file-transfer-dialog.c:261
+msgid "Total URIs"
+msgstr "Total de URIs"
+
+#: capplets/common/file-transfer-dialog.c:262
+msgid "Total number of URIs"
+msgstr "Número total de URIs"
+
+#: capplets/common/file-transfer-dialog.c:430
+#, c-format
+msgid "File '%s' already exists. Do you want to overwrite it?"
+msgstr "O arquivo '%s' já existe. Você gostaria de sobrescrevê-lo?"
+
+#: capplets/common/file-transfer-dialog.c:433
+msgid "_Skip"
+msgstr "_Ignorar"
+
+#: capplets/common/file-transfer-dialog.c:434
+msgid "Overwrite _All"
+msgstr "_Sobrescrever todos"
+
+#: capplets/common/mate-theme-info.c:1606
+#, c-format
+msgid ""
+"This theme will not look as intended because the required GTK+ theme '%s' is"
+" not installed."
+msgstr ""
+"Este tema não será exibido conforme pretendido porque o tema GTK+ '%s' não "
+"está instalado."
+
+#: capplets/common/mate-theme-info.c:1614
+#, c-format
+msgid ""
+"This theme will not look as intended because the required window manager "
+"theme '%s' is not installed."
+msgstr ""
+"Este tema não será exibido conforme pretendido porque o tema '%s' do "
+"gerenciador de janelas não está instalado."
+
+#: capplets/common/mate-theme-info.c:1621
+#, c-format
+msgid ""
+"This theme will not look as intended because the required icon theme '%s' is"
+" not installed."
+msgstr ""
+"Este tema não será exibido conforme pretendido porque o tema de ícones '%s' "
+"não está instalado."
+
+#: capplets/default-applications/mate-default-applications-properties.desktop.in:3
+#: capplets/default-applications/mate-default-applications-properties.ui:23
+msgid "Preferred Applications"
+msgstr "Aplicativos preferenciais"
+
+#: capplets/default-applications/mate-default-applications-properties.desktop.in:4
+msgid "Select your default applications"
+msgstr "Selecione seus aplicativos padrão"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/default-applications/mate-default-applications-properties.desktop.in:13
+msgid "mate-control-center;MATE;default;preferred;applications;"
+msgstr "mate-control-center;MATE;padrão;preferido;aplicativos;"
+
+#: capplets/default-applications/mate-da-capplet.c:781
+msgid "Specify the name of the page to show (internet|multimedia|system|a11y)"
+msgstr "Informe o nome da página a exibir (internet|multimedia|system|a11y)"
+
+#: capplets/default-applications/mate-da-capplet.c:789
+msgid "- MATE Default Applications"
+msgstr "- Aplicativos Padrões do MATE"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:147
+msgid "Web Browser"
+msgstr "Navegador web"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:217
+msgid "Mail Reader"
+msgstr "Leitor de e-mail"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:287
+msgid "Instant Messenger"
+msgstr "Mensageiro instantâneo"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:306
+msgid "Internet"
+msgstr "Internet"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:376
+msgid "Image Viewer"
+msgstr "Visualizador de imagens"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:446
+msgid "Multimedia Player"
+msgstr "Reprodutor de multimídia"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:516
+msgid "Video Player"
+msgstr "Reprodutor de vídeos"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:538
+msgid "Multimedia"
+msgstr "Multimídia"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:609
+msgid "Text Editor"
+msgstr "Editor de textos"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:679
+msgid "Terminal Emulator"
+msgstr "Emulador de terminal"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:749
+msgid "File Manager"
+msgstr "Gerenciador de Arquivos"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:819
+msgid "Calculator"
+msgstr "Calculadora"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:841
+msgid "System"
+msgstr "Sistema"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:912
+msgid "Document Viewer"
+msgstr "Visualizador de Documentos"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:982
+msgid "Word Processor"
+msgstr "Processador de Texto"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1052
+msgid "Spreadsheet Editor"
+msgstr "Editor de Planilhas"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1074
+msgid "Office"
+msgstr "Escritório"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1133
+msgid "_Run at start"
+msgstr "Executar ao inicia_r"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1161
+msgid "Visual"
+msgstr "Visual"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1219
+msgid "Run at st_art"
+msgstr "Executar ao inici_ar"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1247
+msgid "Mobility"
+msgstr "Mobilidade"
+
+#: capplets/default-applications/mate-default-applications-properties.ui:1269
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1562
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+#: capplets/display/display-capplet.ui:22
+#: capplets/display/xrandr-capplet.c:310 capplets/display/xrandr-capplet.c:349
+msgid "Normal"
+msgstr "Normal"
+
+#: capplets/display/display-capplet.ui:25
+#: capplets/display/xrandr-capplet.c:311
+#: capplets/windows/window-properties.ui:616
+msgid "Left"
+msgstr "Esquerda"
+
+#: capplets/display/display-capplet.ui:28
+#: capplets/display/xrandr-capplet.c:312
+#: capplets/windows/window-properties.ui:615
+msgid "Right"
+msgstr "Direita"
+
+#: capplets/display/display-capplet.ui:31
+msgid "Upside-down"
+msgstr "De cabeça para baixo"
+
+#: capplets/display/display-capplet.ui:43
+msgid "Monitor Preferences"
+msgstr "Preferências do monitor"
+
+#: capplets/display/display-capplet.ui:75
+msgid "Apply system-wide"
+msgstr "Aplicar ao sistema inteiro"
+
+#: capplets/display/display-capplet.ui:79
+msgid ""
+"Applies the current configuration for other MATE users on the computer. Note"
+" that this doesn't affect login screens or other desktop environments."
+msgstr ""
+"Aplica as configurações atuais para outros usuários do MATE neste "
+"computador. Note que isso não afetará as telas de login nem outros ambientes"
+" de trabalho."
+
+#: capplets/display/display-capplet.ui:90
+msgid "_Apply"
+msgstr "_Aplicar"
+
+#: capplets/display/display-capplet.ui:162
+msgid "Sa_me image in all monitors"
+msgstr "Mes_ma imagem em todos os monitores"
+
+#: capplets/display/display-capplet.ui:177
+msgid "_Detect monitors"
+msgstr "_Detectar monitores"
+
+#: capplets/display/display-capplet.ui:220
+msgid "_Resolution:"
+msgstr "_Resolução:"
+
+#: capplets/display/display-capplet.ui:234
+msgid "Re_fresh rate:"
+msgstr "Ta_xa de atualização:"
+
+#: capplets/display/display-capplet.ui:271
+msgid "On"
+msgstr "Ligado"
+
+#: capplets/display/display-capplet.ui:287
+msgid "Off"
+msgstr "Desligado"
+
+#: capplets/display/display-capplet.ui:326
+msgid "Include _panel"
+msgstr "Incluir _painel"
+
+#: capplets/display/display-capplet.ui:352
+msgid "Set as primary"
+msgstr "Definir como primário"
+
+#: capplets/display/display-capplet.ui:357
+msgid "Sets the selected monitor as primary."
+msgstr "Define o monitor selecionado como primário."
+
+#: capplets/display/display-capplet.ui:369
+msgid "R_otation:"
+msgstr "R_otação:"
+
+#: capplets/display/display-capplet.ui:388
+#: capplets/display/xrandr-capplet.c:626
+msgid "Monitor"
+msgstr "Monitor"
+
+#: capplets/display/display-capplet.ui:426
+msgid "Panel icon"
+msgstr "Ícone do painel"
+
+#: capplets/display/display-capplet.ui:445
+msgid "_Show monitors in panel"
+msgstr "_Mostrar monitores no painel"
+
+#: capplets/display/display-capplet.ui:477
+msgid "Scaling"
+msgstr "Escala"
+
+#: capplets/display/mate-display-properties.desktop.in:3
+msgid "Displays"
+msgstr "Monitores"
+
+#: capplets/display/mate-display-properties.desktop.in:4
+msgid "Change resolution and position of monitors and projectors"
+msgstr "Altera a resolução e a posição de monitores e projetores"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/display/mate-display-properties.desktop.in:13
+msgid ""
+"mate-control-center;MATE;resolution;position;monitors;display;properties;"
+msgstr ""
+
+#: capplets/display/mate-display-properties-install-systemwide.c:46
+#, c-format
+msgid ""
+"Usage: %s SOURCE_FILE DEST_NAME\n"
+"\n"
+"This program installs a RANDR profile for multi-monitor setups into\n"
+"a systemwide location.  The resulting profile will get used when\n"
+"the RANDR plug-in gets run in mate-settings-daemon.\n"
+"\n"
+"SOURCE_FILE - a full pathname, typically /home/username/.config/monitors.xml\n"
+"\n"
+"DEST_NAME - relative name for the installed file.  This will get put in\n"
+"            the systemwide directory for RANDR configurations,\n"
+"            so the result will typically be %s/DEST_NAME\n"
+msgstr ""
+"Utilização: %s ARQUIVO_FONTE NOME_DESTINO\n"
+"\n"
+"Este programa instala um perfil RANDR para configurações de múltiplos monitores num local acessível ao sistema inteiro. O perfil resultante será utilizado quando\n"
+"o plug-in RANDR for executado no módulo 'mate-settings-daemon'.\n"
+"\n"
+"ARQUIVO_FONTE - um caminho completo, tipicamente /home/nome_usuario/.config/monitors.xml\n"
+"\n"
+"NOME_DESTINO - nome relativo para o arquivo instalado. Ele será copiado no diretório global para configurações RANDR, portanto o resultado será tipicamente %s/NOME_DESTINO\n"
+
+#. Translators: only able to install RANDR profiles as root
+#: capplets/display/mate-display-properties-install-systemwide.c:155
+msgid "This program can only be used by the root user"
+msgstr "Este programa pode ser executado apenas pelo usuário root"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:172
+msgid "The source filename must be absolute"
+msgstr "O nome do arquivo fonte deve ser absoluto"
+
+#. Translators: first %s is a filename; second %s is an error message
+#: capplets/display/mate-display-properties-install-systemwide.c:183
+#, c-format
+msgid "Could not open %s: %s\n"
+msgstr "Não foi possível abrir %s: %s\n"
+
+#. Translators: first %s is a filename; second %s is an error message
+#: capplets/display/mate-display-properties-install-systemwide.c:192
+#, c-format
+msgid "Could not get information for %s: %s\n"
+msgstr "Não foi possível obter informações para %s: %s\n"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:199
+#, c-format
+msgid "%s must be a regular file\n"
+msgstr "%s deve ser um arquivo comum\n"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:208
+msgid "This program must only be run through pkexec(1)"
+msgstr "Este programa deve ser executado apenas via pkexec(1)"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:213
+msgid "PKEXEC_UID must be set to an integer value"
+msgstr "PKEXEC_UID deve ser um valor inteiro"
+
+#. Translators: we are complaining that a file must be really owned by the
+#. user who called this program
+#: capplets/display/mate-display-properties-install-systemwide.c:219
+#, c-format
+msgid "%s must be owned by you\n"
+msgstr "%s deve pertencer a você\n"
+
+#. Translators: here we are saying that a plain filename must look like
+#. "filename", not like "some_dir/filename"
+#: capplets/display/mate-display-properties-install-systemwide.c:227
+#, c-format
+msgid "%s must not have any directory components\n"
+msgstr "%s não deve conter quaisquer componentes de diretório\n"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:235
+#, c-format
+msgid "%s must be a directory\n"
+msgstr "%s deve ser um diretório\n"
+
+#. Translators: the first %s/%s is a directory/filename; the last %s is an
+#. error message
+#: capplets/display/mate-display-properties-install-systemwide.c:246
+#, c-format
+msgid "Could not open %s/%s: %s\n"
+msgstr "Não foi possível abrir %s/%s: %s\n"
+
+#: capplets/display/mate-display-properties-install-systemwide.c:266
+#, c-format
+msgid "Could not rename %s to %s: %s\n"
+msgstr "Não foi possível renomear %s para %s: %s\n"
+
+#: capplets/display/org.mate.randr.policy.in:17
+msgid "Install multi-monitor settings for the whole system"
+msgstr "Instalar configurações de múltiplos monitores para o sistema inteiro"
+
+#: capplets/display/org.mate.randr.policy.in:18
+msgid ""
+"Authentication is required to install multi-monitor settings for all users"
+msgstr ""
+"É necessário autenticar-se para instalar configurações de múltiplos "
+"monitores para todos os usuários"
+
+#: capplets/display/xrandr-capplet.c:313
+msgid "Upside Down"
+msgstr "De cabeça para baixo"
+
+#: capplets/display/xrandr-capplet.c:355
+#, c-format
+msgid "%d Hz"
+msgstr "%d Hz"
+
+#: capplets/display/xrandr-capplet.c:553
+msgid "auto detect"
+msgstr ""
+
+#: capplets/display/xrandr-capplet.c:553
+msgid "100%"
+msgstr "100%"
+
+#: capplets/display/xrandr-capplet.c:553
+msgid "200%"
+msgstr "200%"
+
+#. Translators:  this is the feature where what you see on your laptop's
+#. * screen is the same as your external monitor.  Here, "Mirror" is being
+#. * used as an adjective, not as a verb.  For example, the Spanish
+#. * translation could be "Pantallas en Espejo", *not* "Espejar Pantallas".
+#: capplets/display/xrandr-capplet.c:615
+#: capplets/display/xrandr-capplet.c:1692
+msgid "Mirror Screens"
+msgstr "Telas Espelhadas"
+
+#: capplets/display/xrandr-capplet.c:617
+#, c-format
+msgid "Monitor: %s"
+msgstr "Monitor: %s"
+
+#: capplets/display/xrandr-capplet.c:688
+#, c-format
+msgid "%u x %u"
+msgstr ""
+
+#: capplets/display/xrandr-capplet.c:1548
+msgid ""
+"Select a monitor to change its properties; drag it to rearrange its "
+"placement."
+msgstr ""
+"Selecione um monitor para alterar suas propriedades; arraste-o para ajustar "
+"seu posicionamento."
+
+#: capplets/display/xrandr-capplet.c:2145
+msgid "Could not save the monitor configuration"
+msgstr "Não foi possível salvar a configuração do monitor"
+
+#: capplets/display/xrandr-capplet.c:2166
+msgid "Could not get session bus while applying display configuration"
+msgstr ""
+"Não foi possível obter o barramento da sessão ao aplicar as configurações de"
+" exibição"
+
+#: capplets/display/xrandr-capplet.c:2185
+msgid "Could not detect displays"
+msgstr "Não foi possível detectar o(s) monitor(es)"
+
+#: capplets/display/xrandr-capplet.c:2367
+msgid "The monitor configuration has been saved"
+msgstr "A configuração do(s) monitor(es) foi salva"
+
+#: capplets/display/xrandr-capplet.c:2369
+msgid "This configuration will be used the next time someone logs in."
+msgstr ""
+"A configuração será utilizada da próxima vez em que alguém fizer login."
+
+#: capplets/display/xrandr-capplet.c:2378
+msgid "Could not set the default configuration for monitors"
+msgstr "Não foi possível definir a configuração padrão para o(s) monitor(es)"
+
+#: capplets/display/xrandr-capplet.c:2449
+msgid "Could not get screen information"
+msgstr "Não foi possível obter informações sobre o(s) monitor(es)"
+
+#: capplets/display/xrandr-capplet.c:2568
+msgid "Could not open help content"
+msgstr "Não foi possível abrir conteúdo de ajuda"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:2
+msgid "Sound"
+msgstr "Som"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:4
+msgid "Volume mute"
+msgstr "Mudo"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:6
+msgid "Volume down"
+msgstr "Abaixar volume"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:8
+msgid "Volume up"
+msgstr "Aumentar volume"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:10
+msgid "Volume mute quietly"
+msgstr "Aumentar o som lentamente"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:12
+msgid "Volume down quietly"
+msgstr "Diminuir o som discretamente"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:14
+msgid "Volume up quietly"
+msgstr "Aumentar o som discretamente"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:16
+msgid "Microphone mute"
+msgstr "Silenciar o microfone"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:18
+msgid "Launch media player"
+msgstr "Lançar reprodutor de mídia"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:20
+msgid "Play (or play/pause)"
+msgstr "Reproduzir (ou reproduzir/pausar)"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:22
+msgid "Pause playback"
+msgstr "Pausar reprodução"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:24
+msgid "Stop playback"
+msgstr "Parar reprodução"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:26
+msgid "Previous track"
+msgstr "Faixa anterior"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:28
+msgid "Next track"
+msgstr "Próxima faixa"
+
+#: capplets/keybindings/00-multimedia-key.xml.in:30
+msgid "Eject"
+msgstr "Ejetar"
+
+#: capplets/keybindings/01-desktop-key.xml.in:2 libslab/bookmark-agent.c:1173
+msgid "Desktop"
+msgstr "Área de trabalho"
+
+#: capplets/keybindings/01-desktop-key.xml.in:4
+msgid "Launch help browser"
+msgstr "Lançar o navegador de ajuda"
+
+#: capplets/keybindings/01-desktop-key.xml.in:6
+msgid "Launch calculator"
+msgstr "Lançar calculadora"
+
+#: capplets/keybindings/01-desktop-key.xml.in:8
+msgid "Launch email client"
+msgstr "Lançar cliente de e-mail"
+
+#: capplets/keybindings/01-desktop-key.xml.in:10
+msgid "Launch instant messenger"
+msgstr ""
+
+#: capplets/keybindings/01-desktop-key.xml.in:12
+msgid "Launch web browser"
+msgstr "Lançar o navegador na Web"
+
+#: capplets/keybindings/01-desktop-key.xml.in:14
+msgid "Log out"
+msgstr "Encerrar sessão"
+
+#: capplets/keybindings/01-desktop-key.xml.in:16
+msgid "Shut down"
+msgstr "Desligar"
+
+#: capplets/keybindings/01-desktop-key.xml.in:18
+msgid "Lock screen"
+msgstr "Bloquear tela"
+
+#: capplets/keybindings/01-desktop-key.xml.in:20
+msgid "Home folder"
+msgstr "Pasta pessoal"
+
+#: capplets/keybindings/01-desktop-key.xml.in:22 font-viewer/font-view.c:842
+#: libslab/bookmark-agent.c:1212
+msgid "Search"
+msgstr "Pesquisar"
+
+#: capplets/keybindings/01-desktop-key.xml.in:24
+msgid "Launch settings"
+msgstr "Configurações de inicialização"
+
+#: capplets/keybindings/eggcellrendererkeys.c:12
+msgid "New shortcut..."
+msgstr "Novo atalho..."
+
+#: capplets/keybindings/eggcellrendererkeys.c:147
+#: capplets/keybindings/eggcellrendererkeys.c:148
+msgid "Accelerator key"
+msgstr "Tecla de atalho"
+
+#: capplets/keybindings/eggcellrendererkeys.c:157
+#: capplets/keybindings/eggcellrendererkeys.c:158
+msgid "Accelerator modifiers"
+msgstr "Modificadores de atalhos"
+
+#: capplets/keybindings/eggcellrendererkeys.c:166
+#: capplets/keybindings/eggcellrendererkeys.c:167
+msgid "Accelerator keycode"
+msgstr "Código de tecla de atalho"
+
+#: capplets/keybindings/eggcellrendererkeys.c:177
+msgid "Accel Mode"
+msgstr "Modo de atalho"
+
+#: capplets/keybindings/eggcellrendererkeys.c:178
+msgid "The type of accelerator."
+msgstr "O tipo de atalho."
+
+#: capplets/keybindings/eggcellrendererkeys.c:220
+#: capplets/keybindings/mate-keybinding-properties.c:117
+#: capplets/mouse/mate-mouse-properties.c:356 typing-break/drwright.c:525
+msgid "Disabled"
+msgstr "Oculta"
+
+#: capplets/keybindings/mate-keybinding-properties.c:199
+msgid "<Unknown Action>"
+msgstr "<Ação desconhecida>"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1015
+#: capplets/keybindings/mate-keybinding-properties.c:1622
+msgid "Custom Shortcuts"
+msgstr "Atalhos personalizados"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1203
+msgid "Error saving the new shortcut"
+msgstr "Erro ao salvar o novo atalho"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1279
+#, c-format
+msgid ""
+"The shortcut \"%s\" cannot be used because it will become impossible to type using this key.\n"
+"Please try with a key such as Control, Alt or Shift at the same time."
+msgstr ""
+"O atalho \"%s\" não pode ser usado porque se tornaria impossível digitar usando esta tecla.\n"
+"Por favor tente pressionando simultaneamente outra tecla tal como Control, Alt ou Shift."
+
+#: capplets/keybindings/mate-keybinding-properties.c:1311
+#, c-format
+msgid ""
+"The shortcut \"%s\" is already used for\n"
+"\"%s\""
+msgstr ""
+"O atalho \"%s\" já está sendo usado por\n"
+"\"%s\""
+
+#: capplets/keybindings/mate-keybinding-properties.c:1318
+#, c-format
+msgid "If you reassign the shortcut to \"%s\", the \"%s\" shortcut will be disabled."
+msgstr "Se você reatribuir o atalho para \"%s\", o atalho \"%s\" será desativado."
+
+#: capplets/keybindings/mate-keybinding-properties.c:1323
+msgid "_Reassign"
+msgstr "_Reatribuir"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1577
+msgid "Too many custom shortcuts"
+msgstr "Número excessivo de atalhos personalizados"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1891
+msgid "Action"
+msgstr "Ação"
+
+#: capplets/keybindings/mate-keybinding-properties.c:1913
+msgid "Shortcut"
+msgstr "Atalho"
+
+#: capplets/keybindings/mate-keybinding-properties.ui:13
+msgid "Custom Shortcut"
+msgstr "Atalho personalizado"
+
+#: capplets/keybindings/mate-keybinding-properties.ui:108
+msgid "C_ommand:"
+msgstr "C_omando:"
+
+#: capplets/keybindings/mate-keybinding-properties.ui:132
+msgid "_Browse applications..."
+msgstr "_Navegar em aplicações..."
+
+#: capplets/keybindings/mate-keybinding-properties.ui:194
+#: capplets/keybindings/mate-keybinding.desktop.in:3
+msgid "Keyboard Shortcuts"
+msgstr "Atalhos de teclado"
+
+#: capplets/keybindings/mate-keybinding-properties.ui:339
+msgid ""
+"To edit a shortcut key, double-click on the corresponding row and type a new"
+" key combination, or press backspace to clear."
+msgstr ""
+"Para editar um atalho, de um duplo clique na linha correspondente e digite "
+"uma nova combinação de teclas, ou precione a barra de espaços para limpar."
+
+#: capplets/keybindings/mate-keybinding.desktop.in:4
+msgid "Assign shortcut keys to commands"
+msgstr "Atribuir teclas de atalho a comandos"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/keybindings/mate-keybinding.desktop.in:13
+msgid "mate-control-center;MATE;assign;keyboard;shortcuts;keybindings;"
+msgstr ""
+
+#: capplets/keyboard/mate-keyboard-properties.c:141
+#: capplets/keyboard/mate-keyboard-properties.c:146
+msgid ""
+"Just apply settings and quit (compatibility only; now handled by daemon)"
+msgstr ""
+"Apenas aplicar as configurações e sair (apenas para compatibilidade; agora "
+"tratado pelo daemon)"
+
+#: capplets/keyboard/mate-keyboard-properties.c:151
+msgid "Start the page with the typing break settings showing"
+msgstr "Iniciar a página exibindo as configurações de intervalo de digitação"
+
+#: capplets/keyboard/mate-keyboard-properties.c:156
+msgid "Start the page with the accessibility settings showing"
+msgstr "Iniciar a página exibindo as configurações de acessibilidade"
+
+#: capplets/keyboard/mate-keyboard-properties.c:161
+msgid "- MATE Keyboard Preferences"
+msgstr "- Preferências do Teclado MATE"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:14
+msgid "Keyboard Accessibility Audio Feedback"
+msgstr "Retorno de áudio de acessibilidade do teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:86
+msgid "Beep when _accessibility features are turned on or off"
+msgstr ""
+"Soar um bipe quando recursos de _acessibilidade forem ativados ou "
+"desativados"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:102
+msgid "Beep when a _toggle key is pressed"
+msgstr "Soar um bipe quando uma tecla de _alternância for pressionada"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:123
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:645
+#: capplets/mouse/mate-mouse-properties.ui:277
+#: capplets/mouse/mate-mouse-properties.ui:1009
+msgid "General"
+msgstr "Diversos"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:152
+msgid "Beep when a _modifier key is pressed"
+msgstr "Soar um bipe quando uma tecla _modificadora for pressionada"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:173
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1054
+msgid "Sticky Keys"
+msgstr "Teclas de aderência"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:201
+msgid "Show _visual feedback for the alert sound"
+msgstr "Mostrar retorno _visual para alertas de som"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:224
+msgid "Flash _window titlebar"
+msgstr "Piscar a barra de título da _janela"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:241
+msgid "Flash entire _screen"
+msgstr "Pi_scar a tela inteira"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:270
+msgid "Visual cues for sounds"
+msgstr "Pistas visuais para sons"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:298
+msgid "Beep when a key is pr_essed"
+msgstr "Soar um bipe quando uma tecla for pr_essionada"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:314
+msgid "Beep when key is _accepted"
+msgstr "Soar um bipe quando uma tecla for _aceita"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:330
+msgid "Beep when key is _rejected"
+msgstr "Soar um bipe quando uma tecla for _rejeitada"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:351
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1175
+msgid "Slow Keys"
+msgstr "Teclas Lentas"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:379
+msgid "Beep when a key is reje_cted"
+msgstr "Soar um bipe quando uma tecla for re_jeitada"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:400
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1356
+msgid "Bounce Keys"
+msgstr "Pressionamentos repetidos com rapidez"
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:429
+msgid "Beep when pressing a key while Caps_Lock is active"
+msgstr ""
+
+#: capplets/keyboard/mate-keyboard-properties-a11y-notifications.ui:451
+msgid "Caps Lock"
+msgstr ""
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:106
+msgid "Keyboard Preferences"
+msgstr "Preferências do teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:195
+msgid "Repeat Keys"
+msgstr "Repetição de teclas"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:230
+msgid "Key presses _repeat when key is held down"
+msgstr "Repeti_r teclas ao manter pressionamento"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:260
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1238
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1811
+msgid "_Delay:"
+msgstr "Interv_alo:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:276
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1796
+msgid "_Speed:"
+msgstr "_Velocidade:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:307
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1261
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1442
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1733
+#: capplets/mouse/mate-mouse-properties.ui:827
+msgid "Short"
+msgstr "Curto"
+
+#. slow acceleration
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:326
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:592
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1637
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1716
+#: capplets/mouse/mate-mouse-properties.ui:436
+#: capplets/mouse/mate-mouse-properties.ui:1414
+msgid "Slow"
+msgstr "Lento"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:372
+msgid "Repeat keys speed"
+msgstr "Velocidade de repetição das teclas"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:400
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1296
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1477
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1764
+#: capplets/mouse/mate-mouse-properties.ui:862
+msgid "Long"
+msgstr "Longo"
+
+#. fast acceleration
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:417
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:557
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1654
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1699
+#: capplets/mouse/mate-mouse-properties.ui:468
+#: capplets/mouse/mate-mouse-properties.ui:1446
+msgid "Fast"
+msgstr "Rápido"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:475
+msgid "Cursor Blinking"
+msgstr "Intermitência do cursor"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:510
+msgid "Cursor _blinks in text fields"
+msgstr "_Cursor intermitente nos campos de texto"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:534
+msgid "S_peed:"
+msgstr "_Velocidade:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:577
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1281
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1462
+#: capplets/mouse/mate-mouse-properties.ui:703
+#: capplets/mouse/mate-mouse-properties.ui:848
+msgid "Cursor blinks speed"
+msgstr "Velocidade da intermitência do cursor"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:674
+msgid "List of keyboard layouts selected for usage"
+msgstr "Lista das disposições de teclado selecionadas para uso"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:707
+msgid "Select a keyboard layout to be added to the list"
+msgstr "Selecione uma disposição de teclado para adicionar à lista"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:720
+msgid "_Remove"
+msgstr "_Remover"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:724
+msgid "Remove the selected keyboard layout from the list"
+msgstr "Remove da lista a disposição de teclado selecionada"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:751
+msgid "Move _Up"
+msgstr "Mover para _cima"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:755
+msgid "Move the selected keyboard layout up in the list"
+msgstr "Move para cima na lista a disposição de teclado selecionada"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:766
+msgid "Move _Down"
+msgstr "Mover para _baixo"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:770
+msgid "Move the selected keyboard layout down in the list"
+msgstr "Move para baixo na lista a disposição de teclado selecionada"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:795
+msgid "_Show..."
+msgstr "Mo_strar..."
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:799
+msgid "Print a diagram of the selected keyboard layout"
+msgstr "Exibe um diagrama da disposição de teclado selecionada"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:835
+msgid "_Separate layout for each window"
+msgstr "_Disposição separada para cada janela"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:851
+msgid "New windows u_se active window's layout"
+msgstr "Novas janelas usam a disposição da janela ativa"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:882
+msgid "Keyboard _model:"
+msgstr "Modelo de _teclado:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:920
+msgid "_Options..."
+msgstr "_Opções..."
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:925
+msgid "View and edit keyboard layout options"
+msgstr "Consultar e editar opções de disposição do teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:936
+msgid "Reset to De_faults"
+msgstr "Restaurar _padrões"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:940
+msgid ""
+"Replace the current keyboard layout settings with the\n"
+"default settings"
+msgstr ""
+"Redefine as configurações da disposição de teclado atual para valores padrão"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:969
+msgid "Layouts"
+msgstr "Disposições"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1005
+msgid "_Accessibility features can be toggled with keyboard shortcuts"
+msgstr ""
+"R_ecursos de acessibilidade podem ser alternados com atalhos de teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1092
+msgid "_Simulate simultaneous keypresses"
+msgstr "_Simular pressionamentos simultâneos"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1109
+msgid "Disa_ble sticky keys if two keys are pressed together"
+msgstr ""
+"Desa_bilitar teclas de aderência se duas teclas forem pressionadas ao mesmo "
+"tempo"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1126
+msgid "_Latch modifiers when pressed twice"
+msgstr "Trava modificadores quando pressionados duas vezes."
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1213
+msgid "_Only accept long keypresses"
+msgstr "Aceitar apenas pressi_onamentos longos"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1394
+msgid "_Ignore fast duplicate keypresses"
+msgstr "_Ignorar pressionamentos de tecla repetidos com muita rapidez"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1419
+msgid "D_elay:"
+msgstr "Tempo de _Espera:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1532
+msgid "Audio _Feedback..."
+msgstr "_Retorno de áudio..."
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1585
+msgid "_Pointer can be controlled using the keypad"
+msgstr "_Permitir controlar o cursor através do teclado numérico"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1781
+#: capplets/mouse/mate-mouse-properties.ui:414
+#: capplets/mouse/mate-mouse-properties.ui:1392
+msgid "_Acceleration:"
+msgstr "_Aceleração:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1859
+msgid "Mouse Keys"
+msgstr "Teclas do mouse"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1887
+msgid "_Lock screen to enforce typing break"
+msgstr "B_loquear a tela para forçar intervalo de descanso"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1891
+msgid ""
+"Lock screen after a certain duration to help prevent repetitive keyboard use"
+" injuries"
+msgstr ""
+"Bloquear a tela após um certo tempo para ajudar a prevenir doenças causadas "
+"por digitação excessiva"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1940
+msgid "_Work interval lasts:"
+msgstr "Intervalo de _trabalho dura:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1955
+msgid "_Break interval lasts:"
+msgstr "_Intervalo de descanso dura:"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:1987
+msgid "Duration of work before forcing a break"
+msgstr "Duração do trabalho antes de forçar um intervalo de descanso"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2001
+msgid "Duration of the break when typing is disallowed"
+msgstr "Duração do intervalo em que não será permitido digitar"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2029
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2042
+msgid "minutes"
+msgstr "minutos"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2073
+msgid "All_ow postponing of breaks"
+msgstr "Permitir adiament_o de intervalos de descanso"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2077
+msgid "Check if breaks are allowed to be postponed"
+msgstr "Marque esta opção caso intervalos de descanso possam ser adiados"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2125
+msgid "Typing Break"
+msgstr "Intervalo de descanso"
+
+#: capplets/keyboard/mate-keyboard-properties-dialog.ui:2148
+msgid "_Type to test settings:"
+msgstr "Digite para _testar as configurações:"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:15
+msgid "Choose a Layout"
+msgstr "Escolha uma disposição"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:134
+msgid "_Country:"
+msgstr "Paí_s:"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:148
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:225
+msgid "_Variants:"
+msgstr "_Variantes:"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:165
+msgid "By _country"
+msgstr "Por paí_s"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:211
+msgid "_Language:"
+msgstr "_Idioma:"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:245
+msgid "By _language"
+msgstr "Por _idioma"
+
+#: capplets/keyboard/mate-keyboard-properties-layout-chooser.ui:278
+msgid "Preview:"
+msgstr "Visualizar:"
+
+#: capplets/keyboard/mate-keyboard-properties-model-chooser.ui:15
+msgid "Choose a Keyboard Model"
+msgstr "Escolha um modelo de teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-model-chooser.ui:81
+msgid "_Vendors:"
+msgstr "_Fabricantes:"
+
+#: capplets/keyboard/mate-keyboard-properties-model-chooser.ui:118
+msgid "_Models:"
+msgstr "_Modelos:"
+
+#: capplets/keyboard/mate-keyboard-properties-options-dialog.ui:14
+msgid "Keyboard Layout Options"
+msgstr "Opções de disposição do teclado"
+
+#: capplets/keyboard/mate-keyboard-properties-xkb.c:83
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: capplets/keyboard/mate-keyboard-properties-xkblt.c:239
+msgid "Layout"
+msgstr "Disposição"
+
+#: capplets/keyboard/mate-keyboard-properties-xkbmc.c:173
+msgid "Vendors"
+msgstr "Fabricantes"
+
+#: capplets/keyboard/mate-keyboard-properties-xkbmc.c:237
+msgid "Models"
+msgstr "Modelos"
+
+#: capplets/keyboard/mate-keyboard-properties-xkbot.c:237
+#: capplets/mouse/mate-mouse-properties.ui:587
+msgid "Default"
+msgstr "Padrão"
+
+#: capplets/keyboard/mate-keyboard.desktop.in:3
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: capplets/keyboard/mate-keyboard.desktop.in:4
+msgid "Set your keyboard preferences"
+msgstr "Definir suas preferências de teclado"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/keyboard/mate-keyboard.desktop.in:13
+msgid "mate-control-center;MATE;keyboard;preferences;"
+msgstr ""
+
+#: capplets/mouse/mate-mouse-properties.c:356
+msgid "Left button"
+msgstr "Botão esquerdo"
+
+#: capplets/mouse/mate-mouse-properties.c:356
+msgid "Middle button"
+msgstr "Botão do meio"
+
+#: capplets/mouse/mate-mouse-properties.c:356
+msgid "Right button"
+msgstr "Botão direito"
+
+#: capplets/mouse/mate-mouse-properties.c:413
+msgid "Specify the name of the page to show (general)"
+msgstr "Informe o nome da página a exibir (geral)"
+
+#: capplets/mouse/mate-mouse-properties.c:418
+msgid "- MATE Mouse Preferences"
+msgstr "- Preferências de Mouse do MATE"
+
+#: capplets/mouse/mate-mouse-properties.ui:107
+msgid "Mouse Preferences"
+msgstr "Preferências do mouse"
+
+#: capplets/mouse/mate-mouse-properties.ui:187
+msgid "Mouse Orientation"
+msgstr "Orientação do mouse"
+
+#: capplets/mouse/mate-mouse-properties.ui:214
+msgid "_Right-handed"
+msgstr "Dest_ro"
+
+#: capplets/mouse/mate-mouse-properties.ui:232
+msgid "_Left-handed"
+msgstr "_Canhoto"
+
+#: capplets/mouse/mate-mouse-properties.ui:297
+msgid "Sh_ow position of pointer when the Control key is pressed"
+msgstr "M_ostrar a posição do cursor quando a tecla Control for pressionada"
+
+#: capplets/mouse/mate-mouse-properties.ui:322
+msgid "Emulate middle button through simultaneous left and right click"
+msgstr ""
+"Emular botão do meio através de cliques direito e esquerdo simultâneos"
+
+#: capplets/mouse/mate-mouse-properties.ui:348
+msgid "Enable middlemouse paste"
+msgstr "Habilita colagem com o botão do meio do mouse"
+
+#: capplets/mouse/mate-mouse-properties.ui:385
+#: capplets/mouse/mate-mouse-properties.ui:1363
+msgid "Pointer Speed"
+msgstr "Velocidade do cursor"
+
+#. low sensitivity
+#: capplets/mouse/mate-mouse-properties.ui:499
+#: capplets/mouse/mate-mouse-properties.ui:1477
+msgid "Low"
+msgstr "Baixo"
+
+#. high sensitivity
+#: capplets/mouse/mate-mouse-properties.ui:531
+#: capplets/mouse/mate-mouse-properties.ui:1509
+msgid "High"
+msgstr "Alto"
+
+#: capplets/mouse/mate-mouse-properties.ui:555
+#: capplets/mouse/mate-mouse-properties.ui:1533
+msgid "_Sensitivity:"
+msgstr "_Sensibilidade:"
+
+#: capplets/mouse/mate-mouse-properties.ui:570
+msgid "Acceleration _Profile:"
+msgstr ""
+
+#: capplets/mouse/mate-mouse-properties.ui:588
+msgid "Adaptive"
+msgstr "Adaptável"
+
+#: capplets/mouse/mate-mouse-properties.ui:589
+msgid "Flat"
+msgstr "Constante"
+
+#: capplets/mouse/mate-mouse-properties.ui:625
+msgid "Drag and Drop"
+msgstr "Arrastar e soltar"
+
+#: capplets/mouse/mate-mouse-properties.ui:659
+msgid "Thr_eshold:"
+msgstr "_Limiar:"
+
+#: capplets/mouse/mate-mouse-properties.ui:772
+msgid "Double-Click Timeout"
+msgstr "Tempo limite para clique duplo"
+
+#: capplets/mouse/mate-mouse-properties.ui:806
+msgid "_Timeout:"
+msgstr "_Tempo limite:"
+
+#: capplets/mouse/mate-mouse-properties.ui:902
+msgid ""
+"To test your double-click settings, try to double-click on the triangle and "
+"you must see the mate desktop logo with both rings showing."
+msgstr ""
+
+#: capplets/mouse/mate-mouse-properties.ui:964
+#: capplets/mouse/mate-settings-mouse.desktop.in:3
+msgid "Mouse"
+msgstr "Mouse"
+
+#: capplets/mouse/mate-mouse-properties.ui:981
+msgid "Enable _touchpad"
+msgstr "Ativar _touchpad"
+
+#: capplets/mouse/mate-mouse-properties.ui:1029
+msgid "Disable touchpad _while typing"
+msgstr "Desativar touchpad _enquanto estiver digitando"
+
+#: capplets/mouse/mate-mouse-properties.ui:1056
+msgid "Enable _mouse clicks with touchpad"
+msgstr "Habilitar cliques do _mouse com touchpad"
+
+#: capplets/mouse/mate-mouse-properties.ui:1093
+msgid "Two-finger click emulation:"
+msgstr "Emulação de clique com dois dedos"
+
+#: capplets/mouse/mate-mouse-properties.ui:1133
+msgid "Three-finger click emulation:"
+msgstr "Emulação de clique com três dedos"
+
+#: capplets/mouse/mate-mouse-properties.ui:1172
+msgid "Warning: multi-finger emulation may disable software buttons"
+msgstr "Aviso: emulação de multitoque pode inibir botões de software"
+
+#: capplets/mouse/mate-mouse-properties.ui:1203
+msgid "Scrolling"
+msgstr "Rolagem"
+
+#: capplets/mouse/mate-mouse-properties.ui:1223
+msgid "_Vertical edge scrolling"
+msgstr "Rolagem _vertical na borda"
+
+#: capplets/mouse/mate-mouse-properties.ui:1249
+msgid "H_orizontal edge scrolling"
+msgstr "Rolagem h_orizontal na borda"
+
+#: capplets/mouse/mate-mouse-properties.ui:1275
+msgid "V_ertical two-finger scrolling"
+msgstr "Rolagem v_ertical com dois dedos"
+
+#: capplets/mouse/mate-mouse-properties.ui:1301
+msgid "Hor_izontal two-finger scrolling"
+msgstr "Rolagem hor_izontal com dois dedos"
+
+#: capplets/mouse/mate-mouse-properties.ui:1327
+msgid "Enable _natural scrolling"
+msgstr "Ativar _rolagem natural"
+
+#: capplets/mouse/mate-mouse-properties.ui:1584
+msgid "Touchpad"
+msgstr "Touchpad"
+
+#: capplets/mouse/mate-settings-mouse.desktop.in:4
+msgid "Set your mouse preferences"
+msgstr "Defina suas preferências de mouse"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/mouse/mate-settings-mouse.desktop.in:13
+msgid "mate-control-center;MATE;mouse;preferences;"
+msgstr ""
+
+#: capplets/network/mate-network-properties.desktop.in:3
+msgid "Network Proxy"
+msgstr "Proxy da rede"
+
+#: capplets/network/mate-network-properties.desktop.in:4
+msgid "Set your network proxy preferences"
+msgstr "Defina suas preferências do proxy de rede"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/network/mate-network-properties.desktop.in:13
+msgid "mate-control-center;MATE;network;http;socks;proxy;"
+msgstr ""
+
+#: capplets/network/mate-network-properties.ui:34
+msgid "Network Proxy Preferences"
+msgstr "Preferências do proxy de rede"
+
+#: capplets/network/mate-network-properties.ui:113
+msgid "<b>Di_rect internet connection</b>"
+msgstr "<b>Conexão di_reta à internet</b>"
+
+#: capplets/network/mate-network-properties.ui:150
+msgid "<b>_Manual proxy configuration</b>"
+msgstr "<b>Configuração _manual de proxy</b>"
+
+#: capplets/network/mate-network-properties.ui:238
+#: capplets/network/mate-network-properties.ui:253
+#: capplets/network/mate-network-properties.ui:268
+#: capplets/network/mate-network-properties.ui:283
+msgid "Port:"
+msgstr "Porta:"
+
+#: capplets/network/mate-network-properties.ui:363
+msgid "_Details"
+msgstr "_Detalhes"
+
+#: capplets/network/mate-network-properties.ui:379
+msgid "H_TTP proxy:"
+msgstr "Proxy H_TTP:"
+
+#: capplets/network/mate-network-properties.ui:393
+msgid "_Secure HTTP proxy:"
+msgstr "Proxy HTTP _seguro:"
+
+#: capplets/network/mate-network-properties.ui:407
+msgid "_FTP proxy:"
+msgstr "Proxy _FTP:"
+
+#: capplets/network/mate-network-properties.ui:421
+msgid "S_ocks host:"
+msgstr "Servidor S_ocks:"
+
+#: capplets/network/mate-network-properties.ui:479
+msgid "<b>_Automatic proxy configuration</b>"
+msgstr "<b>Configuração _automática de proxy</b>"
+
+#: capplets/network/mate-network-properties.ui:517
+msgid "Autoconfiguration _URL:"
+msgstr "_URL de configuração automática:"
+
+#: capplets/network/mate-network-properties.ui:574
+msgid "Proxy Configuration"
+msgstr "Configuração do proxy"
+
+#: capplets/network/mate-network-properties.ui:592
+msgid "Ignore Host List"
+msgstr "Lista de endereços ignorados"
+
+#: capplets/network/mate-network-properties.ui:730
+msgid "Ignored Hosts"
+msgstr "Endereços ignorados"
+
+#: capplets/network/mate-network-properties.ui:758
+msgid "HTTP Proxy Details"
+msgstr "Detalhes de proxy HTTP"
+
+#: capplets/network/mate-network-properties.ui:829
+msgid "<b>_Use authentication</b>"
+msgstr "<b>Usar _autenticação</b>"
+
+#: capplets/network/mate-network-properties.ui:869
+msgid "U_sername:"
+msgstr "Nome de u_suário:"
+
+#: capplets/network/mate-network-properties.ui:908
+msgid "_Password:"
+msgstr "_Senha:"
+
+#: capplets/windows/mate-metacity-support.c:43
+msgid "Metacity Preferences"
+msgstr "Preferências do Metacity"
+
+#: capplets/windows/mate-metacity-support.c:54
+#: capplets/windows/window-properties.ui:733
+msgid "Compositing Manager"
+msgstr "Gerenciador de Janelas com Suporte a Composição"
+
+#: capplets/windows/mate-metacity-support.c:61
+msgid "Enable software _compositing window manager"
+msgstr "Ativa gerenciador de janelas com suporte a _composição"
+
+#: capplets/windows/mate-window-properties.c:316
+msgid "The current window manager is unsupported"
+msgstr "Não há suporte para o gerenciador de janelas atual"
+
+#: capplets/windows/mate-window-properties.c:629
+msgid "_Alt"
+msgstr "_Alt"
+
+#: capplets/windows/mate-window-properties.c:635
+msgid "H_yper"
+msgstr "H_iper"
+
+#: capplets/windows/mate-window-properties.c:642
+msgid "S_uper (or \"Windows logo\")"
+msgstr "S_uper (ou \"logotipo do Windows\")"
+
+#: capplets/windows/mate-window-properties.c:649
+msgid "_Meta"
+msgstr "_Meta"
+
+#: capplets/windows/mate-window-properties.desktop.in:3
+msgid "Windows"
+msgstr "Janelas"
+
+#: capplets/windows/mate-window-properties.desktop.in:4
+msgid "Set your window properties"
+msgstr "Defina suas propriedades de janela"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/windows/mate-window-properties.desktop.in:13
+msgid "mate-control-center;MATE;window;manager;properties;marco;preferences;"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:49
+msgid "Window Preferences"
+msgstr "Preferências de janela"
+
+#: capplets/windows/window-properties.ui:132
+msgid "_Select windows when the mouse moves over them"
+msgstr "_Selecionar janelas ao mover o mouse sobre elas"
+
+#: capplets/windows/window-properties.ui:148
+msgid "U_nselect windows when the mouse leaves them"
+msgstr "Desfazer a _seleção das janelas quando o mouse sair delas"
+
+#: capplets/windows/window-properties.ui:171
+msgid "_Raise selected windows after"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:207
+msgid "seconds"
+msgstr "segundos"
+
+#: capplets/windows/window-properties.ui:229
+msgid "Window Selection"
+msgstr "Seleção de janelas"
+
+#: capplets/windows/window-properties.ui:264
+msgid "_Double-click titlebar action:"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:279
+#: libwindow-settings/marco-window-manager.c:399
+msgid "Roll up"
+msgstr "Enrolar"
+
+#: capplets/windows/window-properties.ui:280
+#: libwindow-settings/marco-window-manager.c:400
+msgid "Maximize"
+msgstr "Maximizar"
+
+#: capplets/windows/window-properties.ui:281
+#: libwindow-settings/marco-window-manager.c:401
+msgid "Maximize Horizontally"
+msgstr "Maximizar horizontalmente"
+
+#: capplets/windows/window-properties.ui:282
+#: libwindow-settings/marco-window-manager.c:402
+msgid "Maximize Vertically"
+msgstr "Maximizar verticalmente"
+
+#: capplets/windows/window-properties.ui:283
+#: libwindow-settings/marco-window-manager.c:403
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: capplets/windows/window-properties.ui:284
+#: libwindow-settings/marco-window-manager.c:404
+msgid "None"
+msgstr "Nenhuma"
+
+#: capplets/windows/window-properties.ui:308
+msgid "Titlebar Action"
+msgstr "Ação da barra de título"
+
+#: capplets/windows/window-properties.ui:335
+msgid "Show _thumbnails in Alt-Tab"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:350
+msgid "Show window _border in Alt-Tab"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:370
+msgid "Alt-Tab"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:400
+msgid "To move a window, press-and-hold this key then grab the window:"
+msgstr ""
+"Para mover uma janela, pressione e segure esta tecla enquanto arrasta a "
+"janela:"
+
+#: capplets/windows/window-properties.ui:431
+msgid "Movement Key"
+msgstr "Tecla de movimentação"
+
+#: capplets/windows/window-properties.ui:450
+msgid "Behaviour"
+msgstr "Comportamento"
+
+#: capplets/windows/window-properties.ui:479
+msgid "Centre _new windows"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:499
+msgid "New Windows"
+msgstr "Novas janelas"
+
+#: capplets/windows/window-properties.ui:527
+msgid "Enable window _tiling"
+msgstr "Habilitar encaixe de janelas"
+
+#: capplets/windows/window-properties.ui:542
+msgid "Allow t_op tiling"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:563
+msgid "Window Snapping"
+msgstr "Encaixe de janelas"
+
+#: capplets/windows/window-properties.ui:598
+msgid "_Position of titlebar buttons:"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:613
+msgid "Right (with menu)"
+msgstr "Direita (com menu)"
+
+#: capplets/windows/window-properties.ui:614
+msgid "Left (with menu)"
+msgstr "Esquerda (com menu)"
+
+#: capplets/windows/window-properties.ui:640
+msgid "Titlebar Buttons"
+msgstr "Botões da barra de título"
+
+#: capplets/windows/window-properties.ui:662
+msgid "Placement"
+msgstr "Posicionamento"
+
+#: capplets/windows/window-properties.ui:691
+msgid "Enable _software compositing window manager"
+msgstr ""
+
+#: capplets/windows/window-properties.ui:711
+msgid "Software Compositing"
+msgstr "Composição por software"
+
+#: capplets/time-admin/src/main.c:34
+#, c-format
+msgctxt "timezone loc"
+msgid "%s"
+msgstr "%s"
+
+#: capplets/time-admin/src/main.c:190 capplets/time-admin/src/main.c:233
+msgid "open file"
+msgstr "abrir arquivo"
+
+#: capplets/time-admin/src/main.c:190
+msgid "Create pid file failed"
+msgstr "Criação de arquivo pid falhou"
+
+#: capplets/time-admin/src/main.c:199
+msgid "write file"
+msgstr "escrever no arquivo"
+
+#: capplets/time-admin/src/main.c:199
+msgid "write pid file failed"
+msgstr "Escrever arquivo pid falhou"
+
+#: capplets/time-admin/src/main.c:233
+msgid "open pid file failed"
+msgstr "Abrir arquivo pid falhou"
+
+#: capplets/time-admin/src/main.c:238
+msgid "read file"
+msgstr "ler arquivo"
+
+#: capplets/time-admin/src/main.c:238
+msgid "read pid file failed"
+msgstr "ler arquivo pid falhou"
+
+#: capplets/time-admin/src/time-admin.ui:58
+msgid "Time and Date Manager"
+msgstr "Gerenciador de data e hora"
+
+#: capplets/time-admin/src/time-admin.ui:96
+msgid "NTP sync"
+msgstr "Sincronização NTP"
+
+#: capplets/time-admin/src/time-admin.ui:123
+msgid "Time zone"
+msgstr "Fuso horário"
+
+#: capplets/time-admin/src/time-admin.ui:161
+msgid "Click the button to edit time zone."
+msgstr "Clique no botão para editar o fuso horário."
+
+#: capplets/time-admin/src/time-admin.ui:283
+msgid "Time"
+msgstr "Hora"
+
+#: capplets/time-admin/src/time-admin.ui:329
+msgid "Date"
+msgstr "Data"
+
+#: capplets/time-admin/src/time-admin.ui:368
+msgid "Click to save the specified date and time."
+msgstr "Clique para salvar a data e hora especificada."
+
+#: capplets/time-admin/src/time-tool.c:135
+msgid "GetNtpState"
+msgstr ""
+
+#: capplets/time-admin/src/time-tool.c:198
+msgid "Set time zone"
+msgstr "Definir fuso horário"
+
+#: capplets/time-admin/src/time-tool.c:230
+#: capplets/time-admin/src/time-tool.c:277
+msgid "Set Ntp sync"
+msgstr "Definir a sincronização Ntp"
+
+#: capplets/time-admin/src/time-share.c:49
+msgid ""
+"Network time synchronization has been set up. Manual time/date setting is "
+"disabled."
+msgstr ""
+
+#: capplets/time-admin/src/time-zone.c:276
+#, c-format
+msgctxt "timezone loc"
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: capplets/time-admin/src/time-zone.c:302
+msgid "Error: timezone identifier cannot be parsed or loaded"
+msgstr ""
+"Erro: não foi possível analisar ou carregar o identificador do fuso horário"
+
+#: capplets/time-admin/src/time-zone.c:312
+msgid "UTC%:::z"
+msgstr ""
+
+#: capplets/time-admin/src/time-zone.c:317
+msgid "%R"
+msgstr ""
+
+#: capplets/time-admin/src/time-zone.c:387
+msgid "Time Zone"
+msgstr "Fuso Horário"
+
+#: capplets/time-admin/src/time-zone.c:474
+msgid "Time Zone Selection"
+msgstr "Seleção de fuso horário"
+
+#: capplets/time-admin/src/time-zone.c:489
+msgid "Con_firm"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:27
+msgid "Africa/Abidjan"
+msgstr "África/Abidjã"
+
+#: capplets/time-admin/src/time-zones.h:28
+msgid "Africa/Accra"
+msgstr "África/Acra"
+
+#: capplets/time-admin/src/time-zones.h:29
+msgid "Africa/Addis_Ababa"
+msgstr "África/Adis Abeba"
+
+#: capplets/time-admin/src/time-zones.h:30
+msgid "Africa/Algiers"
+msgstr "África/Argélia"
+
+#: capplets/time-admin/src/time-zones.h:31
+msgid "Africa/Asmara"
+msgstr "África/Asmara"
+
+#: capplets/time-admin/src/time-zones.h:32
+msgid "Africa/Bamako"
+msgstr "Áfrca/Bamaco"
+
+#: capplets/time-admin/src/time-zones.h:33
+msgid "Africa/Bangui"
+msgstr "África/Bangui"
+
+#: capplets/time-admin/src/time-zones.h:34
+msgid "Africa/Banjul"
+msgstr "África/Banjul"
+
+#: capplets/time-admin/src/time-zones.h:35
+msgid "Africa/Bissau"
+msgstr "África/Bissau"
+
+#: capplets/time-admin/src/time-zones.h:36
+msgid "Africa/Blantyre"
+msgstr "África/Blantyre"
+
+#: capplets/time-admin/src/time-zones.h:37
+msgid "Africa/Brazzaville"
+msgstr "África/Brazzaville"
+
+#: capplets/time-admin/src/time-zones.h:38
+msgid "Africa/Bujumbura"
+msgstr "África/Bujumbura"
+
+#: capplets/time-admin/src/time-zones.h:39
+msgid "Africa/Cairo"
+msgstr "África/Cairo"
+
+#: capplets/time-admin/src/time-zones.h:40
+msgid "Africa/Casablanca"
+msgstr "África/Casablanca"
+
+#: capplets/time-admin/src/time-zones.h:41
+msgid "Africa/Ceuta"
+msgstr "África/Ceuta"
+
+#: capplets/time-admin/src/time-zones.h:42
+msgid "Africa/Conakry"
+msgstr "África/Conacri"
+
+#: capplets/time-admin/src/time-zones.h:43
+msgid "Africa/Dakar"
+msgstr "África/Dacar"
+
+#: capplets/time-admin/src/time-zones.h:44
+msgid "Africa/Dar_es_Salaam"
+msgstr "África/Dar es Salaam"
+
+#: capplets/time-admin/src/time-zones.h:45
+msgid "Africa/Djibouti"
+msgstr "África/Djibuti"
+
+#: capplets/time-admin/src/time-zones.h:46
+msgid "Africa/Douala"
+msgstr "África/Douala"
+
+#: capplets/time-admin/src/time-zones.h:47
+msgid "Africa/El_Aaiun"
+msgstr "África/El Aiun"
+
+#: capplets/time-admin/src/time-zones.h:48
+msgid "Africa/Freetown"
+msgstr "África/Freetown"
+
+#: capplets/time-admin/src/time-zones.h:49
+msgid "Africa/Gaborone"
+msgstr "África/Gaborone"
+
+#: capplets/time-admin/src/time-zones.h:50
+msgid "Africa/Harare"
+msgstr "África/Harare"
+
+#: capplets/time-admin/src/time-zones.h:51
+msgid "Africa/Johannesburg"
+msgstr "África/Johanesburgo"
+
+#: capplets/time-admin/src/time-zones.h:52
+msgid "Africa/Juba"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:53
+msgid "Africa/Kampala"
+msgstr "África/Campala"
+
+#: capplets/time-admin/src/time-zones.h:54
+msgid "Africa/Khartoum"
+msgstr "África/Cartum"
+
+#: capplets/time-admin/src/time-zones.h:55
+msgid "Africa/Kigali"
+msgstr "África/Kigali"
+
+#: capplets/time-admin/src/time-zones.h:56
+msgid "Africa/Kinshasa"
+msgstr "África/Kinshasa"
+
+#: capplets/time-admin/src/time-zones.h:57
+msgid "Africa/Lagos"
+msgstr "África/Lagos"
+
+#: capplets/time-admin/src/time-zones.h:58
+msgid "Africa/Libreville"
+msgstr "África/Libreville"
+
+#: capplets/time-admin/src/time-zones.h:59
+msgid "Africa/Lome"
+msgstr "África/Lome"
+
+#: capplets/time-admin/src/time-zones.h:60
+msgid "Africa/Luanda"
+msgstr "África/Luanda"
+
+#: capplets/time-admin/src/time-zones.h:61
+msgid "Africa/Lubumbashi"
+msgstr "África/Lumbubashi"
+
+#: capplets/time-admin/src/time-zones.h:62
+msgid "Africa/Lusaka"
+msgstr "África/Lusaka"
+
+#: capplets/time-admin/src/time-zones.h:63
+msgid "Africa/Malabo"
+msgstr "África/Malabo"
+
+#: capplets/time-admin/src/time-zones.h:64
+msgid "Africa/Maputo"
+msgstr "África/Maputo"
+
+#: capplets/time-admin/src/time-zones.h:65
+msgid "Africa/Maseru"
+msgstr "África/Maseru"
+
+#: capplets/time-admin/src/time-zones.h:66
+msgid "Africa/Mbabane"
+msgstr "África/Mbabane"
+
+#: capplets/time-admin/src/time-zones.h:67
+msgid "Africa/Mogadishu"
+msgstr "África/Mogadishu"
+
+#: capplets/time-admin/src/time-zones.h:68
+msgid "Africa/Monrovia"
+msgstr "África/Monróvia"
+
+#: capplets/time-admin/src/time-zones.h:69
+msgid "Africa/Nairobi"
+msgstr "África/Nairóbi"
+
+#: capplets/time-admin/src/time-zones.h:70
+msgid "Africa/Ndjamena"
+msgstr "África/Ndjamena"
+
+#: capplets/time-admin/src/time-zones.h:71
+msgid "Africa/Niamey"
+msgstr "África/Niamei"
+
+#: capplets/time-admin/src/time-zones.h:72
+msgid "Africa/Nouakchott"
+msgstr "África/Nuakchott"
+
+#: capplets/time-admin/src/time-zones.h:73
+msgid "Africa/Ouagadougou"
+msgstr "África/Uagadugu"
+
+#: capplets/time-admin/src/time-zones.h:74
+msgid "Africa/Porto-Novo"
+msgstr "África/Porto Novo"
+
+#: capplets/time-admin/src/time-zones.h:75
+msgid "Africa/Sao_Tome"
+msgstr "África/São Tomé"
+
+#: capplets/time-admin/src/time-zones.h:76
+msgid "Africa/Tripoli"
+msgstr "África/Trípoli"
+
+#: capplets/time-admin/src/time-zones.h:77
+msgid "Africa/Tunis"
+msgstr "África/Túnis"
+
+#: capplets/time-admin/src/time-zones.h:78
+msgid "Africa/Windhoek"
+msgstr "África/Windhoek"
+
+#: capplets/time-admin/src/time-zones.h:79
+msgid "America/Adak"
+msgstr "América/Adak"
+
+#: capplets/time-admin/src/time-zones.h:80
+msgid "America/Anchorage"
+msgstr "América/Anchorage"
+
+#: capplets/time-admin/src/time-zones.h:81
+msgid "America/Anguilla"
+msgstr "América/Anguila"
+
+#: capplets/time-admin/src/time-zones.h:82
+msgid "America/Antigua"
+msgstr "América/Antígua"
+
+#: capplets/time-admin/src/time-zones.h:83
+msgid "America/Araguaina"
+msgstr "América/Araguaina"
+
+#: capplets/time-admin/src/time-zones.h:84
+msgid "America/Argentina/Buenos_Aires"
+msgstr "América/Argentina/Buenos Aires"
+
+#: capplets/time-admin/src/time-zones.h:85
+msgid "America/Argentina/Catamarca"
+msgstr "América/Argentina/Catamarca"
+
+#: capplets/time-admin/src/time-zones.h:86
+msgid "America/Argentina/Cordoba"
+msgstr "América/Argentina/Córdoba"
+
+#: capplets/time-admin/src/time-zones.h:87
+msgid "America/Argentina/Jujuy"
+msgstr "América/Argentina/Jujuy"
+
+#: capplets/time-admin/src/time-zones.h:88
+msgid "America/Argentina/La_Rioja"
+msgstr "América/Argentina/La_Rioja"
+
+#: capplets/time-admin/src/time-zones.h:89
+msgid "America/Argentina/Mendoza"
+msgstr "América/Argentina/Mendoza"
+
+#: capplets/time-admin/src/time-zones.h:90
+msgid "America/Argentina/Rio_Gallegos"
+msgstr "América/Argentina/Rio_Gallegos"
+
+#: capplets/time-admin/src/time-zones.h:91
+msgid "America/Argentina/Salta"
+msgstr "América/Argentina/Salta"
+
+#: capplets/time-admin/src/time-zones.h:92
+msgid "America/Argentina/San_Juan"
+msgstr "América/Argentina/San_Juan"
+
+#: capplets/time-admin/src/time-zones.h:93
+msgid "America/Argentina/San_Luis"
+msgstr "América/Argentina/San_Luis"
+
+#: capplets/time-admin/src/time-zones.h:94
+msgid "America/Argentina/Tucuman"
+msgstr "América/Argentina/Tucuman"
+
+#: capplets/time-admin/src/time-zones.h:95
+msgid "America/Argentina/Ushuaia"
+msgstr "América/Argentina/Ushuaia"
+
+#: capplets/time-admin/src/time-zones.h:96
+msgid "America/Aruba"
+msgstr "América/Aruba"
+
+#: capplets/time-admin/src/time-zones.h:97
+msgid "America/Asuncion"
+msgstr "América/Assunção"
+
+#: capplets/time-admin/src/time-zones.h:98
+msgid "America/Atikokan"
+msgstr "América/Atikokan"
+
+#: capplets/time-admin/src/time-zones.h:99
+msgid "America/Bahia"
+msgstr "América/Bahia"
+
+#: capplets/time-admin/src/time-zones.h:100
+msgid "America/Bahia_Banderas"
+msgstr "América/Bahia_Banderas"
+
+#: capplets/time-admin/src/time-zones.h:101
+msgid "America/Barbados"
+msgstr "América/Barbados"
+
+#: capplets/time-admin/src/time-zones.h:102
+msgid "America/Belem"
+msgstr "América/Belem"
+
+#: capplets/time-admin/src/time-zones.h:103
+msgid "America/Belize"
+msgstr "América/Belize"
+
+#: capplets/time-admin/src/time-zones.h:104
+msgid "America/Blanc-Sablon"
+msgstr "América/Blanc-Sablon"
+
+#: capplets/time-admin/src/time-zones.h:105
+msgid "America/Boa_Vista"
+msgstr "América/Boa Vista"
+
+#: capplets/time-admin/src/time-zones.h:106
+msgid "America/Bogota"
+msgstr "América/Bogotá"
+
+#: capplets/time-admin/src/time-zones.h:107
+msgid "America/Boise"
+msgstr "América/Boise"
+
+#: capplets/time-admin/src/time-zones.h:108
+msgid "America/Cambridge_Bay"
+msgstr "América/Gambridge Bay"
+
+#: capplets/time-admin/src/time-zones.h:109
+msgid "America/Campo_Grande"
+msgstr "América/Campo_Grande"
+
+#: capplets/time-admin/src/time-zones.h:110
+msgid "America/Cancun"
+msgstr "América/Cancun"
+
+#: capplets/time-admin/src/time-zones.h:111
+msgid "America/Caracas"
+msgstr "América/Caracas"
+
+#: capplets/time-admin/src/time-zones.h:112
+msgid "America/Cayenne"
+msgstr "América/Caiena"
+
+#: capplets/time-admin/src/time-zones.h:113
+msgid "America/Cayman"
+msgstr "América/Caimãs"
+
+#: capplets/time-admin/src/time-zones.h:114
+msgid "America/Chicago"
+msgstr "América/Chicago"
+
+#: capplets/time-admin/src/time-zones.h:115
+msgid "America/Chihuahua"
+msgstr "América/Chihuahua"
+
+#: capplets/time-admin/src/time-zones.h:116
+msgid "America/Costa_Rica"
+msgstr "América/Costa Rica"
+
+#: capplets/time-admin/src/time-zones.h:117
+msgid "America/Creston"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:118
+msgid "America/Cuiaba"
+msgstr "América/Cuiabá"
+
+#: capplets/time-admin/src/time-zones.h:119
+msgid "America/Curacao"
+msgstr "América/Curaçao"
+
+#: capplets/time-admin/src/time-zones.h:120
+msgid "America/Danmarkshavn"
+msgstr "América/Danmarkshavn"
+
+#: capplets/time-admin/src/time-zones.h:121
+msgid "America/Dawson"
+msgstr "América/Dawson"
+
+#: capplets/time-admin/src/time-zones.h:122
+msgid "America/Dawson_Creek"
+msgstr "América/Dawson Creek"
+
+#: capplets/time-admin/src/time-zones.h:123
+msgid "America/Denver"
+msgstr "América/Denver"
+
+#: capplets/time-admin/src/time-zones.h:124
+msgid "America/Detroit"
+msgstr "América/Detroit"
+
+#: capplets/time-admin/src/time-zones.h:125
+msgid "America/Dominica"
+msgstr "América/Dominica"
+
+#: capplets/time-admin/src/time-zones.h:126
+msgid "America/Edmonton"
+msgstr "América/Edmonton"
+
+#: capplets/time-admin/src/time-zones.h:127
+msgid "America/Eirunepe"
+msgstr "América/Eirunepe"
+
+#: capplets/time-admin/src/time-zones.h:128
+msgid "America/El_Salvador"
+msgstr "América/El Salvador"
+
+#: capplets/time-admin/src/time-zones.h:129
+msgid "America/Fortaleza"
+msgstr "América/Fortaleza"
+
+#: capplets/time-admin/src/time-zones.h:130
+msgid "America/Fort_Nelson"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:131
+msgid "America/Glace_Bay"
+msgstr "América/Glace Bay"
+
+#: capplets/time-admin/src/time-zones.h:132
+msgid "America/Godthab"
+msgstr "América/Godthab"
+
+#: capplets/time-admin/src/time-zones.h:133
+msgid "America/Goose_Bay"
+msgstr "América/Goose Bay"
+
+#: capplets/time-admin/src/time-zones.h:134
+msgid "America/Grand_Turk"
+msgstr "América/Grand Turk"
+
+#: capplets/time-admin/src/time-zones.h:135
+msgid "America/Grenada"
+msgstr "América/Granada"
+
+#: capplets/time-admin/src/time-zones.h:136
+msgid "America/Guadeloupe"
+msgstr "América/Guadalupe"
+
+#: capplets/time-admin/src/time-zones.h:137
+msgid "America/Guatemala"
+msgstr "América/Guatemala"
+
+#: capplets/time-admin/src/time-zones.h:138
+msgid "America/Guayaquil"
+msgstr "América/Guaiaquil"
+
+#: capplets/time-admin/src/time-zones.h:139
+msgid "America/Guyana"
+msgstr "América/Guiana"
+
+#: capplets/time-admin/src/time-zones.h:140
+msgid "America/Halifax"
+msgstr "América/Halifax"
+
+#: capplets/time-admin/src/time-zones.h:141
+msgid "America/Havana"
+msgstr "América/Havana"
+
+#: capplets/time-admin/src/time-zones.h:142
+msgid "America/Hermosillo"
+msgstr "América/Hermosillo"
+
+#: capplets/time-admin/src/time-zones.h:143
+msgid "America/Indiana/Indianapolis"
+msgstr "América/Indiana/Indianápolis"
+
+#: capplets/time-admin/src/time-zones.h:144
+msgid "America/Indiana/Knox"
+msgstr "América/Indiana/Knox"
+
+#: capplets/time-admin/src/time-zones.h:145
+msgid "America/Indiana/Marengo"
+msgstr "América/Indiana/Marengo"
+
+#: capplets/time-admin/src/time-zones.h:146
+msgid "America/Indiana/Petersburg"
+msgstr "América/Indiana/Petersburg"
+
+#: capplets/time-admin/src/time-zones.h:147
+msgid "America/Indiana/Tell_City"
+msgstr "América/Indiana/Tell_City"
+
+#: capplets/time-admin/src/time-zones.h:148
+msgid "America/Indiana/Vevay"
+msgstr "América/Indiana/Vevay"
+
+#: capplets/time-admin/src/time-zones.h:149
+msgid "America/Indiana/Vincennes"
+msgstr "América/Indiana/Vincennes"
+
+#: capplets/time-admin/src/time-zones.h:150
+msgid "America/Indiana/Winamac"
+msgstr "América/Indiana/Winamac"
+
+#: capplets/time-admin/src/time-zones.h:151
+msgid "America/Inuvik"
+msgstr "América/Inuvik"
+
+#: capplets/time-admin/src/time-zones.h:152
+msgid "America/Iqaluit"
+msgstr "América/Iqaluit"
+
+#: capplets/time-admin/src/time-zones.h:153
+msgid "America/Jamaica"
+msgstr "América/Jamaica"
+
+#: capplets/time-admin/src/time-zones.h:154
+msgid "America/Juneau"
+msgstr "América/Juneau"
+
+#: capplets/time-admin/src/time-zones.h:155
+msgid "America/Kentucky/Louisville"
+msgstr "América/Kentucky/Louisville"
+
+#: capplets/time-admin/src/time-zones.h:156
+msgid "America/Kentucky/Monticello"
+msgstr "América/Kentucky/Monticello"
+
+#: capplets/time-admin/src/time-zones.h:157
+msgid "America/Kralendijk"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:158
+msgid "America/La_Paz"
+msgstr "América/La Paz"
+
+#: capplets/time-admin/src/time-zones.h:159
+msgid "America/Lima"
+msgstr "América/Lima"
+
+#: capplets/time-admin/src/time-zones.h:160
+msgid "America/Los_Angeles"
+msgstr "América/Los Angeles"
+
+#: capplets/time-admin/src/time-zones.h:161
+msgid "America/Lower_Princes"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:162
+msgid "America/Maceio"
+msgstr "América/Maceió"
+
+#: capplets/time-admin/src/time-zones.h:163
+msgid "America/Managua"
+msgstr "América/Manágua"
+
+#: capplets/time-admin/src/time-zones.h:164
+msgid "America/Manaus"
+msgstr "América/Manaus"
+
+#: capplets/time-admin/src/time-zones.h:165
+msgid "America/Marigot"
+msgstr "América/Marigot"
+
+#: capplets/time-admin/src/time-zones.h:166
+msgid "America/Martinique"
+msgstr "América/Martinica"
+
+#: capplets/time-admin/src/time-zones.h:167
+msgid "America/Matamoros"
+msgstr "America/Matamoros"
+
+#: capplets/time-admin/src/time-zones.h:168
+msgid "America/Mazatlan"
+msgstr "América/Mazatlan"
+
+#: capplets/time-admin/src/time-zones.h:169
+msgid "America/Menominee"
+msgstr "América/Menominee"
+
+#: capplets/time-admin/src/time-zones.h:170
+msgid "America/Merida"
+msgstr "América/Merida"
+
+#: capplets/time-admin/src/time-zones.h:171
+msgid "America/Metlakatla"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:172
+msgid "America/Mexico_City"
+msgstr "América/Cidade do México"
+
+#: capplets/time-admin/src/time-zones.h:173
+msgid "America/Miquelon"
+msgstr "América/Miquelon"
+
+#: capplets/time-admin/src/time-zones.h:174
+msgid "America/Moncton"
+msgstr "América/Moncton"
+
+#: capplets/time-admin/src/time-zones.h:175
+msgid "America/Monterrey"
+msgstr "América/Monterrey"
+
+#: capplets/time-admin/src/time-zones.h:176
+msgid "America/Montevideo"
+msgstr "América/Montevidéu"
+
+#: capplets/time-admin/src/time-zones.h:177
+msgid "America/Montserrat"
+msgstr "América/Montserrat"
+
+#: capplets/time-admin/src/time-zones.h:178
+msgid "America/Nassau"
+msgstr "América/Nassau"
+
+#: capplets/time-admin/src/time-zones.h:179
+msgid "America/New_York"
+msgstr "América/Nova Iorque"
+
+#: capplets/time-admin/src/time-zones.h:180
+msgid "America/Nipigon"
+msgstr "América/Nipigon"
+
+#: capplets/time-admin/src/time-zones.h:181
+msgid "America/Nome"
+msgstr "América/Nome"
+
+#: capplets/time-admin/src/time-zones.h:182
+msgid "America/Noronha"
+msgstr "América/Fernando_de_Noronha"
+
+#: capplets/time-admin/src/time-zones.h:183
+msgid "America/North_Dakota/Beulah"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:184
+msgid "America/North_Dakota/Center"
+msgstr "América/_Dakota_do_Norte/Centro"
+
+#: capplets/time-admin/src/time-zones.h:185
+msgid "America/North_Dakota/New_Salem"
+msgstr "América/Dakota_do_Norte/Nova_Salém"
+
+#: capplets/time-admin/src/time-zones.h:186
+msgid "America/Ojinaga"
+msgstr "America/Ojinaga"
+
+#: capplets/time-admin/src/time-zones.h:187
+msgid "America/Panama"
+msgstr "América/Panamá"
+
+#: capplets/time-admin/src/time-zones.h:188
+msgid "America/Pangnirtung"
+msgstr "América/Pangnirtung"
+
+#: capplets/time-admin/src/time-zones.h:189
+msgid "America/Paramaribo"
+msgstr "América/Paramaribo"
+
+#: capplets/time-admin/src/time-zones.h:190
+msgid "America/Phoenix"
+msgstr "América/Fênix"
+
+#: capplets/time-admin/src/time-zones.h:191
+msgid "America/Port-au-Prince"
+msgstr "América/Port-au-Prince"
+
+#: capplets/time-admin/src/time-zones.h:192
+msgid "America/Port_of_Spain"
+msgstr "América/Port_of_Spain"
+
+#: capplets/time-admin/src/time-zones.h:193
+msgid "America/Porto_Velho"
+msgstr "América/Porto Velho"
+
+#: capplets/time-admin/src/time-zones.h:194
+msgid "America/Puerto_Rico"
+msgstr "América/Porto Rico"
+
+#: capplets/time-admin/src/time-zones.h:195
+msgid "America/Punta_Arenas"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:196
+msgid "America/Rainy_River"
+msgstr "América/Rainy River"
+
+#: capplets/time-admin/src/time-zones.h:197
+msgid "America/Rankin_Inlet"
+msgstr "América/Rankin Inlet"
+
+#: capplets/time-admin/src/time-zones.h:198
+msgid "America/Recife"
+msgstr "América/Recife"
+
+#: capplets/time-admin/src/time-zones.h:199
+msgid "America/Regina"
+msgstr "América/Regina"
+
+#: capplets/time-admin/src/time-zones.h:200
+msgid "America/Resolute"
+msgstr "América/Resolute"
+
+#: capplets/time-admin/src/time-zones.h:201
+msgid "America/Rio_Branco"
+msgstr "América/Rio_Branco"
+
+#: capplets/time-admin/src/time-zones.h:202
+msgid "America/Santarem"
+msgstr "América/Santarém"
+
+#: capplets/time-admin/src/time-zones.h:203
+msgid "America/Santiago"
+msgstr "América/Santiago"
+
+#: capplets/time-admin/src/time-zones.h:204
+msgid "America/Santo_Domingo"
+msgstr "América/Santo Domingo"
+
+#: capplets/time-admin/src/time-zones.h:205
+msgid "America/Sao_Paulo"
+msgstr "América/São Paulo"
+
+#: capplets/time-admin/src/time-zones.h:206
+msgid "America/Scoresbysund"
+msgstr "América/Scoresbysund"
+
+#: capplets/time-admin/src/time-zones.h:207
+msgid "America/Sitka"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:208
+msgid "America/St_Barthelemy"
+msgstr "América/St_Barthelemy"
+
+#: capplets/time-admin/src/time-zones.h:209
+msgid "America/St_Johns"
+msgstr "América/St Johns"
+
+#: capplets/time-admin/src/time-zones.h:210
+msgid "America/St_Kitts"
+msgstr "América/St Kitts"
+
+#: capplets/time-admin/src/time-zones.h:211
+msgid "America/St_Lucia"
+msgstr "América/Santa Lúcia"
+
+#: capplets/time-admin/src/time-zones.h:212
+msgid "America/St_Thomas"
+msgstr "América/St Thomas"
+
+#: capplets/time-admin/src/time-zones.h:213
+msgid "America/St_Vincent"
+msgstr "América/São Vicente"
+
+#: capplets/time-admin/src/time-zones.h:214
+msgid "America/Swift_Current"
+msgstr "América/Swift Current"
+
+#: capplets/time-admin/src/time-zones.h:215
+msgid "America/Tegucigalpa"
+msgstr "América/Tegucigalpa"
+
+#: capplets/time-admin/src/time-zones.h:216
+msgid "America/Thule"
+msgstr "América/Thule"
+
+#: capplets/time-admin/src/time-zones.h:217
+msgid "America/Thunder_Bay"
+msgstr "América/Thunder Bay"
+
+#: capplets/time-admin/src/time-zones.h:218
+msgid "America/Tijuana"
+msgstr "América/Tijuana"
+
+#: capplets/time-admin/src/time-zones.h:219
+msgid "America/Toronto"
+msgstr "América/Toronto"
+
+#: capplets/time-admin/src/time-zones.h:220
+msgid "America/Tortola"
+msgstr "América/Tortola"
+
+#: capplets/time-admin/src/time-zones.h:221
+msgid "America/Vancouver"
+msgstr "América/Vancouver"
+
+#: capplets/time-admin/src/time-zones.h:222
+msgid "America/Whitehorse"
+msgstr "América/Whitehorse"
+
+#: capplets/time-admin/src/time-zones.h:223
+msgid "America/Winnipeg"
+msgstr "América/Winnipeg"
+
+#: capplets/time-admin/src/time-zones.h:224
+msgid "America/Yakutat"
+msgstr "América/Yakutat"
+
+#: capplets/time-admin/src/time-zones.h:225
+msgid "America/Yellowknife"
+msgstr "América/Yellowknife"
+
+#: capplets/time-admin/src/time-zones.h:226
+msgid "Antarctica/Casey"
+msgstr "Antártica/Casey"
+
+#: capplets/time-admin/src/time-zones.h:227
+msgid "Antarctica/Davis"
+msgstr "Antártica/Davis"
+
+#: capplets/time-admin/src/time-zones.h:228
+msgid "Antarctica/DumontDUrville"
+msgstr "Antártica/DumontDUrville"
+
+#: capplets/time-admin/src/time-zones.h:229
+msgid "Antarctica/Macquarie"
+msgstr "Antártica/Macquarie"
+
+#: capplets/time-admin/src/time-zones.h:230
+msgid "Antarctica/Mawson"
+msgstr "Antártica/Mawson"
+
+#: capplets/time-admin/src/time-zones.h:231
+msgid "Antarctica/McMurdo"
+msgstr "Antártica/McMurdo"
+
+#: capplets/time-admin/src/time-zones.h:232
+msgid "Antarctica/Palmer"
+msgstr "Antártica/Palmer"
+
+#: capplets/time-admin/src/time-zones.h:233
+msgid "Antarctica/Rothera"
+msgstr "Antártica/Rothera"
+
+#: capplets/time-admin/src/time-zones.h:234
+msgid "Antarctica/Syowa"
+msgstr "Antártica/Syowa"
+
+#: capplets/time-admin/src/time-zones.h:235
+msgid "Antarctica/Troll"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:236
+msgid "Antarctica/Vostok"
+msgstr "Antártica/Vostok"
+
+#: capplets/time-admin/src/time-zones.h:237
+msgid "Arctic/Longyearbyen"
+msgstr "Ártico/Longyearbyen"
+
+#: capplets/time-admin/src/time-zones.h:238
+msgid "Asia/Aden"
+msgstr "Ásia/Áden"
+
+#: capplets/time-admin/src/time-zones.h:239
+msgid "Asia/Almaty"
+msgstr "Ásia/Almaty"
+
+#: capplets/time-admin/src/time-zones.h:240
+msgid "Asia/Amman"
+msgstr "Ásia/Amã"
+
+#: capplets/time-admin/src/time-zones.h:241
+msgid "Asia/Anadyr"
+msgstr "Ásia/Anadir"
+
+#: capplets/time-admin/src/time-zones.h:242
+msgid "Asia/Aqtau"
+msgstr "Ásia/Aqtau"
+
+#: capplets/time-admin/src/time-zones.h:243
+msgid "Asia/Aqtobe"
+msgstr "Ásia/Aqtobe"
+
+#: capplets/time-admin/src/time-zones.h:244
+msgid "Asia/Ashgabat"
+msgstr "Ásia/Ashgabat"
+
+#: capplets/time-admin/src/time-zones.h:245
+msgid "Asia/Atyrau"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:246
+msgid "Asia/Baghdad"
+msgstr "Ásia/Bagdá"
+
+#: capplets/time-admin/src/time-zones.h:247
+msgid "Asia/Bahrain"
+msgstr "Ásia/Barein"
+
+#: capplets/time-admin/src/time-zones.h:248
+msgid "Asia/Baku"
+msgstr "Ásia/Baku"
+
+#: capplets/time-admin/src/time-zones.h:249
+msgid "Asia/Bangkok"
+msgstr "Ásia/Bangkok"
+
+#: capplets/time-admin/src/time-zones.h:250
+msgid "Asia/Barnaul"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:251
+msgid "Asia/Beirut"
+msgstr "Ásia/Beirute"
+
+#: capplets/time-admin/src/time-zones.h:252
+msgid "Asia/Bishkek"
+msgstr "Ásia/Bishkek"
+
+#: capplets/time-admin/src/time-zones.h:253
+msgid "Asia/Brunei"
+msgstr "Ásia/Brunei"
+
+#: capplets/time-admin/src/time-zones.h:254
+msgid "Asia/Chita"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:255
+msgid "Asia/Choibalsan"
+msgstr "Ásia/Choibalsan"
+
+#: capplets/time-admin/src/time-zones.h:256
+msgid "Asia/Colombo"
+msgstr "Ásia/Colombo"
+
+#: capplets/time-admin/src/time-zones.h:257
+msgid "Asia/Damascus"
+msgstr "Ásia/Damasco"
+
+#: capplets/time-admin/src/time-zones.h:258
+msgid "Asia/Dhaka"
+msgstr "Ásia/Dhaka"
+
+#: capplets/time-admin/src/time-zones.h:259
+msgid "Asia/Dili"
+msgstr "Ásia/Dili"
+
+#: capplets/time-admin/src/time-zones.h:260
+msgid "Asia/Dubai"
+msgstr "Ásia/Dubai"
+
+#: capplets/time-admin/src/time-zones.h:261
+msgid "Asia/Dushanbe"
+msgstr "Ásia/Dushanbê"
+
+#: capplets/time-admin/src/time-zones.h:262
+msgid "Asia/Famagusta"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:263
+msgid "Asia/Gaza"
+msgstr "Ásia/Gaza"
+
+#: capplets/time-admin/src/time-zones.h:264
+msgid "Asia/Hebron"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:265
+msgid "Asia/Ho_Chi_Minh"
+msgstr "Ásia/Ho_Chi_Minh"
+
+#: capplets/time-admin/src/time-zones.h:266
+msgid "Asia/Hong_Kong"
+msgstr "Ásia/Hong Kong"
+
+#: capplets/time-admin/src/time-zones.h:267
+msgid "Asia/Hovd"
+msgstr "Ásia/Hovd"
+
+#: capplets/time-admin/src/time-zones.h:268
+msgid "Asia/Irkutsk"
+msgstr "Ásia/Irkutsk"
+
+#: capplets/time-admin/src/time-zones.h:269
+msgid "Asia/Jakarta"
+msgstr "Ásia/Jacarta"
+
+#: capplets/time-admin/src/time-zones.h:270
+msgid "Asia/Jayapura"
+msgstr "Ásia/Jayapura"
+
+#: capplets/time-admin/src/time-zones.h:271
+msgid "Asia/Jerusalem"
+msgstr "Ásia/Jerusalém"
+
+#: capplets/time-admin/src/time-zones.h:272
+msgid "Asia/Kabul"
+msgstr "Ásia/Cabul"
+
+#: capplets/time-admin/src/time-zones.h:273
+msgid "Asia/Kamchatka"
+msgstr "Ásia/Kamchatka"
+
+#: capplets/time-admin/src/time-zones.h:274
+msgid "Asia/Karachi"
+msgstr "Ásia/Karachi"
+
+#: capplets/time-admin/src/time-zones.h:275
+msgid "Asia/Kathmandu"
+msgstr "Ásia/Kathmandu"
+
+#: capplets/time-admin/src/time-zones.h:276
+msgid "Asia/Khandyga"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:277
+msgid "Asia/Kolkata"
+msgstr "Ásia/Kolkata"
+
+#: capplets/time-admin/src/time-zones.h:278
+msgid "Asia/Krasnoyarsk"
+msgstr "Ásia/Krasnoyarsk"
+
+#: capplets/time-admin/src/time-zones.h:279
+msgid "Asia/Kuala_Lumpur"
+msgstr "Ásia/Kuala Lumpur"
+
+#: capplets/time-admin/src/time-zones.h:280
+msgid "Asia/Kuching"
+msgstr "Ásia/Kuching"
+
+#: capplets/time-admin/src/time-zones.h:281
+msgid "Asia/Kuwait"
+msgstr "Ásia/Kuwait"
+
+#: capplets/time-admin/src/time-zones.h:282
+msgid "Asia/Macau"
+msgstr "Ásia/Macau"
+
+#: capplets/time-admin/src/time-zones.h:283
+msgid "Asia/Magadan"
+msgstr "Ásia/Magadan"
+
+#: capplets/time-admin/src/time-zones.h:284
+msgid "Asia/Makassar"
+msgstr "Ásia/Makassar"
+
+#: capplets/time-admin/src/time-zones.h:285
+msgid "Asia/Manila"
+msgstr "Ásia/Manila"
+
+#: capplets/time-admin/src/time-zones.h:286
+msgid "Asia/Muscat"
+msgstr "Ásia/Mascate"
+
+#: capplets/time-admin/src/time-zones.h:287
+msgid "Asia/Nicosia"
+msgstr "Ásia/Nicósia"
+
+#: capplets/time-admin/src/time-zones.h:288
+msgid "Asia/Novokuznetsk"
+msgstr "Ásia/Novokuznetsk"
+
+#: capplets/time-admin/src/time-zones.h:289
+msgid "Asia/Novosibirsk"
+msgstr "Ásia/Novosibirsk"
+
+#: capplets/time-admin/src/time-zones.h:290
+msgid "Asia/Omsk"
+msgstr "Ásia/Omsk"
+
+#: capplets/time-admin/src/time-zones.h:291
+msgid "Asia/Oral"
+msgstr "Ásia/Oral"
+
+#: capplets/time-admin/src/time-zones.h:292
+msgid "Asia/Phnom_Penh"
+msgstr "Ásia/Phnom Penh"
+
+#: capplets/time-admin/src/time-zones.h:293
+msgid "Asia/Pontianak"
+msgstr "Ásia/Pontianak"
+
+#: capplets/time-admin/src/time-zones.h:294
+msgid "Asia/Pyongyang"
+msgstr "Ásia/Pyongyang"
+
+#: capplets/time-admin/src/time-zones.h:295
+msgid "Asia/Qatar"
+msgstr "Ásia/Catar"
+
+#: capplets/time-admin/src/time-zones.h:296
+msgid "Asia/Qostanay"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:297
+msgid "Asia/Qyzylorda"
+msgstr "Ásia/Qyzylorda"
+
+#: capplets/time-admin/src/time-zones.h:298
+msgid "Asia/Riyadh"
+msgstr "Ásia/Riad"
+
+#: capplets/time-admin/src/time-zones.h:299
+msgid "Asia/Sakhalin"
+msgstr "Ásia/Sakhalin"
+
+#: capplets/time-admin/src/time-zones.h:300
+msgid "Asia/Samarkand"
+msgstr "Ásia/Samarkand"
+
+#: capplets/time-admin/src/time-zones.h:301
+msgid "Asia/Seoul"
+msgstr "Ásia/Seul"
+
+#: capplets/time-admin/src/time-zones.h:302
+msgid "Asia/Shanghai"
+msgstr "Ásia/Xangai"
+
+#: capplets/time-admin/src/time-zones.h:303
+msgid "Asia/Singapore"
+msgstr "Ásia/Cingapura"
+
+#: capplets/time-admin/src/time-zones.h:304
+msgid "Asia/Srednekolymsk"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:305
+msgid "Asia/Taipei"
+msgstr "Ásia/Taipé"
+
+#: capplets/time-admin/src/time-zones.h:306
+msgid "Asia/Tashkent"
+msgstr "Ásia/Tashkent"
+
+#: capplets/time-admin/src/time-zones.h:307
+msgid "Asia/Tbilisi"
+msgstr "Ásia/Tbilisi"
+
+#: capplets/time-admin/src/time-zones.h:308
+msgid "Asia/Tehran"
+msgstr "Ásia/Teerã"
+
+#: capplets/time-admin/src/time-zones.h:309
+msgid "Asia/Thimphu"
+msgstr "Ásia/Thimphu"
+
+#: capplets/time-admin/src/time-zones.h:310
+msgid "Asia/Tokyo"
+msgstr "Ásia/Tóquio"
+
+#: capplets/time-admin/src/time-zones.h:311
+msgid "Asia/Tomsk"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:312
+msgid "Asia/Ulaanbaatar"
+msgstr "Ásia/Ulaanbaatar"
+
+#: capplets/time-admin/src/time-zones.h:313
+msgid "Asia/Urumqi"
+msgstr "Ásia/Urumqi"
+
+#: capplets/time-admin/src/time-zones.h:314
+msgid "Asia/Ust-Nera"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:315
+msgid "Asia/Vientiane"
+msgstr "Ásia/Vientiane"
+
+#: capplets/time-admin/src/time-zones.h:316
+msgid "Asia/Vladivostok"
+msgstr "Ásia/Vladivostok"
+
+#: capplets/time-admin/src/time-zones.h:317
+msgid "Asia/Yakutsk"
+msgstr "Ásia/Yakutsk"
+
+#: capplets/time-admin/src/time-zones.h:318
+msgid "Asia/Yangon"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:319
+msgid "Asia/Yekaterinburg"
+msgstr "Ásia/Yekaterinburg"
+
+#: capplets/time-admin/src/time-zones.h:320
+msgid "Asia/Yerevan"
+msgstr "Ásia/Yerevan"
+
+#: capplets/time-admin/src/time-zones.h:321
+msgid "Atlantic/Azores"
+msgstr "Atlântico/Açores"
+
+#: capplets/time-admin/src/time-zones.h:322
+msgid "Atlantic/Bermuda"
+msgstr "Atlântico/Bermuda"
+
+#: capplets/time-admin/src/time-zones.h:323
+msgid "Atlantic/Canary"
+msgstr "Atlântico/Canárias"
+
+#: capplets/time-admin/src/time-zones.h:324
+msgid "Atlantic/Cape_Verde"
+msgstr "Atlântico/Cabo Verde"
+
+#: capplets/time-admin/src/time-zones.h:325
+msgid "Atlantic/Faroe"
+msgstr "Atlântico/Faroe"
+
+#: capplets/time-admin/src/time-zones.h:326
+msgid "Atlantic/Madeira"
+msgstr "Atlântico/Madeira"
+
+#: capplets/time-admin/src/time-zones.h:327
+msgid "Atlantic/Reykjavik"
+msgstr "Atlântico/Reykjavik"
+
+#: capplets/time-admin/src/time-zones.h:328
+msgid "Atlantic/South_Georgia"
+msgstr "Atlântico/Geórgia do Sul"
+
+#: capplets/time-admin/src/time-zones.h:329
+msgid "Atlantic/Stanley"
+msgstr "Atlântico/Stanley"
+
+#: capplets/time-admin/src/time-zones.h:330
+msgid "Atlantic/St_Helena"
+msgstr "Atlântico/Santa Helena"
+
+#: capplets/time-admin/src/time-zones.h:331
+msgid "Australia/Adelaide"
+msgstr "Austrália/Adelaide"
+
+#: capplets/time-admin/src/time-zones.h:332
+msgid "Australia/Brisbane"
+msgstr "Austrália/Brisbane"
+
+#: capplets/time-admin/src/time-zones.h:333
+msgid "Australia/Broken_Hill"
+msgstr "Austrália/Broken Hill"
+
+#: capplets/time-admin/src/time-zones.h:334
+msgid "Australia/Currie"
+msgstr "Austrália/Currie"
+
+#: capplets/time-admin/src/time-zones.h:335
+msgid "Australia/Darwin"
+msgstr "Austrália/Darwin"
+
+#: capplets/time-admin/src/time-zones.h:336
+msgid "Australia/Eucla"
+msgstr "Austrália/Eucla"
+
+#: capplets/time-admin/src/time-zones.h:337
+msgid "Australia/Hobart"
+msgstr "Austrália/Hobart"
+
+#: capplets/time-admin/src/time-zones.h:338
+msgid "Australia/Lindeman"
+msgstr "Austrália/Lindeman"
+
+#: capplets/time-admin/src/time-zones.h:339
+msgid "Australia/Lord_Howe"
+msgstr "Austrália/Lord Howe"
+
+#: capplets/time-admin/src/time-zones.h:340
+msgid "Australia/Melbourne"
+msgstr "Austrália/Melbourne"
+
+#: capplets/time-admin/src/time-zones.h:341
+msgid "Australia/Perth"
+msgstr "Austrália/Perth"
+
+#: capplets/time-admin/src/time-zones.h:342
+msgid "Australia/Sydney"
+msgstr "Austrália/Sidnei"
+
+#: capplets/time-admin/src/time-zones.h:343
+msgid "Europe/Amsterdam"
+msgstr "Europa/Amsterdã"
+
+#: capplets/time-admin/src/time-zones.h:344
+msgid "Europe/Andorra"
+msgstr "Europa/Andorra"
+
+#: capplets/time-admin/src/time-zones.h:345
+msgid "Europe/Astrakhan"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:346
+msgid "Europe/Athens"
+msgstr "Europa/Atenas"
+
+#: capplets/time-admin/src/time-zones.h:347
+msgid "Europe/Belgrade"
+msgstr "Europa/Belgrado"
+
+#: capplets/time-admin/src/time-zones.h:348
+msgid "Europe/Berlin"
+msgstr "Europa/Berlim"
+
+#: capplets/time-admin/src/time-zones.h:349
+msgid "Europe/Bratislava"
+msgstr "Europa/Bratislava"
+
+#: capplets/time-admin/src/time-zones.h:350
+msgid "Europe/Brussels"
+msgstr "Europa/Bruxelas"
+
+#: capplets/time-admin/src/time-zones.h:351
+msgid "Europe/Bucharest"
+msgstr "Europa/Bucareste"
+
+#: capplets/time-admin/src/time-zones.h:352
+msgid "Europe/Budapest"
+msgstr "Europa/Budapeste"
+
+#: capplets/time-admin/src/time-zones.h:353
+msgid "Europe/Busingen"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:354
+msgid "Europe/Chisinau"
+msgstr "Europa/Chisinau"
+
+#: capplets/time-admin/src/time-zones.h:355
+msgid "Europe/Copenhagen"
+msgstr "Europa/Copenhague"
+
+#: capplets/time-admin/src/time-zones.h:356
+msgid "Europe/Dublin"
+msgstr "Europa/Dublin"
+
+#: capplets/time-admin/src/time-zones.h:357
+msgid "Europe/Gibraltar"
+msgstr "Europa/Gibraltar"
+
+#: capplets/time-admin/src/time-zones.h:358
+msgid "Europe/Guernsey"
+msgstr "Europa/Guernsey"
+
+#: capplets/time-admin/src/time-zones.h:359
+msgid "Europe/Helsinki"
+msgstr "Europa/Helsinque"
+
+#: capplets/time-admin/src/time-zones.h:360
+msgid "Europe/Isle_of_Man"
+msgstr "Europa/Ilha de Man"
+
+#: capplets/time-admin/src/time-zones.h:361
+msgid "Europe/Istanbul"
+msgstr "Europa/Instanbul"
+
+#: capplets/time-admin/src/time-zones.h:362
+msgid "Europe/Jersey"
+msgstr "Europa/Jersey"
+
+#: capplets/time-admin/src/time-zones.h:363
+msgid "Europe/Kaliningrad"
+msgstr "Europa/Kaliningrad"
+
+#: capplets/time-admin/src/time-zones.h:364
+msgid "Europe/Kiev"
+msgstr "Europa/Kiev"
+
+#: capplets/time-admin/src/time-zones.h:365
+msgid "Europe/Kirov"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:366
+msgid "Europe/Lisbon"
+msgstr "Europa/Lisboa"
+
+#: capplets/time-admin/src/time-zones.h:367
+msgid "Europe/Ljubljana"
+msgstr "Europa/Liubliana"
+
+#: capplets/time-admin/src/time-zones.h:368
+msgid "Europe/London"
+msgstr "Europa/Londres"
+
+#: capplets/time-admin/src/time-zones.h:369
+msgid "Europe/Luxembourg"
+msgstr "Europa/Luxenburgo"
+
+#: capplets/time-admin/src/time-zones.h:370
+msgid "Europe/Madrid"
+msgstr "Europa/Madri"
+
+#: capplets/time-admin/src/time-zones.h:371
+msgid "Europe/Malta"
+msgstr "Europa/Malta"
+
+#: capplets/time-admin/src/time-zones.h:372
+msgid "Europe/Mariehamn"
+msgstr "Europa/Mariehamn"
+
+#: capplets/time-admin/src/time-zones.h:373
+msgid "Europe/Minsk"
+msgstr "Europa/Minsk"
+
+#: capplets/time-admin/src/time-zones.h:374
+msgid "Europe/Monaco"
+msgstr "Europa/Mônaco"
+
+#: capplets/time-admin/src/time-zones.h:375
+msgid "Europe/Moscow"
+msgstr "Europa/Moscou"
+
+#: capplets/time-admin/src/time-zones.h:376
+msgid "Europe/Oslo"
+msgstr "Europa/Oslo"
+
+#: capplets/time-admin/src/time-zones.h:377
+msgid "Europe/Paris"
+msgstr "Europa/Paris"
+
+#: capplets/time-admin/src/time-zones.h:378
+msgid "Europe/Podgorica"
+msgstr "Europa/Podgorica"
+
+#: capplets/time-admin/src/time-zones.h:379
+msgid "Europe/Prague"
+msgstr "Europa/Praga"
+
+#: capplets/time-admin/src/time-zones.h:380
+msgid "Europe/Riga"
+msgstr "Europa/Riga"
+
+#: capplets/time-admin/src/time-zones.h:381
+msgid "Europe/Rome"
+msgstr "Europa/Roma"
+
+#: capplets/time-admin/src/time-zones.h:382
+msgid "Europe/Samara"
+msgstr "Europa/Samara"
+
+#: capplets/time-admin/src/time-zones.h:383
+msgid "Europe/San_Marino"
+msgstr "Europa/São Marino"
+
+#: capplets/time-admin/src/time-zones.h:384
+msgid "Europe/Sarajevo"
+msgstr "Europa/Sarajevo"
+
+#: capplets/time-admin/src/time-zones.h:385
+msgid "Europe/Saratov"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:386
+msgid "Europe/Simferopol"
+msgstr "Europa/Simferopol"
+
+#: capplets/time-admin/src/time-zones.h:387
+msgid "Europe/Skopje"
+msgstr "Europa/Skopje"
+
+#: capplets/time-admin/src/time-zones.h:388
+msgid "Europe/Sofia"
+msgstr "Europa/Sófia"
+
+#: capplets/time-admin/src/time-zones.h:389
+msgid "Europe/Stockholm"
+msgstr "Europa/Estocolmo"
+
+#: capplets/time-admin/src/time-zones.h:390
+msgid "Europe/Tallinn"
+msgstr "Europa/Tallinn"
+
+#: capplets/time-admin/src/time-zones.h:391
+msgid "Europe/Tirane"
+msgstr "Europa/Tirana"
+
+#: capplets/time-admin/src/time-zones.h:392
+msgid "Europe/Ulyanovsk"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:393
+msgid "Europe/Uzhgorod"
+msgstr "Europa/Uzhgorod"
+
+#: capplets/time-admin/src/time-zones.h:394
+msgid "Europe/Vaduz"
+msgstr "Europa/Vaduz"
+
+#: capplets/time-admin/src/time-zones.h:395
+msgid "Europe/Vatican"
+msgstr "Europa/Vaticano"
+
+#: capplets/time-admin/src/time-zones.h:396
+msgid "Europe/Vienna"
+msgstr "Europa/Viena"
+
+#: capplets/time-admin/src/time-zones.h:397
+msgid "Europe/Vilnius"
+msgstr "Europa/Vilnius"
+
+#: capplets/time-admin/src/time-zones.h:398
+msgid "Europe/Volgograd"
+msgstr "Europa/Volgogrado"
+
+#: capplets/time-admin/src/time-zones.h:399
+msgid "Europe/Warsaw"
+msgstr "Europa/Varsóvia"
+
+#: capplets/time-admin/src/time-zones.h:400
+msgid "Europe/Zagreb"
+msgstr "Europa/Zagreb"
+
+#: capplets/time-admin/src/time-zones.h:401
+msgid "Europe/Zaporozhye"
+msgstr "Europa/Zaporozhye"
+
+#: capplets/time-admin/src/time-zones.h:402
+msgid "Europe/Zurich"
+msgstr "Europa/Zurique"
+
+#: capplets/time-admin/src/time-zones.h:403
+msgid "Indian/Antananarivo"
+msgstr "Índico/Antananarivo"
+
+#: capplets/time-admin/src/time-zones.h:404
+msgid "Indian/Chagos"
+msgstr "Índico/Chagos"
+
+#: capplets/time-admin/src/time-zones.h:405
+msgid "Indian/Christmas"
+msgstr "Índico/Christmas"
+
+#: capplets/time-admin/src/time-zones.h:406
+msgid "Indian/Cocos"
+msgstr "Índico/Cocos"
+
+#: capplets/time-admin/src/time-zones.h:407
+msgid "Indian/Comoro"
+msgstr "Índico/Comores"
+
+#: capplets/time-admin/src/time-zones.h:408
+msgid "Indian/Kerguelen"
+msgstr "Índico/Kerguelen"
+
+#: capplets/time-admin/src/time-zones.h:409
+msgid "Indian/Mahe"
+msgstr "Índico/Mahe"
+
+#: capplets/time-admin/src/time-zones.h:410
+msgid "Indian/Maldives"
+msgstr "Índico/Maldivas"
+
+#: capplets/time-admin/src/time-zones.h:411
+msgid "Indian/Mauritius"
+msgstr "Índico/Maurício"
+
+#: capplets/time-admin/src/time-zones.h:412
+msgid "Indian/Mayotte"
+msgstr "Índico/Mayote"
+
+#: capplets/time-admin/src/time-zones.h:413
+msgid "Indian/Reunion"
+msgstr "Índico/Reunião"
+
+#: capplets/time-admin/src/time-zones.h:414
+msgid "Pacific/Apia"
+msgstr "Pacífico/Ápia"
+
+#: capplets/time-admin/src/time-zones.h:415
+msgid "Pacific/Auckland"
+msgstr "Pacífico/Auckland"
+
+#: capplets/time-admin/src/time-zones.h:416
+msgid "Pacific/Bougainville"
+msgstr ""
+
+#: capplets/time-admin/src/time-zones.h:417
+msgid "Pacific/Chatham"
+msgstr "Pacífico/Chatham"
+
+#: capplets/time-admin/src/time-zones.h:418
+msgid "Pacific/Chuuk"
+msgstr "Pacífico/Chuuk"
+
+#: capplets/time-admin/src/time-zones.h:419
+msgid "Pacific/Easter"
+msgstr "Pacífico/Ilha de Páscoa"
+
+#: capplets/time-admin/src/time-zones.h:420
+msgid "Pacific/Efate"
+msgstr "Pacífico/Efate"
+
+#: capplets/time-admin/src/time-zones.h:421
+msgid "Pacific/Enderbury"
+msgstr "Pacífico/Enderbury"
+
+#: capplets/time-admin/src/time-zones.h:422
+msgid "Pacific/Fakaofo"
+msgstr "Pacífico/Fakaofo"
+
+#: capplets/time-admin/src/time-zones.h:423
+msgid "Pacific/Fiji"
+msgstr "Pacífico/Fiji"
+
+#: capplets/time-admin/src/time-zones.h:424
+msgid "Pacific/Funafuti"
+msgstr "Pacífico/Funafati"
+
+#: capplets/time-admin/src/time-zones.h:425
+msgid "Pacific/Galapagos"
+msgstr "Pacífico/Galápagos"
+
+#: capplets/time-admin/src/time-zones.h:426
+msgid "Pacific/Gambier"
+msgstr "Pacífico/Gambier"
+
+#: capplets/time-admin/src/time-zones.h:427
+msgid "Pacific/Guadalcanal"
+msgstr "Pacífico/Guadalcanal"
+
+#: capplets/time-admin/src/time-zones.h:428
+msgid "Pacific/Guam"
+msgstr "Pacífico/Guam"
+
+#: capplets/time-admin/src/time-zones.h:429
+msgid "Pacific/Honolulu"
+msgstr "Pacífico/Honolulu"
+
+#: capplets/time-admin/src/time-zones.h:430
+msgid "Pacific/Kiritimati"
+msgstr "Pacífico/Kiritimati"
+
+#: capplets/time-admin/src/time-zones.h:431
+msgid "Pacific/Kosrae"
+msgstr "Pacífico/Kosrae"
+
+#: capplets/time-admin/src/time-zones.h:432
+msgid "Pacific/Kwajalein"
+msgstr "Pacífico/Kwajalein"
+
+#: capplets/time-admin/src/time-zones.h:433
+msgid "Pacific/Majuro"
+msgstr "Pacífico/Majuro"
+
+#: capplets/time-admin/src/time-zones.h:434
+msgid "Pacific/Marquesas"
+msgstr "Pacífico/Marquesas"
+
+#: capplets/time-admin/src/time-zones.h:435
+msgid "Pacific/Midway"
+msgstr "Pacífico/Midway"
+
+#: capplets/time-admin/src/time-zones.h:436
+msgid "Pacific/Nauru"
+msgstr "Pacífico/Nauru"
+
+#: capplets/time-admin/src/time-zones.h:437
+msgid "Pacific/Niue"
+msgstr "Pacífico/Niue"
+
+#: capplets/time-admin/src/time-zones.h:438
+msgid "Pacific/Norfolk"
+msgstr "Pacífico/Norfolk"
+
+#: capplets/time-admin/src/time-zones.h:439
+msgid "Pacific/Noumea"
+msgstr "Pacífico/Noumea"
+
+#: capplets/time-admin/src/time-zones.h:440
+msgid "Pacific/Pago_Pago"
+msgstr "Pacífico/Pago Pago"
+
+#: capplets/time-admin/src/time-zones.h:441
+msgid "Pacific/Palau"
+msgstr "Pacífico/Palau"
+
+#: capplets/time-admin/src/time-zones.h:442
+msgid "Pacific/Pitcairn"
+msgstr "Pacífico/Pitcairn"
+
+#: capplets/time-admin/src/time-zones.h:443
+msgid "Pacific/Pohnpei"
+msgstr "Pacífico/Pohnpei"
+
+#: capplets/time-admin/src/time-zones.h:444
+msgid "Pacific/Port_Moresby"
+msgstr "Pacífico/Port Moresby"
+
+#: capplets/time-admin/src/time-zones.h:445
+msgid "Pacific/Rarotonga"
+msgstr "Pacífico/Rarotonga"
+
+#: capplets/time-admin/src/time-zones.h:446
+msgid "Pacific/Saipan"
+msgstr "Pacífico/Saipan"
+
+#: capplets/time-admin/src/time-zones.h:447
+msgid "Pacific/Tahiti"
+msgstr "Pacífico/Taiti"
+
+#: capplets/time-admin/src/time-zones.h:448
+msgid "Pacific/Tarawa"
+msgstr "Pacífico/Tarawa"
+
+#: capplets/time-admin/src/time-zones.h:449
+msgid "Pacific/Tongatapu"
+msgstr "Pacífico/Tongatapu"
+
+#: capplets/time-admin/src/time-zones.h:450
+msgid "Pacific/Wake"
+msgstr "Pacífico/Wake"
+
+#: capplets/time-admin/src/time-zones.h:451
+msgid "Pacific/Wallis"
+msgstr "Pacífico/Wallis"
+
+#: capplets/time-admin/data/mate-time-admin.desktop.in:3
+msgid "Time And Date Manager"
+msgstr "Gerenciador de data e hora"
+
+#: capplets/time-admin/data/mate-time-admin.desktop.in:4
+msgid "Setting the time and date of the local system"
+msgstr ""
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: capplets/time-admin/data/mate-time-admin.desktop.in:13
+msgid "mate-control-center;MATE;clock;date;time;preferences;"
+msgstr ""
+
+#: libwindow-settings/mate-wm-manager.c:318
+#, c-format
+msgid "Window manager \"%s\" has not registered a configuration tool\n"
+msgstr ""
+"O gerenciador de janelas \"%s\" não registrou uma ferramenta de "
+"configuração\n"
+
+#: shell/control-center.c:58
+#, c-format
+msgid "%s key is empty\n"
+msgstr ""
+"chave %s está vazia⏎\n"
+"\n"
+
+#: shell/control-center.c:137
+msgid "Filter"
+msgstr "Filtro"
+
+#: shell/control-center.c:137
+msgid "Groups"
+msgstr "Grupos"
+
+#: shell/control-center.c:137
+msgid "Common Tasks"
+msgstr "Tarefas comuns"
+
+#: shell/control-center.c:145 shell/matecc.desktop.in:3
+#: shell/matecc.directory.desktop.in:3
+msgid "Control Center"
+msgstr "Centro de controle"
+
+#: shell/control-center.c:164
+msgid "Hide on start (useful to preload the shell)"
+msgstr "Ocultar ao iniciar (útil para precarregar o shell)"
+
+#: shell/matecc.desktop.in:4
+msgid "The MATE configuration tool"
+msgstr "Ferramenta de Configuração do MATE"
+
+#: shell/matecc.desktop.in:5
+msgid "Configure MATE settings"
+msgstr "Ajuste as configurações do MATE"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: shell/matecc.desktop.in:14
+msgid "MATE;control;center;configuration;tool;desktop;preferences;"
+msgstr ""
+
+#: typing-break/drw-break-window.c:179
+msgid "_Postpone Break"
+msgstr "_Adiar descanso"
+
+#: typing-break/drw-break-window.c:238
+msgid "Take a break!"
+msgstr "Faça um intervalo de descanso!"
+
+#: typing-break/drwright.c:135
+msgid "_Preferences"
+msgstr "_Preferências"
+
+#: typing-break/drwright.c:136
+msgid "_About"
+msgstr "_Sobre"
+
+#: typing-break/drwright.c:137
+msgid "_Take a Break"
+msgstr "_Fazer um intervalo"
+
+#: typing-break/drwright.c:534
+#, c-format
+msgid "Take a break now (next in %dm)"
+msgstr "Faça um intervalo agora (próximo em %dm)"
+
+#: typing-break/drwright.c:536
+#, c-format
+msgid "%d minute until the next break"
+msgid_plural "%d minutes until the next break"
+msgstr[0] "%d minutos até o próximo intervalo"
+msgstr[1] "%d minutos até o próximo intervalo"
+msgstr[2] "%d minutos até o próximo intervalo"
+
+#: typing-break/drwright.c:542
+msgid "Take a break now (next in less than one minute)"
+msgstr "Faça um intervalo agora (próximo em menos de um minuto)"
+
+#: typing-break/drwright.c:544
+msgid "Less than one minute until the next break"
+msgstr "Menos de um minuto até o próximo intervalo"
+
+#: typing-break/drwright.c:634
+#, c-format
+msgid ""
+"Unable to bring up the typing break properties dialog with the following "
+"error: %s"
+msgstr ""
+"Erro ao abrir a caixa de diálogo de propriedades do intervalo de descanso: "
+"%s"
+
+#: typing-break/drwright.c:651
+msgid "Written by Richard Hult <richard@imendio.com>"
+msgstr "Escrito por Richard Hult <richard@imendio.com>"
+
+#: typing-break/drwright.c:652
+msgid "Eye candy added by Anders Carlsson"
+msgstr "Efeitos visuais adicionados por Anders Carlsson"
+
+#: typing-break/drwright.c:661
+msgid "A computer break reminder."
+msgstr "Um lembrete para intervalos de descanso."
+
+#: typing-break/drwright.c:663 font-viewer/font-view.c:785
+msgid "translator-credits"
+msgstr ""
+"Equipe de tradução no Transifex:\n"
+"Fabrizzio Alphonsus Soares https://www.transifex.com/accounts/profile/fabrizzio\n"
+"Alberto Federman Neto https://www.transifex.com/accounts/profile/albfneto\n"
+"Appes https://www.transifex.com/accounts/profile/apps\n"
+"arm332 https://www.transifex.com/accounts/profile/arm332\n"
+"augusteiner https://www.transifex.com/accounts/profile/augusteiner\n"
+"dreto https://www.transifex.com/accounts/profile/dreto\n"
+"Enrico Nicoletto https://www.transifex.com/accounts/profile/EnricoNicoletto\n"
+"everton_seib https://www.transifex.com/accounts/profile/everton_seib\n"
+"Felipe Rozelio https://www.transifex.com/accounts/profile/feliperozelio\n"
+"João Paulo da Silva Júnior https://www.transifex.com/accounts/profile/jpsilvaj\n"
+"Juliana Paula Felix https://www.transifex.com/accounts/profile/jufelix\n"
+"Lucas Cenir Friederich https://www.transifex.com/user/profile/lucasalvarokedrines\n"
+"Marcelo Ghelman https://www.transifex.com/accounts/profile/marcelo.ghelman\n"
+"Marcio Andre Padula https://www.transifex.com/accounts/profile/Padula\n"
+"Marcus Vinícius Marques https://www.transifex.com/accounts/profile/Pygmalion\n"
+"Matheus Macabu https://www.transifex.com/accounts/profile/mkbu95\n"
+"Matheus Martins https://www.transifex.com/accounts/profile/Matheus_Martins\n"
+"Michele dos Santos da Silva https://www.transifex.com/accounts/profile/mchelem\n"
+"Thiago Cangussu https://www.transifex.com/accounts/profile/cangussu.thg\n"
+"vitorgatti https://www.transifex.com/accounts/profile/vitorgatti"
+
+#: typing-break/main.c:62
+msgid "Enable debugging code"
+msgstr "Habilitar depuração de código"
+
+#: typing-break/main.c:64
+msgid "Don't check whether the notification area exists"
+msgstr "Não checar a existência da área de notificação"
+
+#: typing-break/main.c:92
+msgid "Typing Monitor"
+msgstr "Monitor de digitação"
+
+#: typing-break/main.c:109
+msgid ""
+"The typing monitor uses the notification area to display information. You "
+"don't seem to have a notification area on your panel. You can add it by "
+"right-clicking on your panel and choosing 'Add to panel', selecting "
+"'Notification area' and clicking 'Add'."
+msgstr ""
+"O monitor de digitação usa a área de notificação para mostrar informações. "
+"Não parece haver uma área de notificação no seu painel. Você pode adicioná-"
+"la clicando no painel com o botão direito e escolhendo \"Adicionar ao "
+"painel\", selecionando \"Área de notificação\" e clicando em \"Adicionar\"."
+
+#: font-viewer/font-view.c:205
+msgid "Style"
+msgstr "Estilo"
+
+#: font-viewer/font-view.c:215
+msgid "Type"
+msgstr "Tipo"
+
+#: font-viewer/font-view.c:261 font-viewer/font-view.c:276
+msgid "Version"
+msgstr "Versão"
+
+#: font-viewer/font-view.c:266 font-viewer/font-view.c:278
+msgid "Copyright"
+msgstr "Copyright"
+
+#: font-viewer/font-view.c:271
+msgid "Description"
+msgstr "Descrição"
+
+#: font-viewer/font-view.c:289
+msgid "Install Failed"
+msgstr "Instalação falhou"
+
+#: font-viewer/font-view.c:295
+msgid "Installed"
+msgstr "Instalado"
+
+#: font-viewer/font-view.c:431
+msgid "This font could not be displayed."
+msgstr "Não foi possível exibir essa fonte"
+
+#: font-viewer/font-view.c:494 font-viewer/font-view.c:561
+msgid "Info"
+msgstr "Informação"
+
+#: font-viewer/font-view.c:574
+msgid "Back"
+msgstr "Voltar"
+
+#: font-viewer/font-view.c:678
+msgid "All Fonts"
+msgstr "Todas as fontes"
+
+#: font-viewer/font-view.c:782 font-viewer/font-view.c:834
+msgid "Font Viewer"
+msgstr "Visualizador de fontes"
+
+#: font-viewer/font-view.c:783 font-viewer/mate-font-viewer.desktop.in:4
+msgid "View fonts on your system"
+msgstr "Ver as fontes no seu sistema"
+
+#: font-viewer/mate-font-viewer.desktop.in:3
+msgid "MATE Font Viewer"
+msgstr "Visualizador de Fontes do MATE"
+
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: font-viewer/mate-font-viewer.desktop.in:14
+msgid "mate-control-center;MATE;font;viewer;preview;desktop;preferences;"
+msgstr ""
+
+#: font-viewer/font-thumbnailer.c:194
+msgid "Text to thumbnail (default: Aa)"
+msgstr "Texto para miniaturas (padrão: Aa)"
+
+#: font-viewer/font-thumbnailer.c:194
+msgid "TEXT"
+msgstr "TEXTO"
+
+#: font-viewer/font-thumbnailer.c:196
+msgid "Thumbnail size (default: 128)"
+msgstr "Texto para miniaturas (padrão: 128)"
+
+#: font-viewer/font-thumbnailer.c:196
+msgid "SIZE"
+msgstr "TAMANHO"
+
+#: font-viewer/font-thumbnailer.c:198
+msgid "FONT-FILE OUTPUT-FILE"
+msgstr "ARQUIVO-FONTE ARQUIVO-SAIDA"
+
+#: libslab/app-shell.c:772
+#, c-format
+msgid "Your filter \"%s\" does not match any items."
+msgstr "O seu filtro \"%s\" não corresponde a nenhum item."
+
+#: libslab/app-shell.c:774
+msgid "No matches found."
+msgstr "Nenhum resultado encontrado."
+
+#: libslab/app-shell.c:883
+msgid "New Applications"
+msgstr "Novos Aplicativos"
+
+#: libslab/app-shell.c:945
+msgid "Other"
+msgstr "Outros"
+
+#: libslab/application-tile.c:338
+#, c-format
+msgid "Start %s"
+msgstr "Iniciar %s"
+
+#: libslab/application-tile.c:359
+msgid "Help"
+msgstr "Ajuda"
+
+#: libslab/application-tile.c:638
+msgid "Remove from Favorites"
+msgstr "Remover dos favoritos"
+
+#: libslab/application-tile.c:640
+msgid "Add to Favorites"
+msgstr "Adicionar aos favoritos"
+
+#: libslab/application-tile.c:725
+msgid "Remove from Startup Programs"
+msgstr "Remover dos programas iniciais"
+
+#: libslab/application-tile.c:727
+msgid "Add to Startup Programs"
+msgstr "Adicionar aos programas iniciais"
+
+#: libslab/bookmark-agent.c:1102
+msgid "New Spreadsheet"
+msgstr "Nova planilha"
+
+#: libslab/bookmark-agent.c:1106
+msgid "New Document"
+msgstr "Novo documento"
+
+#: libslab/bookmark-agent.c:1160
+msgctxt "Home folder"
+msgid "Home"
+msgstr "Pasta Pessoal"
+
+#: libslab/bookmark-agent.c:1167
+msgid "Documents"
+msgstr "Documentos"
+
+#: libslab/bookmark-agent.c:1178
+msgid "File System"
+msgstr "Sistema de arquivos"
+
+#: libslab/bookmark-agent.c:1181
+msgid "Network Servers"
+msgstr "Servidores de rede"

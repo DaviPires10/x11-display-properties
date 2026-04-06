@@ -1,0 +1,8 @@
+# Add files with translateable strings here.
+# Please keep this file sorted alphabetically.
+capplet-util.c
+display-capplet.ui
+mate-display-properties.desktop.in
+mate-display-properties-install-systemwide.c
+org.mate.randr.policy.in
+xrandr-capplet.c
