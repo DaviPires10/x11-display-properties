@@ -75,15 +75,6 @@ struct App
     gboolean	    ignore_gui_changes;
     GSettings	   *settings;
     GSettings	   *scale_settings;
-
-    /* These are used while we are waiting for the ApplyConfiguration method to be executed over D-bus */
-    GDBusConnection *connection;
-    GDBusProxy *proxy;
-
-    enum {
-	APPLYING_VERSION_1,
-	APPLYING_VERSION_2
-    } apply_configuration_state;
 };
 
 /* Response codes for custom buttons in the main dialog */
@@ -97,7 +88,6 @@ static void on_rate_changed (GtkComboBox *box, gpointer data);
 static gboolean output_overlaps (MateRROutputInfo *output, MateRRConfig *config);
 static void select_current_output_from_dialog_position (App *app);
 static void monitor_on_off_toggled_cb (GtkToggleButton *toggle, gpointer data);
-static void apply_configuration_returned_cb (GObject *source_object, GAsyncResult *res, gpointer data);
 
 static void
 error_message (App *app, const char *primary_text, const char *secondary_text)
@@ -2014,135 +2004,6 @@ check_required_virtual_size (App *app)
     }
 }
 
-static void
-begin_version2_apply_configuration (App *app, GdkWindow *parent_window, guint32 timestamp)
-{
-    XID parent_window_xid;
-    GError *error = NULL;
-
-    parent_window_xid = GDK_WINDOW_XID (parent_window);
-
-    app->proxy = g_dbus_proxy_new_sync (app->connection,
-                                        G_DBUS_PROXY_FLAGS_NONE,
-                                        NULL,
-                                        "org.mate.SettingsDaemon",
-                                        "/org/mate/SettingsDaemon/XRANDR",
-                                        "org.mate.SettingsDaemon.XRANDR_2",
-                                        NULL,
-                                        &error);
-    if (app->proxy == NULL) {
-        g_warning ("Failed to get dbus connection: %s", error->message);
-        g_error_free (error);
-    } else {
-        app->apply_configuration_state = APPLYING_VERSION_2;
-        g_dbus_proxy_call (app->proxy,
-                           "ApplyConfiguration",
-                           g_variant_new ("(xx)", parent_window_xid, timestamp),
-                           G_DBUS_CALL_FLAGS_NONE,
-                           -1,
-                           NULL,
-                           (GAsyncReadyCallback) apply_configuration_returned_cb,
-                           app);
-    }
-}
-
-static void
-begin_version1_apply_configuration (App *app)
-{
-    GError *error = NULL;
-
-    app->proxy = g_dbus_proxy_new_sync (app->connection,
-                                        G_DBUS_PROXY_FLAGS_NONE,
-                                        NULL,
-                                        "org.mate.SettingsDaemon",
-                                        "/org/mate/SettingsDaemon/XRANDR",
-                                        "org.mate.SettingsDaemon.XRANDR",
-                                        NULL,
-                                        &error);
-    if (app->proxy == NULL) {
-        g_warning ("Failed to get dbus connection: %s", error->message);
-        g_error_free (error);
-    } else {
-        app->apply_configuration_state = APPLYING_VERSION_1;
-        g_dbus_proxy_call (app->proxy,
-                           "ApplyConfiguration",
-                           g_variant_new ("()"),
-                           G_DBUS_CALL_FLAGS_NONE,
-                           -1,
-                           NULL,
-                           (GAsyncReadyCallback) apply_configuration_returned_cb,
-                           app);
-    }
-}
-
-static void
-ensure_current_configuration_is_saved (void)
-{
-        MateRRScreen *rr_screen;
-        MateRRConfig *rr_config;
-
-        /* Normally, mate_rr_config_save() creates a backup file based on the
-         * old monitors.xml.  However, if *that* file didn't exist, there is
-         * nothing from which to create a backup.  So, here we'll save the
-         * current/unchanged configuration and then let our caller call
-         * mate_rr_config_save() again with the new/changed configuration, so
-         * that there *will* be a backup file in the end.
-         */
-
-        rr_screen = mate_rr_screen_new (gdk_screen_get_default (), NULL); /* NULL-GError */
-        if (!rr_screen)
-                return;
-
-        rr_config = mate_rr_config_new_current (rr_screen, NULL);
-        mate_rr_config_save (rr_config, NULL); /* NULL-GError */
-
-        g_object_unref (rr_config);
-        g_object_unref (rr_screen);
-}
-
-/* Callback for g_dbus_proxy_call() */
-static void
-apply_configuration_returned_cb (GObject *source_object,
-                                 GAsyncResult *res,
-                                 gpointer data)
-{
-    GVariant *variant;
-    GError *error;
-    App *app = data;
-
-    error = NULL;
-
-    if (app->proxy == NULL)
-        return;
-
-    variant = g_dbus_proxy_call_finish (app->proxy, res, &error);
-    if (variant == NULL) {
-        if (app->apply_configuration_state == APPLYING_VERSION_2
-                && g_error_matches (error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD)) {
-            g_error_free (error);
-
-            g_object_unref (app->proxy);
-            app->proxy = NULL;
-
-            begin_version1_apply_configuration (app);
-            return;
-        } else {
-            /* We don't pop up an error message; mate-settings-daemon already does that
-             * in case the selected RANDR configuration could not be applied.
-             */
-            g_error_free (error);
-        }
-    }
-
-    g_object_unref (app->proxy);
-    app->proxy = NULL;
-
-    g_object_unref (app->connection);
-    app->connection = NULL;
-
-    gtk_widget_set_sensitive (app->dialog, TRUE);
-}
-
 static gboolean
 sanitize_and_save_configuration (App *app)
 {
@@ -2153,8 +2014,6 @@ sanitize_and_save_configuration (App *app)
     check_required_virtual_size (app);
 
     foo_scroll_area_invalidate (FOO_SCROLL_AREA (app->area));
-
-    ensure_current_configuration_is_saved ();
 
     error = NULL;
     if (!mate_rr_config_save (app->current_configuration, &error))
@@ -2175,19 +2034,16 @@ apply (App *app)
     if (!sanitize_and_save_configuration (app))
 	return;
 
-    g_assert (app->connection == NULL);
-    g_assert (app->proxy == NULL);
-
-    app->connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
-    if (app->connection == NULL) {
-        error_message (app, _("Could not get session bus while applying display configuration"), error->message);
+    /* Apply the configuration directly to the X server */
+    if (!mate_rr_config_apply_with_time (app->current_configuration,
+                                         app->screen,
+                                         app->apply_button_clicked_timestamp,
+                                         &error))
+    {
+        error_message (app, _("Could not apply the monitor configuration"), error->message);
         g_error_free (error);
         return;
     }
-
-    gtk_widget_set_sensitive (app->dialog, FALSE);
-
-    begin_version2_apply_configuration (app, gtk_widget_get_window (app->dialog), app->apply_button_clicked_timestamp);
 }
 
 static void
