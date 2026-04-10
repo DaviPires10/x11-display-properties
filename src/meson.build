@@ -18,12 +18,3 @@ executable(
   install: true,
   install_dir: bindir
 )
-
-executable(
-  'mate-display-properties-install-systemwide',
-  sources: 'mate-display-properties-install-systemwide.c',
-  dependencies: common_deps,
-  c_args: cflags,
-  install: true,
-  install_dir: sbindir
-)

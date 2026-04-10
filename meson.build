@@ -12,7 +12,6 @@ localedir = join_paths(prefix, get_option('localedir'))
 pkgdatadir = join_paths(datadir, meson.project_name())
 desktopdir = join_paths(datadir, 'applications')
 icondir = join_paths(datadir, 'icons')
-policydir = join_paths(datadir, 'polkit-1', 'actions')
 
 cc = meson.get_compiler('c')
 
@@ -83,8 +82,6 @@ summary = [
   '  sbindir:        @0@'.format(sbindir),
   '  datadir:        @0@'.format(datadir),
   '  desktopdir:     @0@'.format(desktopdir),
-  '  policydir:      @0@'.format(policydir),
-  '  icondir:        @0@'.format(icondir),
   '  dependencies:   gtk+-3.0, gio-2.0, glib-2.0, mate-desktop-2.0, x11, xrandr'
 ]
 message('\n'.join(summary))

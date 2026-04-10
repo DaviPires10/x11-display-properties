@@ -18,13 +18,3 @@ i18n.merge_file(
   install: true,
   install_dir: desktopdir
 )
-
-policy = 'org.mate.randr.policy'
-
-i18n.merge_file(
-  input: policy + '.in',
-  output: policy,
-  po_dir: po_dir,
-  install: true,
-  install_dir: policydir,
-)

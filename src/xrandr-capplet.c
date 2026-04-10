@@ -38,9 +38,6 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 
-#define MATE_INTERFACE_SCHEMA                 "org.mate.interface"
-#define WINDOW_SCALE_KEY                      "window-scaling-factor"
-
 typedef struct App App;
 typedef struct GrabInfo GrabInfo;
 
@@ -60,11 +57,7 @@ struct App
     GtkWidget	   *resolution_combo;
     GtkWidget	   *refresh_combo;
     GtkWidget	   *rotation_combo;
-    GtkWidget	   *panel_checkbox;
-    GtkWidget	   *scale_vbox;
-    GtkWidget	   *scale_bbox;
     GtkWidget	   *clone_checkbox;
-    GtkWidget	   *show_icon_checkbox;
     GtkWidget      *primary_button;
 
     /* We store the event timestamp when the Apply button is clicked */
@@ -73,13 +66,6 @@ struct App
 
     GtkWidget      *area;
     gboolean	    ignore_gui_changes;
-    GSettings	   *settings;
-    GSettings	   *scale_settings;
-};
-
-/* Response codes for custom buttons in the main dialog */
-enum {
-    RESPONSE_MAKE_DEFAULT = 1
 };
 
 static void rebuild_gui (App *app);
@@ -522,58 +508,6 @@ mirror_screens_is_supported (App *app)
 }
 
 static void
-on_scale_btn_active_changed_cb (GtkWidget *widget,
-                                App       *app)
-{
-    gint scale;
-
-    if (!gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (widget)))
-        return;
-
-    scale = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (widget), "scale"));
-    g_settings_set_int (app->scale_settings, WINDOW_SCALE_KEY, scale);
-}
-
-static void
-rebuild_scale_window (App *app)
-{
-    GtkRadioButton *group = NULL;
-    gint32          scale;
-    int             i;
-    const char     *button_label[] = {_("auto detect"), _("100%"), _("200%"), NULL};
-
-    if (app->scale_bbox != NULL)
-        return;
-
-    app->scale_bbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
-    gtk_container_set_border_width (GTK_CONTAINER (app->scale_bbox), 6);
-    gtk_container_add (GTK_CONTAINER (app->scale_vbox), app->scale_bbox);
-
-    scale = g_settings_get_int (app->scale_settings, WINDOW_SCALE_KEY);
-
-    for (i = 0; button_label[i] != NULL; i++)
-    {
-        GtkWidget      *scale_btn;
-        scale_btn = gtk_radio_button_new_with_label_from_widget (group, button_label[i]);
-        if (!group)
-            group = GTK_RADIO_BUTTON (scale_btn);
-        if (i == scale)
-            gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (scale_btn), TRUE);
-
-        g_object_set_data (G_OBJECT (scale_btn),
-                          "scale",
-                           GINT_TO_POINTER (i));
-
-        g_signal_connect (scale_btn,
-                         "toggled",
-                          G_CALLBACK (on_scale_btn_active_changed_cb),
-                          app);
-        gtk_container_add (GTK_CONTAINER (app->scale_bbox), scale_btn);
-    }
-    gtk_widget_show_all (app->scale_bbox);
-}
-
-static void
 rebuild_mirror_screens (App *app)
 {
     gboolean mirror_is_active;
@@ -787,7 +721,6 @@ rebuild_gui (App *app)
 #endif
 
     rebuild_mirror_screens (app);
-    rebuild_scale_window (app);
     rebuild_current_monitor_label (app);
     rebuild_on_off_radios (app);
     rebuild_resolution_combo (app);
@@ -797,8 +730,6 @@ rebuild_gui (App *app)
 #if 0
     g_debug ("sensitive: %d, on: %d", sensitive, mate_rr_output_info_is_active (app->current_output));
 #endif
-    gtk_widget_set_sensitive (app->panel_checkbox, sensitive);
-
     gtk_widget_set_sensitive (app->primary_button, app->current_output && !mate_rr_output_info_get_primary(app->current_output));
 
     app->ignore_gui_changes = FALSE;
@@ -1881,6 +1812,7 @@ paint_output (App     *app,
     cairo_restore (cr);
 
     g_object_unref (layout);
+    g_list_free (connected_outputs);
 }
 
 static void
@@ -1915,6 +1847,8 @@ on_area_paint (FooScrollArea *area,
         if (mate_rr_config_get_clone (app->current_configuration))
             break;
     }
+
+    g_list_free (connected_outputs);
 }
 
 static void
@@ -2079,20 +2013,6 @@ set_primary (GtkWidget *widget, gpointer data)
     gtk_widget_set_sensitive (app->primary_button, !mate_rr_output_info_get_primary(app->current_output));
 }
 
-#define MSD_XRANDR_SCHEMA                 "org.mate.SettingsDaemon.plugins.xrandr"
-#define SHOW_ICON_KEY                     "show-notification-icon"
-#define DEFAULT_CONFIGURATION_FILE_KEY    "default-configuration-file"
-
-static void
-on_show_icon_toggled (GtkWidget *widget, gpointer data)
-{
-    GtkToggleButton *tb = GTK_TOGGLE_BUTTON (widget);
-    App *app = data;
-
-    g_settings_set_boolean (app->settings, SHOW_ICON_KEY,
-			   gtk_toggle_button_get_active (tb));
-}
-
 static MateRROutputInfo *
 get_nearest_output (MateRRConfig *configuration, int x, int y)
 {
@@ -2228,78 +2148,6 @@ apply_button_clicked_cb (GtkButton *button, gpointer data)
     app->apply_button_clicked_timestamp = gtk_get_current_event_time ();
 }
 
-static void
-success_dialog_for_make_default (App *app)
-{
-    GtkWidget *dialog;
-
-    dialog = gtk_message_dialog_new (GTK_WINDOW (app->dialog),
-				     GTK_DIALOG_MODAL,
-				     GTK_MESSAGE_INFO,
-				     GTK_BUTTONS_OK,
-				     _("The monitor configuration has been saved"));
-    gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-					      _("This configuration will be used the next time someone logs in."));
-
-    gtk_dialog_run (GTK_DIALOG (dialog));
-    gtk_widget_destroy (dialog);
-}
-
-static void
-error_dialog_for_make_default (App *app, const char *error_text)
-{
-    error_message (app, _("Could not set the default configuration for monitors"), error_text);
-}
-
-static void
-make_default (App *app)
-{
-    char *command_line;
-    char *source_filename;
-    char *dest_filename;
-    char *dest_basename;
-    char *std_error;
-    gint exit_status;
-    GError *error;
-
-    if (!sanitize_and_save_configuration (app))
-	return;
-
-    dest_filename = g_settings_get_string (app->settings, DEFAULT_CONFIGURATION_FILE_KEY);
-    if (!dest_filename)
-	return; /* FIXME: present an error? */
-
-    dest_basename = g_path_get_basename (dest_filename);
-
-    source_filename = mate_rr_config_get_intended_filename ();
-
-    command_line = g_strdup_printf ("pkexec %s/mate-display-properties-install-systemwide %s %s",
-				    SBINDIR,
-				    source_filename,
-				    dest_basename);
-
-    error = NULL;
-    if (!g_spawn_command_line_sync (command_line, NULL, &std_error, &exit_status, &error))
-    {
-	error_dialog_for_make_default (app, error->message);
-	g_error_free (error);
-    }
-    else if (!WIFEXITED (exit_status) || WEXITSTATUS (exit_status) != 0)
-    {
-	error_dialog_for_make_default (app, std_error);
-    }
-    else
-    {
-	success_dialog_for_make_default (app);
-    }
-
-    g_free (std_error);
-    g_free (dest_filename);
-    g_free (dest_basename);
-    g_free (source_filename);
-    g_free (command_line);
-}
-
 static GtkWidget*
 _gtk_builder_get_widget (GtkBuilder *builder, const gchar *name)
 {
@@ -2324,9 +2172,6 @@ run_application (App *app)
 	g_object_unref (builder);
 	return;
     }
-
-    app->settings = g_settings_new (MSD_XRANDR_SCHEMA);
-    app->scale_settings = g_settings_new (MATE_INTERFACE_SCHEMA);
 
     app->dialog = _gtk_builder_get_widget (builder, "dialog");
     g_signal_connect_after (app->dialog, "map-event",
@@ -2363,8 +2208,6 @@ run_application (App *app)
     g_signal_connect (app->rotation_combo, "changed",
 		      G_CALLBACK (on_rotation_changed), app);
 
-    app->scale_vbox = _gtk_builder_get_widget (builder, "scale_vbox");
-
     app->clone_checkbox = _gtk_builder_get_widget (builder, "clone_checkbox");
     g_signal_connect (app->clone_checkbox, "toggled",
 		      G_CALLBACK (on_clone_changed), app);
@@ -2376,21 +2219,9 @@ run_application (App *app)
 
     g_signal_connect (app->primary_button, "clicked", G_CALLBACK (set_primary), app);
 
-    app->show_icon_checkbox = _gtk_builder_get_widget (builder,
-						      "show_notification_icon");
-
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (app->show_icon_checkbox),
-				  g_settings_get_boolean (app->settings, SHOW_ICON_KEY));
-
-    g_signal_connect (app->show_icon_checkbox, "toggled", G_CALLBACK (on_show_icon_toggled), app);
-
-    app->panel_checkbox = _gtk_builder_get_widget (builder, "panel_checkbox");
-
     make_text_combo (app->resolution_combo, 4);
     make_text_combo (app->refresh_combo, 3);
     make_text_combo (app->rotation_combo, -1);
-
-    g_assert (app->panel_checkbox);
 
     /* Scroll Area */
     app->area = (GtkWidget *)foo_scroll_area_new ();
@@ -2448,17 +2279,10 @@ restart:
 	apply (app);
 	goto restart;
 	break;
-
-    case RESPONSE_MAKE_DEFAULT:
-	make_default (app);
-	goto restart;
-	break;
     }
 
     gtk_widget_destroy (app->dialog);
     g_object_unref (app->screen);
-    g_object_unref (app->settings);
-    g_object_unref (app->scale_settings);
 }
 
 int
