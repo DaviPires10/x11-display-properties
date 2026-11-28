@@ -544,15 +544,26 @@ xrr_config_new_current (XrrScreen *screen, GError **error)
             info->active = (crtc_info->mode != None);
             info->x = crtc_info->x;
             info->y = crtc_info->y;
-            info->width = crtc_info->width;
-            info->height = crtc_info->height;
             info->rotation = crtc_info->rotation;
 
             if (crtc_info->mode != None)
             {
                 XrrMode *mode = mode_by_id (screen, crtc_info->mode);
+
+                /* Store the mode dimensions, not the CRTC dimensions: the
+                 * latter are already rotated and rotation is carried
+                 * separately, like libmate-desktop did. */
                 if (mode)
+                {
+                    info->width = mode->width;
+                    info->height = mode->height;
                     info->refresh_rate = mode->freq;
+                }
+                else
+                {
+                    info->width = crtc_info->width;
+                    info->height = crtc_info->height;
+                }
             }
         }
 
@@ -831,23 +842,16 @@ disable_crtcs_that_do_not_fit (XrrScreen *screen,
     for (i = 0; i < screen->res->ncrtc; i++)
     {
         XRRCrtcInfo *info;
-        int w, h;
 
         info = XRRGetCrtcInfo (screen->dpy, screen->res,
                                screen->res->crtcs[i]);
         if (!info)
             continue;
 
-        w = info->width;
-        h = info->height;
-        if (info->rotation & (RR_Rotate_90 | RR_Rotate_270))
-        {
-            w = info->height;
-            h = info->width;
-        }
-
+        /* The CRTC width and height already include the rotation. */
         if (info->mode != None &&
-            (info->x + w > width || info->y + h > height))
+            (info->x + info->width > width ||
+             info->y + info->height > height))
         {
             XRRSetCrtcConfig (screen->dpy, screen->res, screen->res->crtcs[i],
                               timestamp, 0, 0, None, RR_Rotate_0, NULL, 0);
