@@ -1044,6 +1044,14 @@ xrr_config_apply_with_time (XrrConfig *config,
     {
         int mm_width = DisplayWidthMM (screen->dpy, screen->screen_num);
         int mm_height = DisplayHeightMM (screen->dpy, screen->screen_num);
+        int i;
+
+        /* The server rejects shrinking the framebuffer below what the
+         * currently active CRTCs occupy, so turn them off first. */
+        for (i = 0; i < screen->res->ncrtc; i++)
+            disable_crtc (screen, screen->res->crtcs[i], timestamp);
+
+        XSync (screen->dpy, False);
 
         if (old_width > 0)
             mm_width = (int) ((double) mm_width * width / old_width + 0.5);
@@ -1052,6 +1060,8 @@ xrr_config_apply_with_time (XrrConfig *config,
 
         XRRSetScreenSize (screen->dpy, screen->root, width, height,
                           mm_width, mm_height);
+
+        XSync (screen->dpy, False);
     }
 
     if (!(config->clone ? apply_clone (config, screen, timestamp, error)
