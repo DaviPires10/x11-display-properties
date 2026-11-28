@@ -11,6 +11,7 @@
 
 #include <string.h>
 
+#include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 #include <X11/Xlib.h>
 #include <X11/extensions/Xrandr.h>
@@ -79,6 +80,7 @@ struct _XrrConfig
 struct _XrrLabeler
 {
     XrrConfig *config;
+    GList     *windows;
 };
 
 GQuark
@@ -1243,15 +1245,88 @@ static const GdkRGBA label_colors[] = {
     { 0.65, 0.65, 0.65, 1.0 },
 };
 
+static void
+set_widget_color (GtkWidget *widget, GdkRGBA *color)
+{
+    GtkCssProvider *provider;
+    char *css;
+
+    provider = gtk_css_provider_new ();
+    css = g_strdup_printf ("* { background-color: %s; color: black; }",
+                           gdk_rgba_to_string (color));
+    gtk_css_provider_load_from_data (provider, css, -1, NULL);
+    g_free (css);
+
+    gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
+                                    GTK_STYLE_PROVIDER (provider),
+                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_object_unref (provider);
+}
+
+static GtkWidget *
+create_label_window (XrrLabeler    *labeler,
+                     XrrOutputInfo *info,
+                     GdkRGBA       *color)
+{
+    GtkWidget *window;
+    GtkWidget *box;
+    GtkWidget *label;
+    char *markup;
+
+    window = gtk_window_new (GTK_WINDOW_POPUP);
+    gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
+    gtk_window_set_accept_focus (GTK_WINDOW (window), FALSE);
+    gtk_window_set_focus_on_map (GTK_WINDOW (window), FALSE);
+    gtk_window_set_skip_taskbar_hint (GTK_WINDOW (window), TRUE);
+    gtk_window_set_skip_pager_hint (GTK_WINDOW (window), TRUE);
+    gtk_window_set_keep_above (GTK_WINDOW (window), TRUE);
+    gtk_window_set_type_hint (GTK_WINDOW (window),
+                              GDK_WINDOW_TYPE_HINT_NOTIFICATION);
+
+    box = gtk_event_box_new ();
+    gtk_container_set_border_width (GTK_CONTAINER (box), 4);
+    gtk_widget_set_can_focus (box, FALSE);
+
+    label = gtk_label_new (NULL);
+    markup = g_markup_printf_escaped ("<b>%s</b>",
+                                      xrr_output_info_get_display_name (info));
+    gtk_label_set_markup (GTK_LABEL (label), markup);
+    g_free (markup);
+
+    gtk_container_add (GTK_CONTAINER (box), label);
+    gtk_container_add (GTK_CONTAINER (window), box);
+
+    set_widget_color (box, color);
+
+    gtk_widget_show_all (window);
+    gtk_window_move (GTK_WINDOW (window), info->x + 10, info->y + 10);
+
+    return window;
+}
+
 XrrLabeler *
 xrr_labeler_new (XrrConfig *config)
 {
     XrrLabeler *labeler;
+    int i;
 
     g_return_val_if_fail (config != NULL, NULL);
 
     labeler = g_new0 (XrrLabeler, 1);
     labeler->config = config;
+
+    for (i = 0; i < config->n_outputs; i++)
+    {
+        XrrOutputInfo *info = config->outputs[i];
+        GdkRGBA color;
+
+        if (!xrr_output_info_is_connected (info))
+            continue;
+
+        xrr_labeler_get_rgba_for_output (labeler, info, &color);
+        labeler->windows = g_list_prepend (labeler->windows,
+                                           create_label_window (labeler, info, &color));
+    }
 
     return labeler;
 }
@@ -1259,13 +1334,25 @@ xrr_labeler_new (XrrConfig *config)
 void
 xrr_labeler_free (XrrLabeler *labeler)
 {
+    if (!labeler)
+        return;
+
+    xrr_labeler_hide (labeler);
     g_free (labeler);
 }
 
 void
 xrr_labeler_hide (XrrLabeler *labeler)
 {
-    (void) labeler;
+    GList *l;
+
+    g_return_if_fail (labeler != NULL);
+
+    for (l = labeler->windows; l != NULL; l = l->next)
+        gtk_widget_destroy (GTK_WIDGET (l->data));
+
+    g_list_free (labeler->windows);
+    labeler->windows = NULL;
 }
 
 void
