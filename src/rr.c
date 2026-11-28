@@ -12,6 +12,7 @@
 #include <string.h>
 
 #include <gtk/gtk.h>
+#include <glib/gi18n.h>
 #include <gdk/gdkx.h>
 #include <X11/Xlib.h>
 #include <X11/extensions/Xrandr.h>
@@ -80,7 +81,9 @@ struct _XrrConfig
 struct _XrrLabeler
 {
     XrrConfig *config;
-    GList     *windows;
+    int        num_outputs;
+    GdkRGBA   *palette;
+    GtkWidget **windows;
 };
 
 GQuark
@@ -274,7 +277,12 @@ screen_rebuild (XrrScreen *screen, GError **error)
         return FALSE;
     }
 
-    screen->res = XRRGetScreenResources (screen->dpy, screen->root);
+    /* The non-current variant performs a full probe of every output and can
+     * take hundreds of milliseconds; the cached variant is good enough and
+     * keeps screen changes responsive. */
+    screen->res = XRRGetScreenResourcesCurrent (screen->dpy, screen->root);
+    if (!screen->res)
+        screen->res = XRRGetScreenResources (screen->dpy, screen->root);
     if (!screen->res)
     {
         set_error (error, XRR_ERROR_RANDR_ERROR,
@@ -809,6 +817,46 @@ disable_crtc (XrrScreen *screen, RRCrtc crtc, guint32 timestamp)
     XRRFreeCrtcInfo (info);
 }
 
+/* The server refuses to shrink the framebuffer below the area currently
+ * occupied by active CRTCs.  Only turn off the CRTCs that actually do not
+ * fit the new size, so unrelated outputs are not needlessly blanked. */
+static void
+disable_crtcs_that_do_not_fit (XrrScreen *screen,
+                               int        width,
+                               int        height,
+                               guint32    timestamp)
+{
+    int i;
+
+    for (i = 0; i < screen->res->ncrtc; i++)
+    {
+        XRRCrtcInfo *info;
+        int w, h;
+
+        info = XRRGetCrtcInfo (screen->dpy, screen->res,
+                               screen->res->crtcs[i]);
+        if (!info)
+            continue;
+
+        w = info->width;
+        h = info->height;
+        if (info->rotation & (RR_Rotate_90 | RR_Rotate_270))
+        {
+            w = info->height;
+            h = info->width;
+        }
+
+        if (info->mode != None &&
+            (info->x + w > width || info->y + h > height))
+        {
+            XRRSetCrtcConfig (screen->dpy, screen->res, screen->res->crtcs[i],
+                              timestamp, 0, 0, None, RR_Rotate_0, NULL, 0);
+        }
+
+        XRRFreeCrtcInfo (info);
+    }
+}
+
 static void
 set_primary_output (XrrConfig *config, XrrScreen *screen)
 {
@@ -1055,14 +1103,12 @@ xrr_config_apply_with_time (XrrConfig *config,
     {
         int mm_width = DisplayWidthMM (screen->dpy, screen->screen_num);
         int mm_height = DisplayHeightMM (screen->dpy, screen->screen_num);
-        int i;
 
-        /* The server rejects shrinking the framebuffer below what the
-         * currently active CRTCs occupy, so turn them off first. */
-        for (i = 0; i < screen->res->ncrtc; i++)
-            disable_crtc (screen, screen->res->crtcs[i], timestamp);
-
-        XSync (screen->dpy, False);
+        if (width < old_width || height < old_height)
+        {
+            disable_crtcs_that_do_not_fit (screen, width, height, timestamp);
+            XSync (screen->dpy, False);
+        }
 
         if (old_width > 0)
             mm_width = (int) ((double) mm_width * width / old_width + 0.5);
@@ -1234,33 +1280,55 @@ xrr_output_info_set_grab_info (XrrOutputInfo *info, gpointer grab_info)
     info->grab_info = grab_info;
 }
 
-static const GdkRGBA label_colors[] = {
-    { 0.56, 0.56, 0.82, 1.0 },
-    { 0.90, 0.62, 0.40, 1.0 },
-    { 0.50, 0.80, 0.50, 1.0 },
-    { 0.90, 0.78, 0.40, 1.0 },
-    { 0.72, 0.52, 0.82, 1.0 },
-    { 0.40, 0.75, 0.85, 1.0 },
-    { 0.85, 0.55, 0.60, 1.0 },
-    { 0.65, 0.65, 0.65, 1.0 },
-};
+#define LABEL_WINDOW_EDGE_THICKNESS 2
+#define LABEL_WINDOW_PADDING 12
+
+static gboolean
+label_window_draw_cb (GtkWidget *widget, cairo_t *cr, gpointer data)
+{
+    GdkRGBA *color;
+    GtkAllocation allocation;
+
+    color = g_object_get_data (G_OBJECT (widget), "color");
+    gtk_widget_get_allocation (widget, &allocation);
+
+    cairo_set_source_rgb (cr, 0, 0, 0);
+    cairo_rectangle (cr,
+                     LABEL_WINDOW_EDGE_THICKNESS / 2.0,
+                     LABEL_WINDOW_EDGE_THICKNESS / 2.0,
+                     allocation.width - LABEL_WINDOW_EDGE_THICKNESS,
+                     allocation.height - LABEL_WINDOW_EDGE_THICKNESS);
+    cairo_set_line_width (cr, LABEL_WINDOW_EDGE_THICKNESS);
+    cairo_stroke (cr);
+
+    gdk_cairo_set_source_rgba (cr, color);
+    cairo_rectangle (cr,
+                     LABEL_WINDOW_EDGE_THICKNESS,
+                     LABEL_WINDOW_EDGE_THICKNESS,
+                     allocation.width - LABEL_WINDOW_EDGE_THICKNESS * 2,
+                     allocation.height - LABEL_WINDOW_EDGE_THICKNESS * 2);
+    cairo_fill (cr);
+
+    return FALSE;
+}
 
 static void
-set_widget_color (GtkWidget *widget, GdkRGBA *color)
+position_label_window (GtkWidget *window, int x, int y)
 {
-    GtkCssProvider *provider;
-    char *css;
+    GdkDisplay *display = gdk_screen_get_display (gdk_screen_get_default ());
+    GdkMonitor *monitor = gdk_display_get_monitor_at_point (display, x, y);
 
-    provider = gtk_css_provider_new ();
-    css = g_strdup_printf ("* { background-color: %s; color: black; }",
-                           gdk_rgba_to_string (color));
-    gtk_css_provider_load_from_data (provider, css, -1, NULL);
-    g_free (css);
+    if (monitor)
+    {
+        GdkRectangle workarea;
 
-    gtk_style_context_add_provider (gtk_widget_get_style_context (widget),
-                                    GTK_STYLE_PROVIDER (provider),
-                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-    g_object_unref (provider);
+        gdk_monitor_get_workarea (monitor, &workarea);
+        gtk_window_move (GTK_WINDOW (window), workarea.x, workarea.y);
+    }
+    else
+    {
+        gtk_window_move (GTK_WINDOW (window), x, y);
+    }
 }
 
 static GtkWidget *
@@ -1269,11 +1337,15 @@ create_label_window (XrrLabeler    *labeler,
                      GdkRGBA       *color)
 {
     GtkWidget *window;
-    GtkWidget *box;
     GtkWidget *label;
-    char *markup;
+    GtkCssProvider *provider;
+    char *str;
+    int x, y;
 
     window = gtk_window_new (GTK_WINDOW_POPUP);
+    gtk_widget_set_app_paintable (window, TRUE);
+    gtk_container_set_border_width (GTK_CONTAINER (window),
+                                    LABEL_WINDOW_PADDING + LABEL_WINDOW_EDGE_THICKNESS);
     gtk_window_set_decorated (GTK_WINDOW (window), FALSE);
     gtk_window_set_accept_focus (GTK_WINDOW (window), FALSE);
     gtk_window_set_focus_on_map (GTK_WINDOW (window), FALSE);
@@ -1283,31 +1355,73 @@ create_label_window (XrrLabeler    *labeler,
     gtk_window_set_type_hint (GTK_WINDOW (window),
                               GDK_WINDOW_TYPE_HINT_NOTIFICATION);
 
-    box = gtk_event_box_new ();
-    gtk_container_set_border_width (GTK_CONTAINER (box), 4);
-    gtk_widget_set_can_focus (box, FALSE);
+    g_object_set_data (G_OBJECT (window), "color", color);
+    g_signal_connect (window, "draw", G_CALLBACK (label_window_draw_cb), labeler);
+
+    if (xrr_config_get_clone (labeler->config))
+    {
+        /* Translators: this is the feature where what you see on your laptop's
+         * screen is the same as your external monitor. */
+        str = g_strdup_printf ("<b>%s</b>", _("Mirror Screens"));
+    }
+    else
+    {
+        str = g_strdup_printf ("<b>%s</b>\n<small>%s</small>",
+                               xrr_output_info_get_display_name (info),
+                               xrr_output_info_get_name (info));
+    }
 
     label = gtk_label_new (NULL);
-    markup = g_markup_printf_escaped ("<b>%s</b>",
-                                      xrr_output_info_get_display_name (info));
-    gtk_label_set_markup (GTK_LABEL (label), markup);
-    g_free (markup);
+    gtk_label_set_markup (GTK_LABEL (label), str);
+    g_free (str);
 
-    gtk_container_add (GTK_CONTAINER (box), label);
-    gtk_container_add (GTK_CONTAINER (window), box);
+    provider = gtk_css_provider_new ();
+    gtk_css_provider_load_from_data (provider, "* { color: black; }", -1, NULL);
+    gtk_style_context_add_provider (gtk_widget_get_style_context (label),
+                                    GTK_STYLE_PROVIDER (provider),
+                                    GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+    g_object_unref (provider);
 
-    set_widget_color (box, color);
+    gtk_container_add (GTK_CONTAINER (window), label);
+
+    xrr_output_info_get_geometry (info, &x, &y, NULL, NULL);
+    position_label_window (window, x, y);
 
     gtk_widget_show_all (window);
-    gtk_window_move (GTK_WINDOW (window), info->x + 10, info->y + 10);
 
     return window;
+}
+
+static void
+make_palette (XrrLabeler *labeler)
+{
+    double start_hue = 0.0;
+    double end_hue = 2.0 / 3.0;
+    int i;
+
+    labeler->num_outputs = labeler->config->n_outputs;
+    labeler->palette = g_new (GdkRGBA, labeler->num_outputs);
+
+    for (i = 0; i < labeler->num_outputs; i++)
+    {
+        double h, r, g, b;
+
+        h = start_hue + (end_hue - start_hue) / labeler->num_outputs * i;
+
+        gtk_hsv_to_rgb (h, 1.0 / 3.0, 1.0, &r, &g, &b);
+
+        labeler->palette[i].red = r;
+        labeler->palette[i].green = g;
+        labeler->palette[i].blue = b;
+        labeler->palette[i].alpha = 1.0;
+    }
 }
 
 XrrLabeler *
 xrr_labeler_new (XrrConfig *config)
 {
     XrrLabeler *labeler;
+    gboolean created_window_for_clone = FALSE;
     int i;
 
     g_return_val_if_fail (config != NULL, NULL);
@@ -1315,17 +1429,22 @@ xrr_labeler_new (XrrConfig *config)
     labeler = g_new0 (XrrLabeler, 1);
     labeler->config = config;
 
-    for (i = 0; i < config->n_outputs; i++)
+    make_palette (labeler);
+
+    labeler->windows = g_new0 (GtkWidget *, labeler->num_outputs);
+
+    for (i = 0; i < labeler->num_outputs; i++)
     {
         XrrOutputInfo *info = config->outputs[i];
-        GdkRGBA color;
 
-        if (!xrr_output_info_is_connected (info))
+        if (created_window_for_clone || !xrr_output_info_is_active (info))
             continue;
 
-        xrr_labeler_get_rgba_for_output (labeler, info, &color);
-        labeler->windows = g_list_prepend (labeler->windows,
-                                           create_label_window (labeler, info, &color));
+        labeler->windows[i] = create_label_window (labeler, info,
+                                                   labeler->palette + i);
+
+        if (xrr_config_get_clone (config))
+            created_window_for_clone = TRUE;
     }
 
     return labeler;
@@ -1338,43 +1457,53 @@ xrr_labeler_free (XrrLabeler *labeler)
         return;
 
     xrr_labeler_hide (labeler);
+
+    g_free (labeler->palette);
     g_free (labeler);
 }
 
 void
 xrr_labeler_hide (XrrLabeler *labeler)
 {
-    GList *l;
+    int i;
 
     g_return_if_fail (labeler != NULL);
 
-    for (l = labeler->windows; l != NULL; l = l->next)
-        gtk_widget_destroy (GTK_WIDGET (l->data));
+    if (!labeler->windows)
+        return;
 
-    g_list_free (labeler->windows);
+    for (i = 0; i < labeler->num_outputs; i++)
+    {
+        if (labeler->windows[i])
+            gtk_widget_destroy (labeler->windows[i]);
+    }
+
+    g_free (labeler->windows);
     labeler->windows = NULL;
 }
 
 void
 xrr_labeler_get_rgba_for_output (XrrLabeler    *labeler,
-                                XrrOutputInfo *info,
-                                GdkRGBA       *color)
+                                 XrrOutputInfo *info,
+                                 GdkRGBA       *color)
 {
     int i;
-    int index = 0;
 
     g_return_if_fail (labeler != NULL);
     g_return_if_fail (info != NULL);
     g_return_if_fail (color != NULL);
 
-    for (i = 0; i < labeler->config->n_outputs; i++)
+    for (i = 0; i < labeler->num_outputs; i++)
     {
         if (labeler->config->outputs[i] == info)
         {
-            index = i;
-            break;
+            *color = labeler->palette[i];
+            return;
         }
     }
 
-    *color = label_colors[index % G_N_ELEMENTS (label_colors)];
+    color->red = 1.0;
+    color->green = 0.0;
+    color->blue = 1.0;
+    color->alpha = 1.0;
 }

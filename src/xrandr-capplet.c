@@ -46,6 +46,7 @@ struct App
     GtkApplication *application;
     GdkScreen      *gdk_screen;
     gulong          monitors_changed_id;
+    guint           refresh_idle_id;
 
     GtkWidget	   *dialog;
     GtkWidget      *current_monitor_event_box;
@@ -89,6 +90,8 @@ on_dialog_destroy (GtkWidget *widget, gpointer data)
 
     if (app->gdk_screen && app->monitors_changed_id)
         g_signal_handler_disconnect (app->gdk_screen, app->monitors_changed_id);
+    if (app->refresh_idle_id)
+        g_source_remove (app->refresh_idle_id);
 
     if (app->labeler)
         xrr_labeler_free (app->labeler);
@@ -133,13 +136,28 @@ idle_free (gchar *s)
     return s;
 }
 
+static gboolean
+on_monitors_changed_idle (gpointer data)
+{
+	App *app = data;
+
+	app->refresh_idle_id = 0;
+
+	xrr_screen_refresh (app->screen, NULL);
+	on_screen_changed (app->screen, app);
+
+	return G_SOURCE_REMOVE;
+}
+
 static void
 on_monitors_changed (GdkScreen *screen, gpointer data)
 {
 	App *app = data;
 
-	xrr_screen_refresh (app->screen, NULL);
-	on_screen_changed (app->screen, app);
+	/* Coalesce the burst of RandR events emitted by an apply into a single
+	 * refresh, and do it after the current event handling completes. */
+	if (app->refresh_idle_id == 0)
+		app->refresh_idle_id = g_idle_add (on_monitors_changed_idle, app);
 }
 
 static void
