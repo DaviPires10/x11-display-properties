@@ -23,16 +23,11 @@
 #include <config.h>
 #endif
 #include <string.h>
-#include <stdlib.h>
 #include <sys/wait.h>
 
 #include <gtk/gtk.h>
 #include "scrollarea.h"
-#define MATE_DESKTOP_USE_UNSTABLE_API
-#include <libmate-desktop/mate-desktop-utils.h>
-#include <libmate-desktop/mate-rr.h>
-#include <libmate-desktop/mate-rr-config.h>
-#include <libmate-desktop/mate-rr-labeler.h>
+#include "rr.h"
 #include <gdk/gdkx.h>
 #include <X11/Xlib.h>
 #include <glib/gi18n.h>
@@ -43,10 +38,14 @@ typedef struct GrabInfo GrabInfo;
 
 struct App
 {
-    MateRRScreen       *screen;
-    MateRRConfig  *current_configuration;
-    MateRRLabeler *labeler;
-    MateRROutputInfo         *current_output;
+    XrrScreen       *screen;
+    XrrConfig  *current_configuration;
+    XrrLabeler *labeler;
+    XrrOutputInfo         *current_output;
+
+    GtkApplication *application;
+    GdkScreen      *gdk_screen;
+    gulong          monitors_changed_id;
 
     GtkWidget	   *dialog;
     GtkWidget      *current_monitor_event_box;
@@ -71,9 +70,35 @@ struct App
 static void rebuild_gui (App *app);
 static void on_clone_changed (GtkWidget *box, gpointer data);
 static void on_rate_changed (GtkComboBox *box, gpointer data);
-static gboolean output_overlaps (MateRROutputInfo *output, MateRRConfig *config);
+static gboolean output_overlaps (XrrOutputInfo *output, XrrConfig *config);
 static void select_current_output_from_dialog_position (App *app);
 static void monitor_on_off_toggled_cb (GtkToggleButton *toggle, gpointer data);
+static void update_scroll_area_min_size (App *app);
+static void on_screen_changed (XrrScreen *scr, gpointer data);
+
+static void
+on_dialog_destroy (GtkWidget *widget, gpointer data)
+{
+    App *app = g_object_get_data (G_OBJECT (widget), "app");
+
+    if (!app)
+        return;
+
+    if (app->application)
+        g_object_set_data (G_OBJECT (app->application), "app", NULL);
+
+    if (app->gdk_screen && app->monitors_changed_id)
+        g_signal_handler_disconnect (app->gdk_screen, app->monitors_changed_id);
+
+    if (app->labeler)
+        xrr_labeler_free (app->labeler);
+    if (app->current_configuration)
+        xrr_config_free (app->current_configuration);
+    if (app->screen)
+        xrr_screen_free (app->screen);
+
+    g_free (app);
+}
 
 static void
 error_message (App *app, const char *primary_text, const char *secondary_text)
@@ -109,26 +134,35 @@ idle_free (gchar *s)
 }
 
 static void
-on_screen_changed (MateRRScreen *scr,
+on_monitors_changed (GdkScreen *screen, gpointer data)
+{
+	App *app = data;
+
+	xrr_screen_refresh (app->screen, NULL);
+	on_screen_changed (app->screen, app);
+}
+
+static void
+on_screen_changed (XrrScreen *scr,
 		   gpointer data)
 {
-    MateRRConfig *current;
+    XrrConfig *current;
     App *app = data;
 
-    current = mate_rr_config_new_current (app->screen, NULL);
+    current = xrr_config_new_current (app->screen, NULL);
 
     if (app->current_configuration)
-	g_object_unref (app->current_configuration);
+	xrr_config_free (app->current_configuration);
 
     app->current_configuration = current;
     app->current_output = NULL;
 
     if (app->labeler) {
-	mate_rr_labeler_hide (app->labeler);
-	g_object_unref (app->labeler);
+	xrr_labeler_hide (app->labeler);
+	xrr_labeler_free (app->labeler);
     }
 
-    app->labeler = mate_rr_labeler_new (app->current_configuration);
+    app->labeler = xrr_labeler_new (app->current_configuration);
 
     select_current_output_from_dialog_position (app);
 }
@@ -205,7 +239,7 @@ add_key (GtkWidget       *widget,
          guint            width,
          guint            height,
          int              rate,
-         MateRRRotation   rotation)
+         XrrRotation   rotation)
 {
     ForeachInfo info;
     GtkComboBox *box = GTK_COMBO_BOX (widget);
@@ -250,27 +284,27 @@ combo_select (GtkWidget *widget, const char *text)
     return TRUE;
 }
 
-static MateRRMode **
+static XrrMode **
 get_current_modes (App *app)
 {
-    MateRROutput *output;
+    XrrOutput *output;
 
-    if (mate_rr_config_get_clone (app->current_configuration))
+    if (xrr_config_get_clone (app->current_configuration))
     {
-	return mate_rr_screen_list_clone_modes (app->screen);
+	return xrr_screen_list_clone_modes (app->screen);
     }
     else
     {
 	if (!app->current_output)
 	    return NULL;
 
-	output = mate_rr_screen_get_output_by_name (app->screen,
-	    mate_rr_output_info_get_name (app->current_output));
+	output = xrr_screen_get_output_by_name (app->screen,
+	    xrr_output_info_get_name (app->current_output));
 
 	if (!output)
 	    return NULL;
 
-	return mate_rr_output_list_modes (output);
+	return xrr_output_list_modes (output);
     }
 }
 
@@ -279,38 +313,37 @@ rebuild_rotation_combo (App *app)
 {
     typedef struct
     {
-	MateRRRotation	rotation;
+	XrrRotation	rotation;
 	const char *	name;
     } RotationInfo;
     static const RotationInfo rotations[] = {
-	{ MATE_RR_ROTATION_0, N_("Normal") },
-	{ MATE_RR_ROTATION_90, N_("Left") },
-	{ MATE_RR_ROTATION_270, N_("Right") },
-	{ MATE_RR_ROTATION_180, N_("Upside Down") },
+	{ XRR_ROTATION_0, N_("Normal") },
+	{ XRR_ROTATION_90, N_("Left") },
+	{ XRR_ROTATION_270, N_("Right") },
+	{ XRR_ROTATION_180, N_("Upside Down") },
     };
     const char *selection;
-    MateRRRotation current;
+    XrrRotation current;
     unsigned int i;
 
     clear_combo (app->rotation_combo);
 
     gtk_widget_set_sensitive (app->rotation_combo,
-                              app->current_output && mate_rr_output_info_is_active (app->current_output));
+                              app->current_output && xrr_output_info_is_active (app->current_output));
 
     if (!app->current_output)
 	return;
 
-    current = mate_rr_output_info_get_rotation (app->current_output);
+    current = xrr_output_info_get_rotation (app->current_output);
 
     selection = NULL;
     for (i = 0; i < G_N_ELEMENTS (rotations); ++i)
     {
 	const RotationInfo *info = &(rotations[i]);
 
-	mate_rr_output_info_set_rotation (app->current_output, info->rotation);
+	xrr_output_info_set_rotation (app->current_output, info->rotation);
 
-	/* NULL-GError --- FIXME: we should say why this rotation is not available! */
-	if (mate_rr_config_applicable (app->current_configuration, app->screen, NULL))
+	if (xrr_config_applicable (app->current_configuration, app->screen, NULL))
 	{
  	    add_key (app->rotation_combo, _(info->name), 0, 0, 0, info->rotation);
 
@@ -319,7 +352,7 @@ rebuild_rotation_combo (App *app)
 	}
     }
 
-    mate_rr_output_info_set_rotation (app->current_output, current);
+    xrr_output_info_set_rotation (app->current_output, current);
 
     if (!(selection && combo_select (app->rotation_combo, selection)))
 	combo_select (app->rotation_combo, _("Normal"));
@@ -334,14 +367,14 @@ make_rate_string (int hz)
 static void
 rebuild_rate_combo (App *app)
 {
-    MateRRMode **modes;
+    XrrMode **modes;
     int best;
     int i;
 
     clear_combo (app->refresh_combo);
 
     gtk_widget_set_sensitive (
-	app->refresh_combo, app->current_output && mate_rr_output_info_is_active (app->current_output));
+	app->refresh_combo, app->current_output && xrr_output_info_is_active (app->current_output));
 
     if (!app->current_output
         || !(modes = get_current_modes (app)))
@@ -350,20 +383,20 @@ rebuild_rate_combo (App *app)
     best = -1;
     for (i = 0; modes[i] != NULL; ++i)
     {
-        MateRRMode *mode = modes[i];
+        XrrMode *mode = modes[i];
         guint width;
         guint height;
         int rate;
         int output_width;
         int output_height;
 
-        mate_rr_output_info_get_geometry (app->current_output, NULL, NULL,
+        xrr_output_info_get_geometry (app->current_output, NULL, NULL,
                                           &output_width,
                                           &output_height);
 
-        width  = mate_rr_mode_get_width (mode);
-        height = mate_rr_mode_get_height (mode);
-        rate   = mate_rr_mode_get_freq (mode);
+        width  = xrr_mode_get_width (mode);
+        height = xrr_mode_get_height (mode);
+        rate   = xrr_mode_get_freq (mode);
 
         if ((width  == (guint) output_width) &&
             (height == (guint) output_height))
@@ -377,7 +410,7 @@ rebuild_rate_combo (App *app)
         }
     }
 
-    if (!combo_select (app->refresh_combo, idle_free (make_rate_string (mate_rr_output_info_get_refresh_rate (app->current_output)))))
+    if (!combo_select (app->refresh_combo, idle_free (make_rate_string (xrr_output_info_get_refresh_rate (app->current_output)))))
 	combo_select (app->refresh_combo, idle_free (make_rate_string (best)));
 }
 
@@ -385,36 +418,33 @@ static int
 count_active_outputs (App *app)
 {
     int i, count = 0;
-    MateRROutputInfo **outputs = mate_rr_config_get_outputs (app->current_configuration);
+    XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
 
     for (i = 0; outputs[i] != NULL; ++i)
     {
-	if (mate_rr_output_info_is_active (outputs[i]))
+	if (xrr_output_info_is_active (outputs[i]))
 	    count++;
     }
 
     return count;
 }
 
-/* FIXME: this function is copied from mate-settings-daemon/plugins/xrandr/gsd-xrandr-manager.c.
- * Do we need to put this function in mate-desktop for public use?
- */
 static gboolean
-get_clone_size (MateRRScreen *screen,
+get_clone_size (XrrScreen *screen,
                 guint        *width,
                 guint        *height)
 {
-    MateRRMode **modes = mate_rr_screen_list_clone_modes (screen);
+    XrrMode **modes = xrr_screen_list_clone_modes (screen);
     guint best_w = 0;
     guint best_h = 0;
     guint i;
 
     for (i = 0; modes[i] != NULL; ++i) {
-        MateRRMode *mode = modes[i];
+        XrrMode *mode = modes[i];
         guint w, h;
 
-        w = mate_rr_mode_get_width (mode);
-        h = mate_rr_mode_get_height (mode);
+        w = xrr_mode_get_width (mode);
+        h = xrr_mode_get_height (mode);
 
         if (w * h > best_w * best_h) {
             best_w = w;
@@ -436,26 +466,26 @@ get_clone_size (MateRRScreen *screen,
 
 static gboolean
 output_info_supports_mode (App              *app,
-                           MateRROutputInfo *info,
+                           XrrOutputInfo *info,
                            guint             width,
                            guint             height)
 {
-    MateRROutput *output;
-    MateRRMode **modes;
+    XrrOutput *output;
+    XrrMode **modes;
     guint i;
 
-    if (!mate_rr_output_info_is_connected (info))
+    if (!xrr_output_info_is_connected (info))
         return FALSE;
 
-    output = mate_rr_screen_get_output_by_name (app->screen, mate_rr_output_info_get_name (info));
+    output = xrr_screen_get_output_by_name (app->screen, xrr_output_info_get_name (info));
     if (!output)
         return FALSE;
 
-    modes = mate_rr_output_list_modes (output);
+    modes = xrr_output_list_modes (output);
 
     for (i = 0; modes[i]; i++) {
-        if ((mate_rr_mode_get_width  (modes[i]) == width) &&
-            (mate_rr_mode_get_height (modes[i]) == height))
+        if ((xrr_mode_get_width  (modes[i]) == width) &&
+            (xrr_mode_get_height (modes[i]) == height))
         {
             return TRUE;
         }
@@ -485,7 +515,7 @@ mirror_screens_is_supported (App *app)
     if (have_clone_size) {
 	guint i;
 	guint num_outputs_with_clone_size = 0;
-	MateRROutputInfo **outputs = mate_rr_config_get_outputs (app->current_configuration);
+	XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
 
 	for (i = 0; outputs[i] != NULL; i++)
 	{
@@ -493,7 +523,7 @@ mirror_screens_is_supported (App *app)
 	     * doesn't matter if those outputs aren't actually On currently; we
 	     * will turn them on in on_clone_changed().
 	     */
-	    if (mate_rr_output_info_is_connected (outputs[i]) &&
+	    if (xrr_output_info_is_connected (outputs[i]) &&
                 output_info_supports_mode (app, outputs[i], clone_width, clone_height))
             {
 		num_outputs_with_clone_size++;
@@ -515,7 +545,7 @@ rebuild_mirror_screens (App *app)
 
     g_signal_handlers_block_by_func (app->clone_checkbox, G_CALLBACK (on_clone_changed), app);
 
-    mirror_is_active = app->current_configuration && mate_rr_config_get_clone (app->current_configuration);
+    mirror_is_active = app->current_configuration && xrr_config_get_clone (app->current_configuration);
 
     /* If mirror_is_active, then it *must* be possible to turn mirroring off */
     mirror_is_supported = mirror_is_active || mirror_screens_is_supported (app);
@@ -557,13 +587,13 @@ rebuild_current_monitor_label (App *app)
 
 	if (app->current_output)
 	{
-	    if (mate_rr_config_get_clone (app->current_configuration))
+	    if (xrr_config_get_clone (app->current_configuration))
 		tmp = g_strdup (_("Mirror Screens"));
 	    else
-		tmp = g_strdup_printf (_("Monitor: %s"), mate_rr_output_info_get_display_name (app->current_output));
+		tmp = g_strdup_printf (_("Monitor: %s"), xrr_output_info_get_display_name (app->current_output));
 
 	    str = g_strdup_printf ("<b>%s</b>", tmp);
-	    mate_rr_labeler_get_rgba_for_output (app->labeler, app->current_output, &color);
+	    xrr_labeler_get_rgba_for_output (app->labeler, app->current_output, &color);
 	    use_color = TRUE;
 	    g_free (tmp);
 	}
@@ -601,14 +631,14 @@ rebuild_on_off_radios (App *app)
     on_active = FALSE;
     off_active = FALSE;
 
-    if (!mate_rr_config_get_clone (app->current_configuration) && app->current_output)
+    if (!xrr_config_get_clone (app->current_configuration) && app->current_output)
     {
-	if (count_active_outputs (app) > 1 || !mate_rr_output_info_is_active (app->current_output))
+	if (count_active_outputs (app) > 1 || !xrr_output_info_is_active (app->current_output))
 	    sensitive = TRUE;
 	else
 	    sensitive = FALSE;
 
-	on_active = mate_rr_output_info_is_active (app->current_output);
+	on_active = xrr_output_info_is_active (app->current_output);
 	off_active = !on_active;
     }
 
@@ -630,7 +660,7 @@ make_resolution_string (guint width,
 }
 
 static void
-find_best_mode (MateRRMode **modes,
+find_best_mode (XrrMode **modes,
                 guint       *out_width,
                 guint       *out_height)
 {
@@ -643,8 +673,8 @@ find_best_mode (MateRRMode **modes,
     {
         guint w, h;
 
-        w = mate_rr_mode_get_width (modes[i]);
-        h = mate_rr_mode_get_height (modes[i]);
+        w = xrr_mode_get_width (modes[i]);
+        h = xrr_mode_get_height (modes[i]);
 
         if ((w * h) > ((*out_width) * (*out_height)))
         {
@@ -658,7 +688,7 @@ static void
 rebuild_resolution_combo (App *app)
 {
     guint i;
-    MateRRMode **modes;
+    XrrMode **modes;
     const char *current;
     int output_width, output_height;
 
@@ -666,7 +696,7 @@ rebuild_resolution_combo (App *app)
 
     if (!(modes = get_current_modes (app))
 	|| !app->current_output
-	|| !mate_rr_output_info_is_active (app->current_output))
+	|| !xrr_output_info_is_active (app->current_output))
     {
 	gtk_widget_set_sensitive (app->resolution_combo, FALSE);
 	return;
@@ -674,7 +704,7 @@ rebuild_resolution_combo (App *app)
 
     g_assert (app->current_output != NULL);
 
-    mate_rr_output_info_get_geometry (app->current_output, NULL, NULL, &output_width, &output_height);
+    xrr_output_info_get_geometry (app->current_output, NULL, NULL, &output_width, &output_height);
     g_assert (output_width != 0 && output_height != 0);
 
     gtk_widget_set_sensitive (app->resolution_combo, TRUE);
@@ -683,8 +713,8 @@ rebuild_resolution_combo (App *app)
     {
         guint width, height;
 
-        width = mate_rr_mode_get_width (modes[i]);
-        height = mate_rr_mode_get_height (modes[i]);
+        width = xrr_mode_get_width (modes[i]);
+        height = xrr_mode_get_height (modes[i]);
 
         add_key (app->resolution_combo,
                  idle_free (make_resolution_string (width, height)),
@@ -717,7 +747,7 @@ rebuild_gui (App *app)
     sensitive = app->current_output ? TRUE : FALSE;
 
 #if 0
-    g_debug ("rebuild gui, is on: %d", mate_rr_output_info_is_active (app->current_output));
+    g_debug ("rebuild gui, is on: %d", xrr_output_info_is_active (app->current_output));
 #endif
 
     rebuild_mirror_screens (app);
@@ -728,15 +758,15 @@ rebuild_gui (App *app)
     rebuild_rotation_combo (app);
 
 #if 0
-    g_debug ("sensitive: %d, on: %d", sensitive, mate_rr_output_info_is_active (app->current_output));
+    g_debug ("sensitive: %d, on: %d", sensitive, xrr_output_info_is_active (app->current_output));
 #endif
-    gtk_widget_set_sensitive (app->primary_button, app->current_output && !mate_rr_output_info_get_primary(app->current_output));
+    gtk_widget_set_sensitive (app->primary_button, app->current_output && !xrr_output_info_get_primary(app->current_output));
 
     app->ignore_gui_changes = FALSE;
 }
 
 static gboolean
-get_mode (GtkWidget *widget, int *width, int *height, int *freq, MateRRRotation *rot)
+get_mode (GtkWidget *widget, int *width, int *height, int *freq, XrrRotation *rot)
 {
     GtkTreeIter iter;
     GtkTreeModel *model;
@@ -756,7 +786,7 @@ get_mode (GtkWidget *widget, int *width, int *height, int *freq, MateRRRotation 
 	freq = &dummy;
 
     if (!rot)
-	rot = (MateRRRotation *)&dummy;
+	rot = (XrrRotation *)&dummy;
 
     model = gtk_combo_box_get_model (box);
     gtk_tree_model_get (model, &iter,
@@ -774,13 +804,13 @@ static void
 on_rotation_changed (GtkComboBox *box, gpointer data)
 {
     App *app = data;
-    MateRRRotation rotation;
+    XrrRotation rotation;
 
     if (!app->current_output)
 	return;
 
     if (get_mode (app->rotation_combo, NULL, NULL, NULL, &rotation))
-	mate_rr_output_info_set_rotation (app->current_output, rotation);
+	xrr_output_info_set_rotation (app->current_output, rotation);
 
     foo_scroll_area_invalidate (FOO_SCROLL_AREA (app->area));
 }
@@ -795,7 +825,7 @@ on_rate_changed (GtkComboBox *box, gpointer data)
 	return;
 
     if (get_mode (app->refresh_combo, NULL, NULL, &rate, NULL))
-	mate_rr_output_info_set_refresh_rate (app->current_output, rate);
+	xrr_output_info_set_refresh_rate (app->current_output, rate);
 
     foo_scroll_area_invalidate (FOO_SCROLL_AREA (app->area));
 }
@@ -803,19 +833,19 @@ on_rate_changed (GtkComboBox *box, gpointer data)
 static void
 select_resolution_for_current_output (App *app)
 {
-    MateRRMode **modes;
+    XrrMode **modes;
     int width, height;
     guint best_w, best_h;
     int x, y;
 
-    mate_rr_output_info_get_geometry (app->current_output, &x, &y, NULL, NULL);
+    xrr_output_info_get_geometry (app->current_output, &x, &y, NULL, NULL);
 
-    width = mate_rr_output_info_get_preferred_width (app->current_output);
-    height = mate_rr_output_info_get_preferred_height (app->current_output);
+    width = xrr_output_info_get_preferred_width (app->current_output);
+    height = xrr_output_info_get_preferred_height (app->current_output);
 
     if (width != 0 && height != 0)
     {
-	mate_rr_output_info_set_geometry (app->current_output, x, y, width, height);
+	xrr_output_info_set_geometry (app->current_output, x, y, width, height);
 	return;
     }
 
@@ -824,7 +854,7 @@ select_resolution_for_current_output (App *app)
 	return;
 
     find_best_mode (modes, &best_w, &best_h);
-    mate_rr_output_info_set_geometry (app->current_output, x, y, (int) best_w, (int) best_w);
+    xrr_output_info_set_geometry (app->current_output, x, y, (int) best_w, (int) best_w);
 }
 
 static void
@@ -849,7 +879,7 @@ monitor_on_off_toggled_cb (GtkToggleButton *toggle, gpointer data)
 	return;
     }
 
-    mate_rr_output_info_set_active (app->current_output, is_on);
+    xrr_output_info_set_active (app->current_output, is_on);
 
     if (is_on)
 	select_resolution_for_current_output (app); /* The refresh rate will be picked in rebuild_rate_combo() */
@@ -859,7 +889,7 @@ monitor_on_off_toggled_cb (GtkToggleButton *toggle, gpointer data)
 }
 
 static void
-realign_outputs_after_resolution_change (App *app, MateRROutputInfo *output_that_changed, int old_width, int old_height)
+realign_outputs_after_resolution_change (App *app, XrrOutputInfo *output_that_changed, int old_width, int old_height)
 {
     /* We find the outputs that were below or to the right of the output that
      * changed, and realign them; we also do that for outputs that shared the
@@ -871,11 +901,11 @@ realign_outputs_after_resolution_change (App *app, MateRROutputInfo *output_that
     int old_right_edge, old_bottom_edge;
     int dx, dy;
     int x, y, width, height;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     g_assert (app->current_configuration != NULL);
 
-    mate_rr_output_info_get_geometry (output_that_changed, &x, &y, &width, &height);
+    xrr_output_info_get_geometry (output_that_changed, &x, &y, &width, &height);
     if (width == old_width && height == old_height)
 	return;
 
@@ -885,17 +915,17 @@ realign_outputs_after_resolution_change (App *app, MateRROutputInfo *output_that
     dx = width - old_width;
     dy = height - old_height;
 
-    outputs = mate_rr_config_get_outputs (app->current_configuration);
+    outputs = xrr_config_get_outputs (app->current_configuration);
 
     for (i = 0; outputs[i] != NULL; i++)
       {
         int output_x, output_y;
 	int output_width, output_height;
 
-	if (outputs[i] == output_that_changed || mate_rr_output_info_is_connected (outputs[i]))
+	if (outputs[i] == output_that_changed || xrr_output_info_is_connected (outputs[i]))
 	  continue;
 
-	mate_rr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
+	xrr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
 
 	if (output_x >= old_right_edge)
 	  output_x += dx;
@@ -907,7 +937,7 @@ realign_outputs_after_resolution_change (App *app, MateRROutputInfo *output_that
 	else if (output_y + output_height == old_bottom_edge)
 	    output_y = y + height - output_height;
 
-	mate_rr_output_info_set_geometry (outputs[i], output_x, output_y, output_width, output_height);
+	xrr_output_info_set_geometry (outputs[i], output_x, output_y, output_width, output_height);
     }
 }
 
@@ -923,16 +953,16 @@ on_resolution_changed (GtkComboBox *box, gpointer data)
     if (!app->current_output)
 	return;
 
-    mate_rr_output_info_get_geometry (app->current_output, &x, &y, &old_width, &old_height);
+    xrr_output_info_get_geometry (app->current_output, &x, &y, &old_width, &old_height);
 
     if (get_mode (app->resolution_combo, &width, &height, NULL, NULL))
     {
-	mate_rr_output_info_set_geometry (app->current_output, x, y, width, height);
+	xrr_output_info_set_geometry (app->current_output, x, y, width, height);
 
 	if (width == 0 || height == 0)
-	    mate_rr_output_info_set_active (app->current_output, FALSE);
+	    xrr_output_info_set_active (app->current_output, FALSE);
 	else
-	    mate_rr_output_info_set_active (app->current_output, TRUE);
+	    xrr_output_info_set_active (app->current_output, TRUE);
     }
 
     realign_outputs_after_resolution_change (app, app->current_output, old_width, old_height);
@@ -948,7 +978,7 @@ lay_out_outputs_horizontally (App *app)
 {
     int i;
     int x;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     /* Lay out all the monitors horizontally when "mirror screens" is turned
      * off, to avoid having all of them overlapped initially.  We put the
@@ -958,15 +988,15 @@ lay_out_outputs_horizontally (App *app)
     x = 0;
 
     /* First pass, all "on" outputs */
-    outputs = mate_rr_config_get_outputs (app->current_configuration);
+    outputs = xrr_config_get_outputs (app->current_configuration);
 
     for (i = 0; outputs[i]; ++i)
     {
 	int width, height;
-	if (mate_rr_output_info_is_connected (outputs[i]) &&mate_rr_output_info_is_active (outputs[i]))
+	if (xrr_output_info_is_connected (outputs[i]) &&xrr_output_info_is_active (outputs[i]))
 	{
-	    mate_rr_output_info_get_geometry (outputs[i], NULL, NULL, &width, &height);
-	    mate_rr_output_info_set_geometry (outputs[i], x, 0, width, height);
+	    xrr_output_info_get_geometry (outputs[i], NULL, NULL, &width, &height);
+	    xrr_output_info_set_geometry (outputs[i], x, 0, width, height);
 	    x += width;
 	}
     }
@@ -976,10 +1006,10 @@ lay_out_outputs_horizontally (App *app)
     for (i = 0; outputs[i]; ++i)
     {
 	int width, height;
-	if (!(mate_rr_output_info_is_connected (outputs[i]) && mate_rr_output_info_is_active (outputs[i])))
+	if (!(xrr_output_info_is_connected (outputs[i]) && xrr_output_info_is_active (outputs[i])))
 	  {
-	    mate_rr_output_info_get_geometry (outputs[i], NULL, NULL, &width, &height);
-	    mate_rr_output_info_set_geometry (outputs[i], x, 0, width, height);
+	    xrr_output_info_get_geometry (outputs[i], NULL, NULL, &width, &height);
+	    xrr_output_info_set_geometry (outputs[i], x, 0, width, height);
 	    x += width;
 	}
     }
@@ -991,16 +1021,16 @@ on_clone_changed (GtkWidget *box, gpointer data)
 {
     App *app = data;
 
-    mate_rr_config_set_clone (app->current_configuration, gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (app->clone_checkbox)));
+    xrr_config_set_clone (app->current_configuration, gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (app->clone_checkbox)));
 
-    if (mate_rr_config_get_clone (app->current_configuration)) {
+    if (xrr_config_get_clone (app->current_configuration)) {
         guint i;
         guint width;
         guint height;
-        MateRROutputInfo **outputs = mate_rr_config_get_outputs (app->current_configuration);
+        XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
 
         for (i = 0; outputs[i]; ++i) {
-            if (mate_rr_output_info_is_connected(outputs[i])) {
+            if (xrr_output_info_is_connected(outputs[i])) {
                 app->current_output = outputs[i];
                 break;
             }
@@ -1017,9 +1047,9 @@ on_clone_changed (GtkWidget *box, gpointer data)
             int x, y;
 
             if (output_info_supports_mode (app, outputs[i], width, height)) {
-                mate_rr_output_info_set_active (outputs[i], TRUE);
-                mate_rr_output_info_get_geometry (outputs[i], &x, &y, NULL, NULL);
-                mate_rr_output_info_set_geometry (outputs[i], x, y, (int) width, (int) height);
+                xrr_output_info_set_active (outputs[i], TRUE);
+                xrr_output_info_get_geometry (outputs[i], &x, &y, NULL, NULL);
+                xrr_output_info_set_geometry (outputs[i], x, y, (int) width, (int) height);
             }
 	}
     } else {
@@ -1034,21 +1064,21 @@ on_clone_changed (GtkWidget *box, gpointer data)
 #define MARGIN  15
 
 static void
-get_geometry (MateRROutputInfo *output,
+get_geometry (XrrOutputInfo *output,
               int              *w,
               int              *h)
 {
-    MateRRRotation rotation;
+    XrrRotation rotation;
 
-    if (mate_rr_output_info_is_active (output)) {
-        mate_rr_output_info_get_geometry (output, NULL, NULL, w, h);
+    if (xrr_output_info_is_active (output)) {
+        xrr_output_info_get_geometry (output, NULL, NULL, w, h);
     } else {
-        *h = mate_rr_output_info_get_preferred_height (output);
-        *w = mate_rr_output_info_get_preferred_width (output);
+        *h = xrr_output_info_get_preferred_height (output);
+        *w = xrr_output_info_get_preferred_width (output);
     }
-   rotation = mate_rr_output_info_get_rotation (output);
-   if ((rotation & MATE_RR_ROTATION_90) ||
-       (rotation & MATE_RR_ROTATION_270)) {
+   rotation = xrr_output_info_get_rotation (output);
+   if ((rotation & XRR_ROTATION_90) ||
+       (rotation & XRR_ROTATION_270)) {
         int tmp;
         tmp = *h;
         *h = *w;
@@ -1064,7 +1094,7 @@ list_connected_outputs (App   *app,
     guint i;
     int dummy;
     GList *result = NULL;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     if (!total_w)
         total_w = &dummy;
@@ -1074,9 +1104,9 @@ list_connected_outputs (App   *app,
     *total_w = 0;
     *total_h = 0;
 
-    outputs = mate_rr_config_get_outputs(app->current_configuration);
+    outputs = xrr_config_get_outputs(app->current_configuration);
     for (i = 0; outputs[i] != NULL; ++i) {
-        if (mate_rr_output_info_is_connected (outputs[i])) {
+        if (xrr_output_info_is_connected (outputs[i])) {
             int w, h;
 
             result = g_list_prepend (result, outputs[i]);
@@ -1127,7 +1157,7 @@ compute_scale (App *app)
 
 typedef struct Edge
 {
-    MateRROutputInfo *output;
+    XrrOutputInfo *output;
     int x1, y1;
     int x2, y2;
 } Edge;
@@ -1140,7 +1170,7 @@ typedef struct Snap
 } Snap;
 
 static void
-add_edge (MateRROutputInfo *output, int x1, int y1, int x2, int y2, GArray *edges)
+add_edge (XrrOutputInfo *output, int x1, int y1, int x2, int y2, GArray *edges)
 {
     Edge e;
 
@@ -1154,11 +1184,11 @@ add_edge (MateRROutputInfo *output, int x1, int y1, int x2, int y2, GArray *edge
 }
 
 static void
-list_edges_for_output (MateRROutputInfo *output, GArray *edges)
+list_edges_for_output (XrrOutputInfo *output, GArray *edges)
 {
     int x, y, w, h;
 
-    mate_rr_output_info_get_geometry (output, &x, &y, &w, &h);
+    xrr_output_info_get_geometry (output, &x, &y, &w, &h);
     get_geometry (output, &w, &h); /* accounts for rotation */
 
     /* Top, Bottom, Left, Right */
@@ -1169,14 +1199,14 @@ list_edges_for_output (MateRROutputInfo *output, GArray *edges)
 }
 
 static void
-list_edges (MateRRConfig *config, GArray *edges)
+list_edges (XrrConfig *config, GArray *edges)
 {
     int i;
-    MateRROutputInfo **outputs = mate_rr_config_get_outputs (config);
+    XrrOutputInfo **outputs = xrr_config_get_outputs (config);
 
     for (i = 0; outputs[i]; ++i)
     {
-	if (mate_rr_output_info_is_connected (outputs[i]))
+	if (xrr_output_info_is_connected (outputs[i]))
 	    list_edges_for_output (outputs[i], edges);
     }
 }
@@ -1262,7 +1292,7 @@ add_edge_snaps (Edge *snapper, Edge *snappee, GArray *snaps)
 }
 
 static void
-list_snaps (MateRROutputInfo *output, GArray *edges, GArray *snaps)
+list_snaps (XrrOutputInfo *output, GArray *edges, GArray *snaps)
 {
     guint i;
 
@@ -1315,7 +1345,7 @@ edges_align (Edge *e1, Edge *e2)
 }
 
 static gboolean
-output_is_aligned (MateRROutputInfo *output, GArray *edges)
+output_is_aligned (XrrOutputInfo *output, GArray *edges)
 {
     gboolean result = FALSE;
     guint i;
@@ -1346,25 +1376,25 @@ done:
 }
 
 static void
-get_output_rect (MateRROutputInfo *output, GdkRectangle *rect)
+get_output_rect (XrrOutputInfo *output, GdkRectangle *rect)
 {
-    mate_rr_output_info_get_geometry (output, &rect->x, &rect->y, &rect->width, &rect->height);
+    xrr_output_info_get_geometry (output, &rect->x, &rect->y, &rect->width, &rect->height);
     get_geometry (output, &rect->width, &rect->height); /* accounts for rotation */
 }
 
 static gboolean
-output_overlaps (MateRROutputInfo *output, MateRRConfig *config)
+output_overlaps (XrrOutputInfo *output, XrrConfig *config)
 {
     int i;
     GdkRectangle output_rect;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     get_output_rect (output, &output_rect);
 
-    outputs = mate_rr_config_get_outputs (config);
+    outputs = xrr_config_get_outputs (config);
     for (i = 0; outputs[i]; ++i)
     {
-	if (outputs[i] != output && mate_rr_output_info_is_connected (outputs[i]))
+	if (outputs[i] != output && xrr_output_info_is_connected (outputs[i]))
 	{
 	    GdkRectangle other_rect;
 
@@ -1378,16 +1408,16 @@ output_overlaps (MateRROutputInfo *output, MateRRConfig *config)
 }
 
 static gboolean
-mate_rr_config_is_aligned (MateRRConfig *config, GArray *edges)
+xrr_config_is_aligned (XrrConfig *config, GArray *edges)
 {
     int i;
     gboolean result = TRUE;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
-    outputs = mate_rr_config_get_outputs(config);
+    outputs = xrr_config_get_outputs(config);
     for (i = 0; outputs[i]; ++i)
     {
-	if (mate_rr_output_info_is_connected (outputs[i]))
+	if (xrr_output_info_is_connected (outputs[i]))
 	{
 	    if (!output_is_aligned (outputs[i], edges))
 		return FALSE;
@@ -1493,14 +1523,14 @@ on_output_event (FooScrollArea      *area,
                  FooScrollAreaEvent *event,
                  gpointer            data)
 {
-    MateRROutputInfo *output = data;
+    XrrOutputInfo *output = data;
     App *app = g_object_get_data (G_OBJECT (area), "app");
 
     /* If the mouse is inside the outputs, set the cursor to "you can move me".  See
      * on_canvas_event() for where we reset the cursor to the default if it
      * exits the outputs' area.
      */
-    if (!mate_rr_config_get_clone (app->current_configuration) && get_n_connected (app) > 1)
+    if (!xrr_config_get_clone (app->current_configuration) && get_n_connected (app) > 1)
 	set_cursor (GTK_WIDGET (area), GDK_FLEUR);
 
     if (event->type == FOO_BUTTON_PRESS)
@@ -1512,10 +1542,10 @@ on_output_event (FooScrollArea      *area,
 	rebuild_gui (app);
 	set_monitors_tooltip (app, TRUE);
 
-	if (!mate_rr_config_get_clone (app->current_configuration) && get_n_connected (app) > 1)
+	if (!xrr_config_get_clone (app->current_configuration) && get_n_connected (app) > 1)
 	{
 	    int output_x, output_y;
-	    mate_rr_output_info_get_geometry (output, &output_x, &output_y, NULL, NULL);
+	    xrr_output_info_get_geometry (output, &output_x, &output_y, NULL, NULL);
 
 	    foo_scroll_area_begin_grab (area, on_output_event, data);
 
@@ -1525,7 +1555,7 @@ on_output_event (FooScrollArea      *area,
 	    info->output_x = output_x;
 	    info->output_y = output_y;
 
-	    g_object_set_data (G_OBJECT (output), "grab-info", info);
+	    xrr_output_info_set_grab_info (output, info);
 	}
 
 	foo_scroll_area_invalidate (area);
@@ -1534,7 +1564,7 @@ on_output_event (FooScrollArea      *area,
     {
 	if (foo_scroll_area_is_grabbed (area))
 	{
-	    GrabInfo *info = g_object_get_data (G_OBJECT (output), "grab-info");
+	    GrabInfo *info = xrr_output_info_get_grab_info (output);
 	    double scale = compute_scale (app);
 	    int old_x, old_y;
 	    int width, height;
@@ -1542,11 +1572,11 @@ on_output_event (FooScrollArea      *area,
 	    guint i;
 	    GArray *edges, *snaps, *new_edges;
 
-	    mate_rr_output_info_get_geometry (output, &old_x, &old_y, &width, &height);
+	    xrr_output_info_get_geometry (output, &old_x, &old_y, &width, &height);
 	    new_x = info->output_x + (int) ((double)(event->x - info->grab_x) / scale);
 	    new_y = info->output_y + (int) ((double)(event->y - info->grab_y) / scale);
 
-	    mate_rr_output_info_set_geometry (output, new_x, new_y, width, height);
+	    xrr_output_info_set_geometry (output, new_x, new_y, width, height);
 
 	    edges = g_array_new (TRUE, TRUE, sizeof (Edge));
 	    snaps = g_array_new (TRUE, TRUE, sizeof (Snap));
@@ -1557,26 +1587,26 @@ on_output_event (FooScrollArea      *area,
 
 	    g_array_sort (snaps, compare_snaps);
 
-	    mate_rr_output_info_set_geometry (output, new_x, new_y, width, height);
+	    xrr_output_info_set_geometry (output, new_x, new_y, width, height);
 
 	    for (i = 0; i < snaps->len; ++i)
 	    {
 		Snap *snap = &(g_array_index (snaps, Snap, i));
 		GArray *new_edges = g_array_new (TRUE, TRUE, sizeof (Edge));
 
-		mate_rr_output_info_set_geometry (output, new_x + snap->dx, new_y + snap->dy, width, height);
+		xrr_output_info_set_geometry (output, new_x + snap->dx, new_y + snap->dy, width, height);
 
 		g_array_set_size (new_edges, 0);
 		list_edges (app->current_configuration, new_edges);
 
-		if (mate_rr_config_is_aligned (app->current_configuration, new_edges))
+		if (xrr_config_is_aligned (app->current_configuration, new_edges))
 		{
 		    g_array_free (new_edges, TRUE);
 		    break;
 		}
 		else
 		{
-		    mate_rr_output_info_set_geometry (output, info->output_x, info->output_y, width, height);
+		    xrr_output_info_set_geometry (output, info->output_x, info->output_y, width, height);
 		}
 	    }
 
@@ -1589,8 +1619,8 @@ on_output_event (FooScrollArea      *area,
 		foo_scroll_area_end_grab (area);
 		set_monitors_tooltip (app, FALSE);
 
-		g_free (g_object_get_data (G_OBJECT (output), "grab-info"));
-		g_object_set_data (G_OBJECT (output), "grab-info", NULL);
+		g_free (xrr_output_info_get_grab_info (output));
+		xrr_output_info_set_grab_info (output, NULL);
 
 #if 0
 		g_debug ("new position: %d %d %d %d", output->x, output->y, output->width, output->height);
@@ -1616,12 +1646,12 @@ on_canvas_event (FooScrollArea *area,
 
 static PangoLayout *
 get_display_name (App *app,
-		  MateRROutputInfo *output)
+		  XrrOutputInfo *output)
 {
     char *text;
     PangoLayout * layout;
 
-    if (mate_rr_config_get_clone (app->current_configuration)) {
+    if (xrr_config_get_clone (app->current_configuration)) {
     /* Translators:  this is the feature where what you see on your laptop's
      * screen is the same as your external monitor.  Here, "Mirror" is being
      * used as an adjective, not as a verb.  For example, the Spanish
@@ -1630,7 +1660,7 @@ get_display_name (App *app,
         text = g_strdup_printf (_("Mirror Screens"));
     }
     else {
-        text = g_strdup_printf ("<b>%s</b>\n<small>%s</small>", mate_rr_output_info_get_display_name (output), mate_rr_output_info_get_name (output));
+        text = g_strdup_printf ("<b>%s</b>\n<small>%s</small>", xrr_output_info_get_display_name (output), xrr_output_info_get_name (output));
     }
     layout = gtk_widget_create_pango_layout (GTK_WIDGET (app->area), text);
     pango_layout_set_markup (layout, text, -1);
@@ -1663,6 +1693,11 @@ paint_background (FooScrollArea *area,
                            NULL);
     gtk_style_context_restore (widget_style);
     gdk_cairo_set_source_rgba(cr, base_color);
+
+    dark_color = *base_color;
+    dark_color.red *= 0.7;
+    dark_color.green *= 0.7;
+    dark_color.blue *= 0.7;
     gdk_rgba_free (base_color);
 
     cairo_rectangle (cr,
@@ -1673,12 +1708,6 @@ paint_background (FooScrollArea *area,
 
     foo_scroll_area_add_input_from_fill (area, cr, on_canvas_event, NULL);
 
-    gtk_style_context_save (widget_style);
-    gtk_style_context_set_state (widget_style, GTK_STATE_FLAG_SELECTED);
-    mate_desktop_gtk_style_get_dark_color (widget_style,
-                                           gtk_style_context_get_state (widget_style),
-                                           &dark_color);
-    gtk_style_context_restore (widget_style);
     gdk_cairo_set_source_rgba (cr, &dark_color);
 
     cairo_stroke (cr);
@@ -1693,10 +1722,10 @@ paint_output (App     *app,
     double scale = compute_scale (app);
     double x, y;
     int output_x, output_y;
-    MateRRRotation rotation;
+    XrrRotation rotation;
     int total_w, total_h;
     GList *connected_outputs = list_connected_outputs (app, &total_w, &total_h);
-    MateRROutputInfo *output = g_list_nth_data (connected_outputs, i);
+    XrrOutputInfo *output = g_list_nth_data (connected_outputs, i);
     PangoLayout *layout = get_display_name (app, output);
     PangoRectangle ink_extent, log_extent;
     GdkRectangle viewport;
@@ -1719,7 +1748,7 @@ paint_output (App     *app,
     viewport.height -= 2 * MARGIN;
     viewport.width -= 2 * MARGIN;
 
-    mate_rr_output_info_get_geometry (output, &output_x, &output_y, NULL, NULL);
+    xrr_output_info_get_geometry (output, &output_x, &output_y, NULL, NULL);
     x = output_x * scale + MARGIN + (viewport.width - total_w * scale) / 2.0;
     y = output_y * scale + MARGIN + (viewport.height - total_h * scale) / 2.0;
 
@@ -1737,11 +1766,11 @@ paint_output (App     *app,
 
     /* rotation is already applied in get_geometry */
 
-    rotation = mate_rr_output_info_get_rotation (output);
-    if (rotation & MATE_RR_REFLECT_X)
+    rotation = xrr_output_info_get_rotation (output);
+    if (rotation & XRR_REFLECT_X)
 	cairo_scale (cr, -1, 1);
 
-    if (rotation & MATE_RR_REFLECT_Y)
+    if (rotation & XRR_REFLECT_Y)
 	cairo_scale (cr, 1, -1);
 
     cairo_translate (cr,
@@ -1751,12 +1780,12 @@ paint_output (App     *app,
     cairo_rectangle (cr, x, y, w * scale + 0.5, h * scale + 0.5);
     cairo_clip_preserve (cr);
 
-    mate_rr_labeler_get_rgba_for_output (app->labeler, output, &output_color);
+    xrr_labeler_get_rgba_for_output (app->labeler, output, &output_color);
     r = output_color.red;
     g = output_color.green;
     b = output_color.blue;
 
-    if (!mate_rr_output_info_is_active (output))
+    if (!xrr_output_info_is_active (output))
     {
 	/* If the output is turned off, just darken the selected color */
 	r *= 0.2;
@@ -1802,7 +1831,7 @@ paint_output (App     *app,
 
     cairo_scale (cr, factor, factor);
 
-    if (mate_rr_output_info_is_active (output))
+    if (xrr_output_info_is_active (output))
 	cairo_set_source_rgb (cr, 0.0, 0.0, 0.0);
     else
 	cairo_set_source_rgb (cr, 1.0, 1.0, 1.0);
@@ -1844,7 +1873,7 @@ on_area_paint (FooScrollArea *area,
         if ((pos = g_list_position (connected_outputs, list)) != -1)
             paint_output (app, cr, (guint) pos);
 
-        if (mate_rr_config_get_clone (app->current_configuration))
+        if (xrr_config_get_clone (app->current_configuration))
             break;
     }
 
@@ -1885,21 +1914,21 @@ make_text_combo (GtkWidget *widget, int sort_column)
 }
 
 static void
-compute_virtual_size_for_configuration (MateRRConfig *config, int *ret_width, int *ret_height)
+compute_virtual_size_for_configuration (XrrConfig *config, int *ret_width, int *ret_height)
 {
     int i;
     int width, height;
     int output_x, output_y, output_width, output_height;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     width = height = 0;
 
-    outputs = mate_rr_config_get_outputs (config);
+    outputs = xrr_config_get_outputs (config);
     for (i = 0; outputs[i] != NULL; i++)
     {
-	if (mate_rr_output_info_is_active (outputs[i]))
+	if (xrr_output_info_is_active (outputs[i]))
 	{
-	    mate_rr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
+	    xrr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
 	    width = MAX (width, output_x + output_width);
 	    height = MAX (height, output_y + output_height);
 	}
@@ -1918,7 +1947,7 @@ check_required_virtual_size (App *app)
 
     compute_virtual_size_for_configuration (app->current_configuration, &req_width, &req_height);
 
-    mate_rr_screen_get_ranges (app->screen, &min_width, &max_width, &min_height, &max_height);
+    xrr_screen_get_ranges (app->screen, &min_width, &max_width, &min_height, &max_height);
 
 #if 0
     g_debug ("X Server supports:");
@@ -1931,31 +1960,24 @@ check_required_virtual_size (App *app)
     if (!(min_width <= req_width && req_width <= max_width
 	  && min_height <= req_height && req_height <= max_height))
     {
-	/* FIXME: present a useful dialog, maybe even before the user tries to Apply */
-#if 0
-	g_debug ("Your X server needs a larger Virtual size!");
-#endif
+        char *primary = g_strdup_printf (_("Virtual screen size too large"));
+        char *secondary = g_strdup_printf (_("The requested screen size (%dx%d) exceeds the X server's maximum (%dx%d).\n"
+                                             "Some configurations may not work correctly."),
+                                           req_width, req_height, max_width, max_height);
+        error_message (app, primary, secondary);
+        g_free (primary);
+        g_free (secondary);
     }
 }
 
 static gboolean
 sanitize_and_save_configuration (App *app)
 {
-    GError *error;
-
-    mate_rr_config_sanitize (app->current_configuration);
+    xrr_config_sanitize (app->current_configuration);
 
     check_required_virtual_size (app);
 
     foo_scroll_area_invalidate (FOO_SCROLL_AREA (app->area));
-
-    error = NULL;
-    if (!mate_rr_config_save (app->current_configuration, &error))
-    {
-	error_message (app, _("Could not save the monitor configuration"), error->message);
-	g_error_free (error);
-	return FALSE;
-    }
 
     return TRUE;
 }
@@ -1969,7 +1991,7 @@ apply (App *app)
 	return;
 
     /* Apply the configuration directly to the X server */
-    if (!mate_rr_config_apply_with_time (app->current_configuration,
+    if (!xrr_config_apply_with_time (app->current_configuration,
                                          app->screen,
                                          app->apply_button_clicked_timestamp,
                                          &error))
@@ -1987,12 +2009,15 @@ on_detect_displays (GtkWidget *widget, gpointer data)
     GError *error;
 
     error = NULL;
-    if (!mate_rr_screen_refresh (app->screen, &error)) {
+    if (!xrr_screen_refresh (app->screen, &error)) {
 	if (error) {
 	    error_message (app, _("Could not detect displays"), error->message);
 	    g_error_free (error);
 	}
+	return;
     }
+
+    on_screen_changed (app->screen, app);
 }
 
 static void
@@ -2000,40 +2025,40 @@ set_primary (GtkWidget *widget, gpointer data)
 {
     App *app = data;
     int i;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     if (!app->current_output)
         return;
 
-    outputs = mate_rr_config_get_outputs (app->current_configuration);
+    outputs = xrr_config_get_outputs (app->current_configuration);
     for (i=0; outputs[i]!=NULL; i++) {
-        mate_rr_output_info_set_primary (outputs[i], outputs[i] == app->current_output);
+        xrr_output_info_set_primary (outputs[i], outputs[i] == app->current_output);
     }
 
-    gtk_widget_set_sensitive (app->primary_button, !mate_rr_output_info_get_primary(app->current_output));
+    gtk_widget_set_sensitive (app->primary_button, !xrr_output_info_get_primary(app->current_output));
 }
 
-static MateRROutputInfo *
-get_nearest_output (MateRRConfig *configuration, int x, int y)
+static XrrOutputInfo *
+get_nearest_output (XrrConfig *configuration, int x, int y)
 {
     int i;
     int nearest_index;
     int nearest_dist;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     nearest_index = -1;
     nearest_dist = G_MAXINT;
 
-    outputs = mate_rr_config_get_outputs (configuration);
+    outputs = xrr_config_get_outputs (configuration);
     for (i = 0; outputs[i] != NULL; i++)
     {
 	int dist_x, dist_y;
 	int output_x, output_y, output_width, output_height;
 
-	if (!(mate_rr_output_info_is_connected(outputs[i]) && mate_rr_output_info_is_active (outputs[i])))
+	if (!(xrr_output_info_is_connected(outputs[i]) && xrr_output_info_is_active (outputs[i])))
 	    continue;
 
-	mate_rr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
+	xrr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
 	if (x < output_x)
 	    dist_x = output_x - x;
 	else if (x >= output_x + output_width)
@@ -2065,14 +2090,14 @@ get_nearest_output (MateRRConfig *configuration, int x, int y)
 /* Gets the output that contains the largest intersection with the window.
  * Logic stolen from gdk_screen_get_monitor_at_window().
  */
-static MateRROutputInfo *
-get_output_for_window (MateRRConfig *configuration, GdkWindow *window)
+static XrrOutputInfo *
+get_output_for_window (XrrConfig *configuration, GdkWindow *window)
 {
     GdkRectangle win_rect;
     int i;
     int largest_area;
     int largest_index;
-    MateRROutputInfo **outputs;
+    XrrOutputInfo **outputs;
 
     gdk_window_get_geometry (window, &win_rect.x, &win_rect.y, &win_rect.width, &win_rect.height);
     gdk_window_get_origin (window, &win_rect.x, &win_rect.y);
@@ -2080,14 +2105,14 @@ get_output_for_window (MateRRConfig *configuration, GdkWindow *window)
     largest_area = 0;
     largest_index = -1;
 
-    outputs = mate_rr_config_get_outputs (configuration);
+    outputs = xrr_config_get_outputs (configuration);
     for (i = 0; outputs[i] != NULL; i++)
     {
 	GdkRectangle output_rect, intersection;
 
-	mate_rr_output_info_get_geometry (outputs[i], &output_rect.x, &output_rect.y, &output_rect.width, &output_rect.height);
+	xrr_output_info_get_geometry (outputs[i], &output_rect.x, &output_rect.y, &output_rect.width, &output_rect.height);
 
-	if (mate_rr_output_info_is_connected (outputs[i]) && gdk_rectangle_intersect (&win_rect, &output_rect, &intersection))
+	if (xrr_output_info_is_connected (outputs[i]) && gdk_rectangle_intersect (&win_rect, &output_rect, &intersection))
 	{
 	    int area;
 
@@ -2163,19 +2188,28 @@ run_application (App *app)
 
     builder = gtk_builder_new_from_resource ("/org/mate/mcc/display/display-capplet.ui");
 
-    app->screen = mate_rr_screen_new (gdk_screen_get_default (), &error);
-    g_signal_connect (app->screen, "changed", G_CALLBACK (on_screen_changed), app);
+    app->gdk_screen = gdk_screen_get_default ();
+    app->screen = xrr_screen_new (app->gdk_screen, &error);
     if (!app->screen)
     {
-	error_message (NULL, _("Could not get screen information"), error->message);
-	g_error_free (error);
+	error_message (NULL, _("Could not get screen information"),
+		       error ? error->message : _("Unknown error"));
+	if (error)
+	    g_error_free (error);
 	g_object_unref (builder);
 	return;
     }
 
+    app->monitors_changed_id = g_signal_connect (app->gdk_screen, "monitors-changed",
+						  G_CALLBACK (on_monitors_changed), app);
+
     app->dialog = _gtk_builder_get_widget (builder, "dialog");
+    gtk_window_set_application (GTK_WINDOW (app->dialog), app->application);
     g_signal_connect_after (app->dialog, "map-event",
 			    G_CALLBACK (dialog_map_event_cb), app);
+
+    /* Ensure the App structure is freed when the dialog is destroyed */
+    g_signal_connect (app->dialog, "destroy", G_CALLBACK (on_dialog_destroy), app);
 
     gtk_window_set_default_icon_name ("preferences-desktop-display");
     gtk_window_set_icon_name (GTK_WINDOW (app->dialog),
@@ -2282,27 +2316,46 @@ restart:
     }
 
     gtk_widget_destroy (app->dialog);
-    g_object_unref (app->screen);
 }
+
+static void
+app_activate (GtkApplication *gtk_app, gpointer user_data)
+{
+    App *app;
+
+    /* Check if we already have a running instance */
+    app = g_object_get_data (G_OBJECT (gtk_app), "app");
+    if (app && app->dialog) {
+        gtk_window_present (GTK_WINDOW (app->dialog));
+        return;
+    }
+
+    /* Create new instance */
+    app = g_new0 (App, 1);
+    app->application = gtk_app;
+    /* Store it on the application */
+    g_object_set_data (G_OBJECT (gtk_app), "app", app);
+    run_application (app);
+}
+
 
 int
 main (int argc, char **argv)
 {
-    App *app;
+    GtkApplication *gtk_app;
+    int status;
 
 #ifdef ENABLE_NLS
-    bindtextdomain (GETTEXT_PACKAGE, MATELOCALEDIR);
+    bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
     bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
     textdomain (GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
 
-    gtk_init (&argc, &argv);
+    gtk_app = gtk_application_new ("org.mate.display-properties",
+                                   G_APPLICATION_DEFAULT_FLAGS);
+    g_signal_connect (gtk_app, "activate", G_CALLBACK (app_activate), NULL);
+    status = g_application_run (G_APPLICATION (gtk_app), argc, argv);
+    g_object_unref (gtk_app);
 
-    app = g_new0 (App, 1);
-
-    run_application (app);
-
-    g_free (app);
-
-    return 0;
+    return status;
 }

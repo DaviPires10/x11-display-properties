@@ -1,5 +1,6 @@
 sources = files(
   'xrandr-capplet.c',
+  'rr.c',
   'scrollarea.c',
 )
 

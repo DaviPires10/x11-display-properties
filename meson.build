@@ -36,7 +36,6 @@ add_project_arguments(common_flags, language: 'c')
 gtk_dep = dependency('gtk+-3.0', version: '>= 3.22.0')
 gio_dep = dependency('gio-2.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.64.0')
-mate_desktop_dep = dependency('mate-desktop-2.0', version: '>= 1.27.1')
 x11_dep = dependency('x11')
 xrandr_dep = dependency('xrandr')
 
@@ -44,16 +43,14 @@ common_deps = [
     gtk_dep,
     gio_dep,
     glib_dep,
-    mate_desktop_dep,
     x11_dep,
     xrandr_dep,
 ]
 
 cflags = [
-  '-DDATADIR="@0@"'.format(datadir),
-  '-DMATECC_DATA_DIR="@0@"'.format(pkgdatadir),
-  '-DSBINDIR="@0@"'.format(sbindir),
-  '-DMATELOCALEDIR="@0@"'.format(localedir),
+      '-DDATADIR="@0@"'.format(datadir),
+    '-DSBINDIR="@0@"'.format(sbindir),
+    '-DLOCALEDIR="@0@"'.format(localedir),
 ]
 
 i18n = import('i18n')
@@ -82,6 +79,6 @@ summary = [
   '  sbindir:        @0@'.format(sbindir),
   '  datadir:        @0@'.format(datadir),
   '  desktopdir:     @0@'.format(desktopdir),
-  '  dependencies:   gtk+-3.0, gio-2.0, glib-2.0, mate-desktop-2.0, x11, xrandr'
+  '  dependencies:   gtk+-3.0, gio-2.0, glib-2.0, x11, xrandr'
 ]
 message('\n'.join(summary))
