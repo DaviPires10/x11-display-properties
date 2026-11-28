@@ -683,8 +683,17 @@ compute_virtual_size (XrrConfig *config, int *width, int *height)
 
         if (info->active)
         {
-            *width = MAX (*width, info->x + info->width);
-            *height = MAX (*height, info->y + info->height);
+            int w = info->width;
+            int h = info->height;
+
+            if (info->rotation & (XRR_ROTATION_90 | XRR_ROTATION_270))
+            {
+                w = info->height;
+                h = info->width;
+            }
+
+            *width = MAX (*width, info->x + w);
+            *height = MAX (*height, info->y + h);
         }
     }
 }

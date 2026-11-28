@@ -1928,7 +1928,18 @@ compute_virtual_size_for_configuration (XrrConfig *config, int *ret_width, int *
     {
 	if (xrr_output_info_is_active (outputs[i]))
 	{
+	    XrrRotation rotation;
+
 	    xrr_output_info_get_geometry (outputs[i], &output_x, &output_y, &output_width, &output_height);
+
+	    rotation = xrr_output_info_get_rotation (outputs[i]);
+	    if (rotation & (XRR_ROTATION_90 | XRR_ROTATION_270))
+	    {
+		int tmp = output_width;
+		output_width = output_height;
+		output_height = tmp;
+	    }
+
 	    width = MAX (width, output_x + output_width);
 	    height = MAX (height, output_y + output_height);
 	}
