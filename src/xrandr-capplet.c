@@ -66,6 +66,7 @@ struct App
 
     GtkWidget      *area;
     gboolean	    ignore_gui_changes;
+    gboolean        initial_config_done;
 };
 
 static void rebuild_gui (App *app);
@@ -135,6 +136,256 @@ idle_free (gchar *s)
     return s;
 }
 
+static char *
+get_saved_config_path (void)
+{
+    return g_build_filename (g_get_user_config_dir (),
+                             "x11-display-properties",
+                             "monitors.xml",
+                             NULL);
+}
+
+static const char *
+lookup_attribute (const char **names, const char **values, const char *name)
+{
+    int i;
+
+    for (i = 0; names[i]; i++)
+    {
+        if (strcmp (names[i], name) == 0)
+            return values[i];
+    }
+
+    return NULL;
+}
+
+static XrrOutputInfo *
+find_output_by_name (App *app, const char *name)
+{
+    XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
+    int i;
+
+    if (!name)
+        return NULL;
+
+    for (i = 0; outputs[i]; i++)
+    {
+        if (g_strcmp0 (xrr_output_info_get_name (outputs[i]), name) == 0)
+            return outputs[i];
+    }
+
+    return NULL;
+}
+
+static void
+saved_config_start_element (GMarkupParseContext *context,
+                            const gchar         *element_name,
+                            const gchar        **attribute_names,
+                            const gchar        **attribute_values,
+                            gpointer             user_data,
+                            GError             **error)
+{
+    App *app = user_data;
+    XrrOutputInfo *info;
+    const char *name;
+    const char *model;
+    const char *value;
+
+    if (strcmp (element_name, "monitor") != 0)
+        return;
+
+    name = lookup_attribute (attribute_names, attribute_values, "name");
+    info = find_output_by_name (app, name);
+
+    if (!info || !xrr_output_info_is_connected (info))
+        return;
+
+    model = lookup_attribute (attribute_names, attribute_values, "model");
+    if (model && g_strcmp0 (model, xrr_output_info_get_display_name (info)) != 0)
+        return;
+
+    value = lookup_attribute (attribute_names, attribute_values, "x");
+    {
+        int x = value ? atoi (value) : 0;
+        int y = 0;
+        int width = xrr_output_info_get_preferred_width (info);
+        int height = xrr_output_info_get_preferred_height (info);
+        XrrRotation rotation = XRR_ROTATION_0;
+
+        value = lookup_attribute (attribute_names, attribute_values, "y");
+        if (value)
+            y = atoi (value);
+
+        value = lookup_attribute (attribute_names, attribute_values, "width");
+        if (value)
+            width = atoi (value);
+
+        value = lookup_attribute (attribute_names, attribute_values, "height");
+        if (value)
+            height = atoi (value);
+
+        value = lookup_attribute (attribute_names, attribute_values, "rotation");
+        if (value)
+            rotation = (XrrRotation) atoi (value);
+
+        if (width > 0 && height > 0)
+            xrr_output_info_set_geometry (info, x, y, width, height);
+
+        xrr_output_info_set_rotation (info, rotation);
+
+        value = lookup_attribute (attribute_names, attribute_values, "rate");
+        if (value)
+            xrr_output_info_set_refresh_rate (info, atoi (value));
+
+        value = lookup_attribute (attribute_names, attribute_values, "primary");
+        if (value)
+            xrr_output_info_set_primary (info, strcmp (value, "true") == 0);
+
+        value = lookup_attribute (attribute_names, attribute_values, "active");
+        if (value)
+            xrr_output_info_set_active (info, strcmp (value, "true") == 0);
+    }
+}
+
+static void
+load_saved_configuration (App *app)
+{
+    static const GMarkupParser parser = {
+        saved_config_start_element, NULL, NULL, NULL, NULL
+    };
+    GMarkupParseContext *context;
+    char *path = get_saved_config_path ();
+    char *contents = NULL;
+    gsize length;
+
+    if (!g_file_get_contents (path, &contents, &length, NULL))
+    {
+        g_free (path);
+        return;
+    }
+
+    context = g_markup_parse_context_new (&parser, 0, app, NULL);
+    g_markup_parse_context_parse (context, contents, length, NULL);
+    g_markup_parse_context_free (context);
+
+    g_free (contents);
+    g_free (path);
+}
+
+static gboolean
+output_in_config (XrrConfig *config, const char *name)
+{
+    XrrOutputInfo **outputs;
+    int i;
+
+    if (!config)
+        return FALSE;
+
+    outputs = xrr_config_get_outputs (config);
+    for (i = 0; outputs[i]; i++)
+    {
+        if (g_strcmp0 (xrr_output_info_get_name (outputs[i]), name) == 0)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
+static void
+enable_new_outputs (App *app, XrrConfig *previous)
+{
+    XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
+    int right = 0;
+    int i;
+
+    for (i = 0; outputs[i]; i++)
+    {
+        int x, y, width, height;
+
+        if (!xrr_output_info_is_active (outputs[i]))
+            continue;
+
+        xrr_output_info_get_geometry (outputs[i], &x, &y, &width, &height);
+        right = MAX (right, x + width);
+    }
+
+    for (i = 0; outputs[i]; i++)
+    {
+        int width, height, rate;
+
+        if (!xrr_output_info_is_connected (outputs[i]) ||
+            xrr_output_info_is_active (outputs[i]) ||
+            output_in_config (previous, xrr_output_info_get_name (outputs[i])))
+            continue;
+
+        width = xrr_output_info_get_preferred_width (outputs[i]);
+        height = xrr_output_info_get_preferred_height (outputs[i]);
+
+        if (width <= 0 || height <= 0)
+            continue;
+
+        xrr_output_info_set_active (outputs[i], TRUE);
+        xrr_output_info_set_geometry (outputs[i], right, 0, width, height);
+
+        rate = xrr_output_info_get_preferred_refresh_rate (outputs[i]);
+        if (rate > 0)
+            xrr_output_info_set_refresh_rate (outputs[i], rate);
+
+        right += width;
+    }
+}
+
+static void
+save_configuration (App *app)
+{
+    XrrOutputInfo **outputs = xrr_config_get_outputs (app->current_configuration);
+    GString *xml;
+    char *path;
+    char *directory;
+    int i;
+
+    xml = g_string_new ("<?xml version=\"1.0\"?>\n<monitors>\n");
+
+    for (i = 0; outputs[i]; i++)
+    {
+        XrrOutputInfo *info = outputs[i];
+        char *name;
+        char *model;
+        int x, y, width, height;
+
+        if (!xrr_output_info_is_connected (info))
+            continue;
+
+        name = g_markup_escape_text (xrr_output_info_get_name (info), -1);
+        model = g_markup_escape_text (xrr_output_info_get_display_name (info), -1);
+        xrr_output_info_get_geometry (info, &x, &y, &width, &height);
+
+        g_string_append_printf (xml,
+            "  <monitor name=\"%s\" model=\"%s\" x=\"%d\" y=\"%d\" "
+            "width=\"%d\" height=\"%d\" rate=\"%d\" rotation=\"%d\" "
+            "primary=\"%s\" active=\"%s\"/>\n",
+            name, model, x, y, width, height,
+            xrr_output_info_get_refresh_rate (info),
+            (int) xrr_output_info_get_rotation (info),
+            xrr_output_info_get_primary (info) ? "true" : "false",
+            xrr_output_info_is_active (info) ? "true" : "false");
+
+        g_free (model);
+        g_free (name);
+    }
+
+    g_string_append (xml, "</monitors>\n");
+
+    path = get_saved_config_path ();
+    directory = g_path_get_dirname (path);
+    g_mkdir_with_parents (directory, 0700);
+    g_file_set_contents (path, xml->str, xml->len, NULL);
+
+    g_free (directory);
+    g_free (path);
+    g_string_free (xml, TRUE);
+}
+
 static gboolean
 on_monitors_changed_idle (gpointer data)
 {
@@ -163,16 +414,28 @@ static void
 on_screen_changed (XrrScreen *scr,
 		   gpointer data)
 {
+    XrrConfig *previous;
     XrrConfig *current;
     App *app = data;
 
+    previous = app->current_configuration;
     current = xrr_config_new_current (app->screen, NULL);
-
-    if (app->current_configuration)
-	xrr_config_free (app->current_configuration);
 
     app->current_configuration = current;
     app->current_output = NULL;
+
+    if (!app->initial_config_done)
+    {
+	load_saved_configuration (app);
+	app->initial_config_done = TRUE;
+    }
+    else
+    {
+	enable_new_outputs (app, previous);
+    }
+
+    if (previous)
+	xrr_config_free (previous);
 
     if (app->labeler) {
 	xrr_labeler_hide (app->labeler);
@@ -1959,7 +2222,7 @@ compute_virtual_size_for_configuration (XrrConfig *config, int *ret_width, int *
     *ret_height = height;
 }
 
-static void
+static gboolean
 check_required_virtual_size (App *app)
 {
     int req_width, req_height;
@@ -1988,15 +2251,20 @@ check_required_virtual_size (App *app)
         error_message (app, primary, secondary);
         g_free (primary);
         g_free (secondary);
+
+        return FALSE;
     }
+
+    return TRUE;
 }
 
 static gboolean
-sanitize_and_save_configuration (App *app)
+sanitize_configuration (App *app)
 {
     xrr_config_sanitize (app->current_configuration);
 
-    check_required_virtual_size (app);
+    if (!check_required_virtual_size (app))
+        return FALSE;
 
     foo_scroll_area_invalidate (FOO_SCROLL_AREA (app->area));
 
@@ -2008,7 +2276,7 @@ apply (App *app)
 {
     GError *error = NULL;
 
-    if (!sanitize_and_save_configuration (app))
+    if (!sanitize_configuration (app))
 	return;
 
     /* Apply the configuration directly to the X server */
@@ -2021,6 +2289,8 @@ apply (App *app)
         g_error_free (error);
         return;
     }
+
+    save_configuration (app);
 }
 
 static void

@@ -68,6 +68,7 @@ struct _XrrOutputInfo
     XrrRotation rotation;
     int         preferred_width;
     int         preferred_height;
+    int         preferred_rate;
     gpointer    grab_info;
 };
 
@@ -568,6 +569,7 @@ xrr_config_new_current (XrrScreen *screen, GError **error)
             {
                 info->preferred_width = preferred->width;
                 info->preferred_height = preferred->height;
+                info->preferred_rate = preferred->freq;
             }
         }
 
@@ -575,6 +577,7 @@ xrr_config_new_current (XrrScreen *screen, GError **error)
         {
             info->preferred_width = output->modes[0]->width;
             info->preferred_height = output->modes[0]->height;
+            info->preferred_rate = output->modes[0]->freq;
         }
 
         config->outputs[i] = info;
@@ -1324,6 +1327,14 @@ xrr_output_info_get_preferred_height (XrrOutputInfo *info)
     g_return_val_if_fail (info != NULL, 0);
 
     return info->preferred_height;
+}
+
+int
+xrr_output_info_get_preferred_refresh_rate (XrrOutputInfo *info)
+{
+    g_return_val_if_fail (info != NULL, 0);
+
+    return info->preferred_rate;
 }
 
 gpointer

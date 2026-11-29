@@ -110,6 +110,7 @@ void     xrr_output_info_set_primary (XrrOutputInfo *info, gboolean primary);
 
 int xrr_output_info_get_preferred_width  (XrrOutputInfo *info);
 int xrr_output_info_get_preferred_height (XrrOutputInfo *info);
+int xrr_output_info_get_preferred_refresh_rate (XrrOutputInfo *info);
 
 gpointer xrr_output_info_get_grab_info (XrrOutputInfo *info);
 void     xrr_output_info_set_grab_info (XrrOutputInfo *info, gpointer grab_info);
