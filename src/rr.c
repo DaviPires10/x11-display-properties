@@ -9,6 +9,7 @@
  * (at your option) any later version.
  */
 
+#include <math.h>
 #include <string.h>
 
 #include <gtk/gtk.h>
@@ -113,58 +114,115 @@ mode_frequency (const XRRModeInfo *info)
     return (int) (info->dotClock / ((double) info->hTotal * info->vTotal) + 0.5);
 }
 
+static GHashTable *pnp_ids = NULL;
+static gboolean pnp_ids_loaded = FALSE;
+
+static void
+load_pnp_ids (void)
+{
+    static const char *paths[] = {
+        "/usr/share/hwdata/pnp.ids",
+        "/usr/share/misc/pnp.ids",
+        NULL
+    };
+    guint p;
+
+    pnp_ids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+
+    for (p = 0; paths[p]; p++)
+    {
+        char *contents = NULL;
+        char **lines;
+        int i;
+
+        if (!g_file_get_contents (paths[p], &contents, NULL, NULL))
+            continue;
+
+        lines = g_strsplit (contents, "\n", -1);
+        for (i = 0; lines[i]; i++)
+        {
+            if (lines[i][0] && lines[i][1] && lines[i][2] &&
+                lines[i][3] == '\t' && lines[i][4])
+                g_hash_table_insert (pnp_ids,
+                                     g_strndup (lines[i], 3),
+                                     g_strdup (lines[i] + 4));
+        }
+
+        g_strfreev (lines);
+        g_free (contents);
+        break;
+    }
+
+    pnp_ids_loaded = TRUE;
+}
+
 static char *
 get_edid_display_name (Display *dpy, RROutput xid)
 {
+    static const unsigned char header[8] =
+        { 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00 };
     Atom edid_atom;
     Atom actual_type;
     int actual_format;
     unsigned long nitems, bytes_after;
-    unsigned char *prop = NULL;
-    char *result = NULL;
+    unsigned char *edid = NULL;
+    char vendor_code[4];
+    const char *vendor;
+    int width_mm = -1;
+    int height_mm = -1;
+    int inches = -1;
 
     edid_atom = XInternAtom (dpy, "EDID", False);
 
     if (XRRGetOutputProperty (dpy, xid, edid_atom, 0, 128, False, False,
                               AnyPropertyType, &actual_type, &actual_format,
-                              &nitems, &bytes_after, &prop) == Success &&
-        prop != NULL && nitems >= 128)
+                              &nitems, &bytes_after, &edid) != Success ||
+        edid == NULL || nitems < 128 ||
+        memcmp (edid, header, sizeof (header)) != 0)
     {
-        int i;
-        int offset = -1;
+        if (edid)
+            XFree (edid);
 
-        for (i = 54; i <= 108; i += 18)
-        {
-            if (prop[i] == 0 && prop[i + 1] == 0 && prop[i + 2] == 0 &&
-                prop[i + 3] == 0xFC)
-            {
-                offset = i + 5;
-                break;
-            }
-        }
-
-        if (offset >= 0)
-        {
-            char name[14];
-            int len;
-
-            memcpy (name, prop + offset, 13);
-            name[13] = '\0';
-
-            len = strlen (name);
-            while (len > 0 && (name[len - 1] == '\n' || name[len - 1] == ' ' ||
-                               name[len - 1] == '\r'))
-                name[--len] = '\0';
-
-            if (name[0] != '\0')
-                result = g_strdup (name);
-        }
+        return NULL;
     }
 
-    if (prop)
-        XFree (prop);
+    vendor_code[0] = ((edid[0x08] >> 2) & 0x1f) + 'A' - 1;
+    vendor_code[1] = (((edid[0x08] & 0x03) << 3) |
+                      ((edid[0x09] >> 5) & 0x07)) + 'A' - 1;
+    vendor_code[2] = (edid[0x09] & 0x1f) + 'A' - 1;
+    vendor_code[3] = '\0';
 
-    return result;
+    if (edid[0x15] != 0 && edid[0x16] != 0)
+    {
+        width_mm = 10 * edid[0x15];
+        height_mm = 10 * edid[0x16];
+    }
+    else if (edid[54 + 12] != 0 && edid[54 + 13] != 0)
+    {
+        width_mm = edid[54 + 12];
+        height_mm = edid[54 + 13];
+    }
+
+    XFree (edid);
+
+    if (!pnp_ids_loaded)
+        load_pnp_ids ();
+
+    vendor = pnp_ids ? g_hash_table_lookup (pnp_ids, vendor_code) : NULL;
+    if (!vendor)
+        vendor = vendor_code;
+
+    if (width_mm > 0 && height_mm > 0)
+    {
+        double diagonal = sqrt (width_mm * width_mm + height_mm * height_mm);
+
+        inches = (int) (diagonal / 25.4 + 0.5);
+    }
+
+    if (inches > 0)
+        return g_strdup_printf ("%s %d\"", vendor, inches);
+
+    return g_strdup (vendor);
 }
 
 static void

@@ -38,6 +38,7 @@ gio_dep = dependency('gio-2.0')
 glib_dep = dependency('glib-2.0', version: '>= 2.64.0')
 x11_dep = dependency('x11')
 xrandr_dep = dependency('xrandr')
+m_dep = cc.find_library('m', required : false)
 
 common_deps = [
     gtk_dep,
@@ -46,6 +47,10 @@ common_deps = [
     x11_dep,
     xrandr_dep,
 ]
+
+if m_dep.found()
+  common_deps += m_dep
+endif
 
 cflags = [
       '-DDATADIR="@0@"'.format(datadir),
