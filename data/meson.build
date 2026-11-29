@@ -1,6 +1,6 @@
 resources = gnome.compile_resources(
-  'mate-display-properties-resources',
-  'org.mate.mcc.display.gresource.xml',
+  'x11-display-properties-resources',
+  'x11-display-properties.gresource.xml',
   source_dir: meson.current_source_dir(),
   c_name: 'display',
   export: true
@@ -8,7 +8,7 @@ resources = gnome.compile_resources(
 
 resources_dep = declare_dependency(sources: resources)
 
-desktop = 'mate-display-properties.desktop'
+desktop = 'x11-display-properties.desktop'
 
 i18n.merge_file(
   type: 'desktop',

@@ -1,5 +1,5 @@
 project(
-    'mate-display-properties', 'c',
+    'x11-display-properties', 'c',
     version : '1.29.0',
     meson_version : '>= 0.57.0'
 )

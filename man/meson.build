@@ -1,3 +1,3 @@
 install_man([
-    'mate-display-properties.1',
+    'x11-display-properties.1',
 ])

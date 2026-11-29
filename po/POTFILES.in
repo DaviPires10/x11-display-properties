@@ -2,7 +2,5 @@
 # Please keep this file sorted alphabetically.
 capplet-util.c
 display-capplet.ui
-mate-display-properties.desktop.in
-mate-display-properties-install-systemwide.c
-org.mate.randr.policy.in
+x11-display-properties.desktop.in
 xrandr-capplet.c

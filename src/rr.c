@@ -1,7 +1,7 @@
 /* rr.c - minimal XRandR backend for the display capplet
  *
- * Replaces the libmate-desktop MateRR API with plain Xlib/XRandR calls so
- * that the capplet only depends on GTK, X11 and XRandR.
+ * Built on plain Xlib/XRandR calls so that the capplet only depends on
+ * GTK, X11 and XRandR.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -610,7 +610,7 @@ xrr_config_new_current (XrrScreen *screen, GError **error)
 
                 /* Store the mode dimensions, not the CRTC dimensions: the
                  * latter are already rotated and rotation is carried
-                 * separately, like libmate-desktop did. */
+                 * separately. */
                 if (mode)
                 {
                     info->width = mode->width;

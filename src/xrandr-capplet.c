@@ -74,7 +74,6 @@ static void on_rate_changed (GtkComboBox *box, gpointer data);
 static gboolean output_overlaps (XrrOutputInfo *output, XrrConfig *config);
 static void select_current_output_from_dialog_position (App *app);
 static void monitor_on_off_toggled_cb (GtkToggleButton *toggle, gpointer data);
-static void update_scroll_area_min_size (App *app);
 static void on_screen_changed (XrrScreen *scr, gpointer data);
 
 static void
@@ -753,16 +752,12 @@ rebuild_resolution_combo (App *app)
 static void
 rebuild_gui (App *app)
 {
-    gboolean sensitive;
-
     /* We would break spectacularly if we recursed, so
      * just assert if that happens
      */
     g_assert (app->ignore_gui_changes == FALSE);
 
     app->ignore_gui_changes = TRUE;
-
-    sensitive = app->current_output ? TRUE : FALSE;
 
 #if 0
     g_debug ("rebuild gui, is on: %d", xrr_output_info_is_active (app->current_output));
@@ -775,9 +770,6 @@ rebuild_gui (App *app)
     rebuild_rate_combo (app);
     rebuild_rotation_combo (app);
 
-#if 0
-    g_debug ("sensitive: %d, on: %d", sensitive, xrr_output_info_is_active (app->current_output));
-#endif
     gtk_widget_set_sensitive (app->primary_button, app->current_output && !xrr_output_info_get_primary(app->current_output));
 
     app->ignore_gui_changes = FALSE;
@@ -2215,7 +2207,7 @@ run_application (App *app)
     GtkWidget *align;
     GError *error = NULL;
 
-    builder = gtk_builder_new_from_resource ("/org/mate/mcc/display/display-capplet.ui");
+    builder = gtk_builder_new_from_resource ("/org/x11/display/display-capplet.ui");
 
     app->gdk_screen = gdk_screen_get_default ();
     app->screen = xrr_screen_new (app->gdk_screen, &error);
@@ -2327,7 +2319,7 @@ restart:
 
     case GTK_RESPONSE_HELP:
         gtk_show_uri_on_window (GTK_WINDOW (app->dialog),
-                                "help:mate-user-guide/goscustdesk-70",
+                                "help:x11-display-properties",
                                 gtk_get_current_event_time (),
                                 &error);
         if (error)
@@ -2380,7 +2372,7 @@ main (int argc, char **argv)
     textdomain (GETTEXT_PACKAGE);
 #endif /* ENABLE_NLS */
 
-    gtk_app = gtk_application_new ("org.mate.display-properties",
+    gtk_app = gtk_application_new ("org.x11.display-properties",
                                    G_APPLICATION_DEFAULT_FLAGS);
     g_signal_connect (gtk_app, "activate", G_CALLBACK (app_activate), NULL);
     status = g_application_run (G_APPLICATION (gtk_app), argc, argv);

@@ -11,7 +11,7 @@ sources += gnome.genmarshal('foo-marshal',
 sources += resources
 
 executable(
-  'mate-display-properties',
+  'x11-display-properties',
   sources: sources,
   dependencies: common_deps,
   c_args: cflags,
