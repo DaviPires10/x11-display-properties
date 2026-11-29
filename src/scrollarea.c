@@ -479,7 +479,32 @@ foo_scroll_area_draw (GtkWidget *widget,
     FooScrollArea *scroll_area = FOO_SCROLL_AREA (widget);
     cairo_t *cr;
     cairo_region_t *region;
-    GtkAllocation widget_allocation;
+
+    /* The backing store inherits the device scale of the window it was
+     * created from (see create_new_surface).  If the window now lives on
+     * an output with a different scale, recreate it so the blit below
+     * stays 1:1; otherwise only a corner of the preview is drawn.
+     */
+    {
+	cairo_surface_t *target = cairo_get_target (widget_cr);
+	double tx, ty, sx, sy;
+
+	cairo_surface_get_device_scale (target, &tx, &ty);
+	cairo_surface_get_device_scale (scroll_area->priv->surface, &sx, &sy);
+
+	if (tx != sx || ty != sy)
+	{
+	    cairo_surface_t *new;
+	    GtkAllocation allocation;
+
+	    gtk_widget_get_allocation (widget, &allocation);
+	    new = cairo_surface_create_similar (target, CAIRO_CONTENT_COLOR,
+						allocation.width,
+						allocation.height);
+	    cairo_surface_destroy (scroll_area->priv->surface);
+	    scroll_area->priv->surface = new;
+	}
+    }
 
     /* Setup input areas */
     clear_exposed_input_region (scroll_area, scroll_area->priv->update_region);
@@ -504,9 +529,9 @@ foo_scroll_area_draw (GtkWidget *widget,
 
     scroll_area->priv->current_input = NULL;
 
-    /* Finally draw the backing pixmap */
-    gtk_widget_get_allocation (widget, &widget_allocation);
-    cairo_set_source_surface (widget_cr, scroll_area->priv->surface, widget_allocation.x, widget_allocation.y);
+    /* Finally draw the backing pixmap.  The draw context is translated to
+     * the widget's origin, so the surface is blitted from (0, 0). */
+    cairo_set_source_surface (widget_cr, scroll_area->priv->surface, 0, 0);
     cairo_paint (widget_cr);
 
     cairo_region_destroy (region);
@@ -806,7 +831,6 @@ process_event (FooScrollArea	       *scroll_area,
 	       int			x,
 	       int			y)
 {
-    GtkWidget *widget = GTK_WIDGET (scroll_area);
     guint i;
 
     allocation_to_canvas (scroll_area, &x, &y);
@@ -832,12 +856,10 @@ process_event (FooScrollArea	       *scroll_area,
 	    {
 		cairo_t *cr;
 		gboolean inside;
-		GdkDrawingContext *gdc;
-		cairo_region_t    *cairo_region;
+		cairo_surface_t *surface;
 
-		cairo_region = cairo_region_create ();
-		gdc = gdk_window_begin_draw_frame (gtk_widget_get_window (widget), cairo_region);
-		cr = gdk_drawing_context_get_cairo_context (gdc);
+		surface = cairo_image_surface_create (CAIRO_FORMAT_ARGB32, 1, 1);
+		cr = cairo_create (surface);
 		cairo_set_fill_rule (cr, path->fill_rule);
 		cairo_set_line_width (cr, path->line_width);
 		cairo_append_path (cr, path->path);
@@ -846,8 +868,8 @@ process_event (FooScrollArea	       *scroll_area,
 		    inside = cairo_in_stroke (cr, x, y);
 		else
 		    inside = cairo_in_fill (cr, x, y);
-		gdk_window_end_draw_frame (gtk_widget_get_window (widget), gdc);
-		cairo_region_destroy (cairo_region);
+		cairo_destroy (cr);
+		cairo_surface_destroy (surface);
 
 
 		if (inside)
@@ -1247,32 +1269,6 @@ foo_scroll_area_invalidate (FooScrollArea *scroll_area)
 				     allocation.height);
 }
 
-static void
-canvas_to_window (FooScrollArea *area,
-		  cairo_region_t *region)
-{
-    GtkAllocation allocation;
-    GtkWidget *widget = GTK_WIDGET (area);
-
-    gtk_widget_get_allocation (widget, &allocation);
-    cairo_region_translate (region,
-		       -area->priv->x_offset + allocation.x,
-		       -area->priv->y_offset + allocation.y);
-}
-
-static void
-window_to_canvas (FooScrollArea *area,
-		  cairo_region_t *region)
-{
-    GtkAllocation allocation;
-    GtkWidget *widget = GTK_WIDGET (area);
-
-    gtk_widget_get_allocation (widget, &allocation);
-    cairo_region_translate (region,
-		       area->priv->x_offset - allocation.x,
-		       area->priv->y_offset - allocation.y);
-}
-
 void
 foo_scroll_area_invalidate_region (FooScrollArea *area,
 				   cairo_region_t     *region)
@@ -1287,12 +1283,7 @@ foo_scroll_area_invalidate_region (FooScrollArea *area,
 
     if (gtk_widget_get_realized (widget))
     {
-	canvas_to_window (area, region);
-
-	gdk_window_invalidate_region (gtk_widget_get_window (widget),
-	                              region, TRUE);
-
-	window_to_canvas (area, region);
+	gtk_widget_queue_draw (widget);
     }
 }
 
