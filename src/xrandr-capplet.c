@@ -2587,19 +2587,6 @@ restart:
 #endif
 	break;
 
-    case GTK_RESPONSE_HELP:
-        gtk_show_uri_on_window (GTK_WINDOW (app->dialog),
-                                "help:x11-display-properties",
-                                gtk_get_current_event_time (),
-                                &error);
-        if (error)
-        {
-            error_message (app, _("Could not open help content"), error->message);
-            g_error_free (error);
-        }
-	goto restart;
-	break;
-
     case GTK_RESPONSE_APPLY:
 	apply (app);
 	goto restart;

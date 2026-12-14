@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: x11-display-properties\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 20:15-0300\n"
+"POT-Creation-Date: 2026-12-14 20:27-0300\n"
 "PO-Revision-Date: 2018-03-11 10:35+0000\n"
 "Last-Translator: Stefano Karapetsas <stefano@karapetsas.com>, 2023\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,6 +33,87 @@ msgstr ""
 "100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || "
 "(n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
 
+#: data/display-capplet.ui:17 src/xrandr-capplet.c:600 src/xrandr-capplet.c:638
+msgid "Normal"
+msgstr "Початковий"
+
+#: data/display-capplet.ui:20 src/xrandr-capplet.c:601
+msgid "Left"
+msgstr "Лівий"
+
+#: data/display-capplet.ui:23 src/xrandr-capplet.c:602
+msgid "Right"
+msgstr "Правий"
+
+#: data/display-capplet.ui:26
+msgid "Upside-down"
+msgstr "Згори вниз"
+
+#: data/display-capplet.ui:38
+msgid "Monitor Preferences"
+msgstr "Параметри монітора"
+
+#: data/display-capplet.ui:55
+msgid "_Apply"
+msgstr "_Застосувати "
+
+#: data/display-capplet.ui:71
+msgid "_Close"
+msgstr "_Закрити"
+
+#: data/display-capplet.ui:133
+msgid "Sa_me image in all monitors"
+msgstr "О_днакове зображення на всіх моніторах"
+
+#: data/display-capplet.ui:148
+msgid "_Detect monitors"
+msgstr "_Виявляти монітори"
+
+#: data/display-capplet.ui:193
+msgid "_Resolution:"
+msgstr "_Роздільність:"
+
+#: data/display-capplet.ui:207
+msgid "Re_fresh rate:"
+msgstr "_Частота оновлення:"
+
+#: data/display-capplet.ui:239
+msgid "On"
+msgstr "Увімк."
+
+#: data/display-capplet.ui:254
+msgid "Off"
+msgstr "Вимк."
+
+#: data/display-capplet.ui:286
+msgid "Set as primary"
+msgstr "Встановити як головний"
+
+#: data/display-capplet.ui:291
+msgid "Sets the selected monitor as primary."
+msgstr "Встановлює вибраний монітор як головний."
+
+#: data/display-capplet.ui:303
+msgid "R_otation:"
+msgstr "Орі_єнтація"
+
+#: data/display-capplet.ui:322 src/xrandr-capplet.c:882
+msgid "Monitor"
+msgstr "Монітор"
+
+#: data/x11-display-properties.desktop.in:2
+msgid "Displays"
+msgstr "Дисплеї"
+
+#: data/x11-display-properties.desktop.in:3
+msgid "Change resolution and position of monitors and projectors"
+msgstr "Зміна роздільности та позиції моніторів і проєкторів"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/x11-display-properties.desktop.in:12
+msgid "xrandr;X11;resolution;position;monitors;display;properties;"
+msgstr ""
+
 #. Translators: this is the feature where what you see on your laptop's
 #. * screen is the same as your external monitor.
 #. Translators:  this is the feature where what you see on your laptop's
@@ -41,20 +122,9 @@ msgstr ""
 #. * translation could be "Pantallas en Espejo", *not* "Espejar Pantallas".
 #.
 #: src/rr.c:1438 src/xrandr-capplet.c:871 src/xrandr-capplet.c:1933
+#, c-format
 msgid "Mirror Screens"
 msgstr "Дублювати зображення"
-
-#: src/xrandr-capplet.c:600 src/xrandr-capplet.c:638 data/display-capplet.ui:22
-msgid "Normal"
-msgstr "Початковий"
-
-#: src/xrandr-capplet.c:601 data/display-capplet.ui:25
-msgid "Left"
-msgstr "Лівий"
-
-#: src/xrandr-capplet.c:602 data/display-capplet.ui:28
-msgid "Right"
-msgstr "Правий"
 
 #: src/xrandr-capplet.c:603
 msgid "Upside Down"
@@ -70,10 +140,6 @@ msgstr "%d Гц"
 msgid "Monitor: %s"
 msgstr "Монітор %s"
 
-#: src/xrandr-capplet.c:882 data/display-capplet.ui:344
-msgid "Monitor"
-msgstr "Монітор"
-
 #: src/xrandr-capplet.c:939
 #, c-format
 msgid "%u x %u"
@@ -88,6 +154,7 @@ msgstr ""
 "положення."
 
 #: src/xrandr-capplet.c:2247
+#, c-format
 msgid "Virtual screen size too large"
 msgstr ""
 
@@ -113,69 +180,3 @@ msgstr "Не вдається отримати інформацію про ек�
 #: src/xrandr-capplet.c:2487
 msgid "Unknown error"
 msgstr ""
-
-#: src/xrandr-capplet.c:2597
-msgid "Could not open help content"
-msgstr "Не вдалося відкрити вміст довідки"
-
-#: data/display-capplet.ui:31
-msgid "Upside-down"
-msgstr "Згори вниз"
-
-#: data/display-capplet.ui:43
-msgid "Monitor Preferences"
-msgstr "Параметри монітора"
-
-#: data/display-capplet.ui:60
-msgid "_Help"
-msgstr "_Допомога"
-
-#: data/display-capplet.ui:77
-msgid "_Apply"
-msgstr "_Застосувати "
-
-#: data/display-capplet.ui:93
-msgid "_Close"
-msgstr "_Закрити"
-
-#: data/display-capplet.ui:155
-msgid "Sa_me image in all monitors"
-msgstr "О_днакове зображення на всіх моніторах"
-
-#: data/display-capplet.ui:170
-msgid "_Detect monitors"
-msgstr "_Виявляти монітори"
-
-#: data/display-capplet.ui:215
-msgid "_Resolution:"
-msgstr "_Роздільність:"
-
-#: data/display-capplet.ui:229
-msgid "Re_fresh rate:"
-msgstr "_Частота оновлення:"
-
-#: data/display-capplet.ui:261
-msgid "On"
-msgstr "Увімк."
-
-#: data/display-capplet.ui:276
-msgid "Off"
-msgstr "Вимк."
-
-#: data/display-capplet.ui:308
-msgid "Set as primary"
-msgstr "Встановити як головний"
-
-#: data/display-capplet.ui:313
-msgid "Sets the selected monitor as primary."
-msgstr "Встановлює вибраний монітор як головний."
-
-#: data/display-capplet.ui:325
-msgid "R_otation:"
-msgstr "Орі_єнтація"
-
-msgid "Displays"
-msgstr "Дисплеї"
-
-msgid "Change resolution and position of monitors and projectors"
-msgstr "Зміна роздільности та позиції моніторів і проєкторів"
