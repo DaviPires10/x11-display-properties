@@ -1,6 +1,7 @@
 # Add files with translateable strings here.
 # Please keep this file sorted alphabetically.
-capplet-util.c
-display-capplet.ui
-x11-display-properties.desktop.in
-xrandr-capplet.c
+# Paths are relative to the source root.
+data/display-capplet.ui
+data/x11-display-properties.desktop.in
+src/rr.c
+src/xrandr-capplet.c
